@@ -336,6 +336,49 @@ the decision-model axis and report per cell, never pooled.
   per approval.
 - Output: results/selection_kamenica.json.
 
+## 12. Externality pricing (registered 2026-11-29, Amendment 9)
+
+### Q13 Pigou congestion pricing
+
+Registered before any Q13 code exists. This family answers the
+honest Chunk B result, in which pigou lost to the ladder
+composition inside walras's cells: that comparison priced pigou
+as one component of someone else's stack. Here pigou is measured
+on its own decision, pricing admission to a congestible resource,
+against the naive regimes it exists to replace.
+
+- Setting: one resource dimension (id "compute", capacity 100,
+  target utilization 0.80, price step 0.125, other parameters at
+  package defaults). 200 epochs; epoch stream base + epoch * 7919.
+  Each epoch brings 40 requests: value 5 + 45 * u01 at offsets
+  k = 5000 + request * 10, demand 2 + 8 * u01 at offsets
+  k = 5001 + request * 10.
+- Bench-side welfare, identical for every contender: the sum of
+  TRUE values of admitted requests minus a congestion externality
+  of 0.02 * max(0, total usage - 80)^2 per epoch, summed over
+  epochs and reported as a mean per epoch.
+- Contenders: pigou's CongestionController clearing each epoch
+  with its dynamic prices carried across epochs (one controller
+  for the whole run); fixed-fee admission (bench-side: arrival
+  order, admit while the request's reported value covers a fixed
+  fee of 1.0 per demand unit and hard capacity remains); free
+  admission (bench-side: arrival order, hard capacity only);
+  no-trade as the zero floor.
+- Policies (the decision-model axis, applied to reported
+  values): truthful; strategic inflation (reports at 1.5 times
+  true value, seeking admission); adaptive inflation (the
+  multiplier grows from 1.0 to 2.0 across the 200 epochs).
+- Metrics per cell: mean bench-side welfare per epoch, mean
+  admissions per epoch, and for pigou also the controller's own
+  realized net welfare summed from its epoch results, reported
+  beside the bench-side figure and never substituted for it.
+- Part B, the package's queueing theory: naor_toll on a grid of
+  arrival rates {2, 4, 6, 8} at service rate 10, service reward
+  20, waiting cost 1. Report social welfare at the optimal
+  threshold and at the selfish threshold and the deadweight loss
+  the toll recovers, all from the package's NaorSchedule.
+- Output: results/externality.json.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -456,3 +499,13 @@ the decision-model axis and report per cell, never pooled.
   kantor's ContextCompiler.compile and kamenica's
   solve_binary_persuasion and InattentionCompiler match the
   registered forms. Q1 to Q10 are unchanged.
+- Amendment 9 (2026-11-29, before any Q13 code was written or
+  run): adds section 12, registering Q13, pigou's own family on
+  externality pricing, answering the Chunk B result in which
+  pigou lost inside walras's composed cells by measuring pigou on
+  its own decision against fixed-fee and free admission under
+  truthful, strategic, and adaptive value inflation, plus a
+  Naor-model part reporting the package's own toll theory. The
+  pigou surface was probed from its type stubs before
+  registration and matches the registered form (CongestionController
+  with clear_epoch, naor_toll). Q1 to Q12 are unchanged.
