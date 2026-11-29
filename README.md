@@ -1,0 +1,120 @@
+# scalepan
+
+**The comparison and benchmarking suite for the Agent Economics repos: each mechanism measured against the strongest simple alternative for its own decision, on pre-registered scenarios with common random numbers.**
+
+[![Crates.io](https://img.shields.io/crates/v/scalepan.svg?style=flat-square&logo=rust)](https://crates.io/crates/scalepan)
+[![PyPI](https://img.shields.io/pypi/v/scalepan.svg?style=flat-square&logo=python&logoColor=white)](https://pypi.org/project/scalepan/)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B%20(abi3)-3776AB?style=flat-square&logo=python&logoColor=white)](https://pypi.org/project/scalepan/)
+[![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-10B981?style=flat-square&logo=rust)](./crates/scalepan/src/lib.rs)
+[![License: MIT](https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square)](./LICENSE)
+
+## What scalepan is
+
+The eleven Agent Economics libraries each implement a mechanism for one decision an autonomous agent system makes repeatedly: aggregating judges (`brierbook`), verifying outputs at a cost (`chow`), monitoring a stream (`wald`), searching tools (`weitzman`), compiling context (`kantor`), designing signals (`kamenica`), clearing markets (`walras`), procuring vendors (`vickrey`), matching and netting locks (`deror`), pricing congestion (`pigou`), and attributing credit (`harsanyi`).
+
+scalepan compares those approaches honestly. The eleven do not solve one problem, so scalepan publishes no league table across all of them. Instead it runs per-decision comparisons: each mechanism against the strongest non-mechanism baseline for the same decision, on identical latent streams, under scenarios that were locked in writing before any harness code existed. The full reasoning is in [DESIGN.md](./DESIGN.md); the locked scenarios are in [benchmarks/SCENARIO.md](./benchmarks/SCENARIO.md). The composed eleven-crate stack comparison lives in `walras` (its Chunk B flagship benchmark); scalepan adds the per-decision resolution underneath it.
+
+## What it does
+
+- A pure Rust core of deterministic benchmark primitives (SplitMix64 streams, proper scoring rules, calibration error, exact Shapley values, paired-difference statistics) with a thin Python wrapper.
+- Four pre-registered benchmark harnesses under `benchmarks/` that drive the real suite crates against their registered baselines and write every result to `benchmarks/results/*.json`. Every number in this README traces to those files.
+
+## Results (v0.1, from benchmarks/results/*.json)
+
+Four comparisons, each on its registered scenario. Full grids, including every cell, are in the JSON files.
+
+**Q1 Aggregation** (brierbook against mean, median, and majority aggregation of the same five-judge panel, Brier loss, lower is better)
+
+| Deceptive rate | Market | Mean | Median | Majority | Best single judge (oracle bound) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 0.04 | 0.0048 | 0.0322 | 0.0477 | 0.0301 | 0.0041 |
+| 0.12 | 0.0053 | 0.0651 | 0.1038 | 0.0681 | 0.0043 |
+| 0.20 | 0.0058 | 0.1109 | 0.1820 | 0.1208 | 0.0045 |
+
+The market stays close to the hindsight-best single judge while the unweighted rules degrade as the deceptive share grows. The full per-rate table with log loss and calibration error is in `aggregation.json`.
+
+**Q2 Verification** (chow ladder against the best static cutoff in the registered grid, verify-all, and trust-all, net utility on 600 tasks at deceptive rate 0.12)
+
+| Policy | Net utility | Verification spend |
+| :--- | :--- | :--- |
+| Ladder | 31087.6 | 2502.4 |
+| Verify all | 30075.0 | 5700.0 |
+| Best static cutoff (0.60) | 13170.0 | 18480.0 |
+| Trust all | -6600.0 | 0.0 |
+
+**Q3 Monitoring** (wald against a fixed-window z-test on 200 streams per regime, nominal alpha 0.05, binomial slack 0.0154)
+
+| Detector | Type-I rate under the null | Detection share after the shift | Mean detection delay |
+| :--- | :--- | :--- | :--- |
+| E-process | 0.040 | 1.000 | 57.0 |
+| Shiryaev-Roberts | 0.295 | 1.000 | 33.4 |
+| Fixed-window z-test | 0.485 | 1.000 | 27.4 |
+| Never alarm | 0.000 | 0.000 | — |
+
+The z-test looks faster only because it alarms on almost half of all clean streams. The e-process is the one contender that holds its stated error rate while still detecting every shifted stream.
+
+**Q4 Search** (weitzman against exhaustive best-of-all and cheapest-first on 300 episodes, through the crate's own `evaluate_episodes`)
+
+| Policy | Net utility | Mean probes |
+| :--- | :--- | :--- |
+| Pandora scheduler | 25902.1 | 2.13 |
+| Cheapest first | 25869.6 | 2.10 |
+| Best of all (exhaustive) | 25188.2 | 3.00 |
+
+**Q5 Agent decision models** (the Q1 panel under four registered reporting policies, Brier loss)
+
+| Agent policy | Market | Mean | Market minus mean |
+| :--- | :--- | :--- | :--- |
+| Truthful | 0.0053 | 0.0651 | -0.0598 |
+| Adversarial clones | 0.0055 | 0.0698 | -0.0643 |
+| Strategic shading | 0.0013 | 0.0625 | -0.0611 |
+| Adaptive herding | 0.0056 | 0.1434 | -0.1378 |
+
+The market's margin survives every policy cell and widens under herding, where the clones stop carrying independent information and the unweighted mean collapses.
+
+**Q6 and Q7 Decision-policy stress** (the suite's own decision machinery across the same axis, from `decision_axis.json`)
+
+Under strategic posterior inflation the ladder's net utility moves from 31087.6 to 29968.5, and under adaptive inflation to 29160.0, while the best static cutoff stays at 13170.0, so the ladder's margin narrows from 17917.6 to 15990.0 but does not close. Under burst-timed slips both monitors detect faster (e-process mean delay 57.0 under spread timing, 5.1 under bursts; z-test 27.4 and 2.9), at the same detection shares as the spread cells.
+
+## How it is used
+
+### Python
+
+```bash
+pip install scalepan
+```
+
+```python
+from scalepan import brier_loss, exact_shapley, u01
+
+print(u01(20261129))                       # deterministic SplitMix64 draw
+print(brier_loss([0.9, 0.2], [1.0, 0.0]))  # proper score
+print(exact_shapley([0.0, 3.0, 3.0, 10.0], 2))  # [5.0, 5.0]
+```
+
+### Rust
+
+```bash
+cargo add scalepan
+```
+
+### Running the benchmarks
+
+Install the suite packages you want to compare (for example `brierbook`, `chow`, `wald`, `weitzman`) plus `scalepan` into one environment, then:
+
+```bash
+python benchmarks/bench_aggregation.py
+python benchmarks/bench_verification.py
+python benchmarks/bench_monitoring.py
+python benchmarks/bench_search.py
+```
+
+Each script implements exactly the scenario registered for it in `benchmarks/SCENARIO.md` and rewrites its results JSON. Scenario changes require a dated amendment in that file and a full regeneration.
+
+## The Agent Economics suite
+
+scalepan is the benchmarking companion to the eleven suite repos: `chow`, `wald`, `brierbook`, `kantor`, `deror`, `pigou`, `weitzman`, `harsanyi`, `vickrey`, `kamenica`, and `walras`, all at github.com/david-engelmann.
+
+## License
+
+MIT License — Copyright (c) 2026 David Engelmann. See [LICENSE](./LICENSE).

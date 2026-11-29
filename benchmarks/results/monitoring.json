@@ -1,0 +1,65 @@
+{
+ "alpha_nominal": 0.05,
+ "base_seed": "20261129",
+ "eprocess_timing_one_stream": {
+  "iqr_s": 9.194000540446723e-06,
+  "median_s": 0.0001692939999884402,
+  "runs": 5.0
+ },
+ "null_regime": {
+  "eprocess": {
+   "alarm_share": 0.04,
+   "alarmed": 8,
+   "streams": 200
+  },
+  "never_alarm": {
+   "alarm_share": 0.0,
+   "alarmed": 0,
+   "streams": 200
+  },
+  "shiryaev_roberts": {
+   "alarm_share": 0.295,
+   "alarmed": 59,
+   "streams": 200
+  },
+  "ztest": {
+   "alarm_share": 0.485,
+   "alarmed": 97,
+   "streams": 200
+  }
+ },
+ "question": "Q3 monitoring",
+ "scalepan_git_sha": "3581ddd526e86c7629a14dde3c400eef9fb1b2af",
+ "scenario": "benchmarks/SCENARIO.md section 5",
+ "shift_regime": {
+  "eprocess": {
+   "alarm_share": 1.0,
+   "alarmed": 200,
+   "alarms_before_shift": 4,
+   "mean_detection_delay": 56.97959183673469,
+   "streams": 200
+  },
+  "never_alarm": {
+   "alarm_share": 0.0,
+   "alarmed": 0,
+   "alarms_before_shift": 0,
+   "mean_detection_delay": null,
+   "streams": 200
+  },
+  "shiryaev_roberts": {
+   "alarm_share": 1.0,
+   "alarmed": 200,
+   "alarms_before_shift": 6,
+   "mean_detection_delay": 33.391752577319586,
+   "streams": 200
+  },
+  "ztest": {
+   "alarm_share": 1.0,
+   "alarmed": 200,
+   "alarms_before_shift": 26,
+   "mean_detection_delay": 27.35632183908046,
+   "streams": 200
+  }
+ },
+ "type_i_binomial_slack": 0.015411035007422441
+}

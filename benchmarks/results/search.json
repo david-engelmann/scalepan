@@ -1,0 +1,27 @@
+{
+ "base_seed": "20261129",
+ "best_of_all": {
+  "avg_probes": 3.0,
+  "net_utility": 25188.16889296773,
+  "total_cost": 2340.0
+ },
+ "cheapest_first": {
+  "avg_probes": 2.0966666666666667,
+  "net_utility": 25869.604034680637,
+  "total_cost": 1218.8000000000002
+ },
+ "episodes": 300,
+ "evaluate_episodes_timing": {
+  "iqr_s": 0.00020291400051064556,
+  "median_s": 0.0003428439999879629,
+  "runs": 5.0
+ },
+ "question": "Q4 search",
+ "scalepan_git_sha": "3581ddd526e86c7629a14dde3c400eef9fb1b2af",
+ "scenario": "benchmarks/SCENARIO.md section 6",
+ "weitzman": {
+  "avg_probes": 2.1266666666666665,
+  "net_utility": 25902.10343652815,
+  "total_cost": 1211.2
+ }
+}

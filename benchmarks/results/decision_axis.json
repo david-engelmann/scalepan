@@ -1,0 +1,50 @@
+{
+ "base_seed": "20261129",
+ "q6_verification_inflation": [
+  {
+   "ladder_minus_static_best": 17917.600000000002,
+   "ladder_net_utility": 31087.600000000002,
+   "policy": "truthful",
+   "static_best_net_utility": 13170.0
+  },
+  {
+   "ladder_minus_static_best": 16798.5,
+   "ladder_net_utility": 29968.5,
+   "policy": "strategic_inflation",
+   "static_best_net_utility": 13170.0
+  },
+  {
+   "ladder_minus_static_best": 15990.0,
+   "ladder_net_utility": 29160.0,
+   "policy": "adaptive_inflation",
+   "static_best_net_utility": 13170.0
+  }
+ ],
+ "q7_monitoring_bursts": [
+  {
+   "eprocess": {
+    "detection_share": 0.98,
+    "mean_detection_delay": 56.97959183673469
+   },
+   "policy": "spread",
+   "ztest": {
+    "detection_share": 0.87,
+    "mean_detection_delay": 27.35632183908046
+   }
+  },
+  {
+   "eprocess": {
+    "detection_share": 0.98,
+    "mean_detection_delay": 5.11734693877551
+   },
+   "policy": "bursts",
+   "ztest": {
+    "detection_share": 0.87,
+    "mean_detection_delay": 2.9022988505747125
+   }
+  }
+ ],
+ "question": "Q6/Q7 decision-policy stress",
+ "scalepan_git_sha": "c49af4de86ca1b3f7461be5893b55ecfdc1f7250",
+ "scenario": "benchmarks/SCENARIO.md section 9"
+}

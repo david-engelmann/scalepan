@@ -67,9 +67,9 @@ v0.1 scope (DESIGN.md section 3 lists the deferred families).
     each task with the true outcome.
   - `mean`: unweighted arithmetic mean of the 5 quotes.
   - `median`: coordinatewise median of the 5 quotes.
-  - `majority`: fraction of judges with p >= 0.5, mapped to
-    p in {0.1, 0.3, 0.5, 0.7, 0.9} by count 0..5 (a probability, so it
-    can be scored properly; the mapping is registered here, not tuned).
+  - `majority`: count of judges with p >= 0.5, mapped to a
+    probability by the smoothed fraction (count + 0.5) / 6 for count
+    0..5 (so it can be scored properly; see Amendment 1).
   - `best_judge_oracle`: the single judge with the lowest realized
     Brier loss, reported as an upper bound only.
 - Metrics per contender per cell: mean Brier loss mean((p-y)^2),
@@ -148,6 +148,83 @@ Every number in README.md traces to benchmarks/results/*.json from
 this registration. The walras composed-stack numbers, when cited, are
 cited from walras's own results JSONs with their repo named.
 
+## 8. Q5 Agent decision models (Amendment 2 family)
+
+Registered by Amendment 2 below, before any Q5 code existed, on
+David's 2026-11-29 ruling that agent decision models are a
+first-class comparison axis. The agents inside a scenario are not
+fixed oracles; their reporting policies vary deliberately, and a
+mechanism's value is partly how its ranking survives that variation.
+
+- Stream: the Q1 panel at r = 0.12, n = 600, same latent truth and
+  base quotes. A policy transforms quotes before aggregation; the
+  latent stream never changes.
+- Policies:
+  - `truthful`: quotes unchanged (the Q1 central cell).
+  - `adversarial_clones`: clone_1..3 report 0.97 on deceptive tasks
+    (coordinated push to get bad tasks accepted); other quotes
+    unchanged.
+  - `strategic_shading`: every judge extremizes away from 0.5:
+    p' = clip(p + 0.25 * (p - 0.5)) with clip to [0.01, 0.99].
+  - `adaptive_herding`: each clone reports det_sig's previous-task
+    quote (its own quote on task 0); det and cal unchanged.
+- Contenders per policy: brierbook `market` (same construction as
+  Q1) and unweighted `mean`. Metric: mean Brier loss. The claim
+  tested is comparative statics: how the market-minus-mean gap moves
+  across policies, reported for all four policies, whichever way it
+  moves. Output: results/strategic.json.
+
+## 9. Q6 and Q7 Decision-policy stress (Amendment 3 family)
+
+Registered by Amendment 3 below, before any Q6 or Q7 code existed.
+David's axis ruling applies to the suite's own decision machinery
+as well as to participants: chow's ladder and wald's monitors are
+decision policies, and adaptive agents aim at the policy.
+
+- Q6 Verification under posterior inflation. Stream: the Q2
+  posterior stream (n = 600, r = 0.12, same draws). Policies
+  transform the posteriors of bad tasks (y = 0) only:
+  - `truthful`: unchanged (the Q2 cell).
+  - `strategic_inflation`: p' = min(0.99, p + 0.08).
+  - `adaptive_inflation`: p' = min(0.99, p + 0.15 * t / 599), so
+    inflation grows as agents learn the ladder over the run.
+  Contenders: chow `ladder` and `static_best` (best of the Q2 grid)
+  via evaluate_frontier on the transformed stream, same seeds.
+  Metrics: net utility per policy per contender, and the ladder
+  minus static-best gap per policy.
+- Q7 Monitoring under adaptive burst timing. Streams: 200 streams,
+  length 400, stream seeds as in Q3. Total slips are matched across
+  policies: each stream draws a slip count K from its Q3 shifted
+  stream (rate 0.05 before index 100, 0.18 after). Policies place
+  the same slips differently:
+  - `spread`: the Q3 shifted stream unchanged.
+  - `bursts`: the post-shift segment is sorted descending (all
+    ones first, starting at index 100). Same slip count, extreme
+    burst timing; pre-shift slips unchanged.
+  Contenders: `eprocess` and `ztest` as in Q3. Metrics: detection
+  share and mean detection delay per policy, plus null-regime
+  Type-I from Q3 carried by reference (policies do not change the
+  null stream).
+- Output: results/decision_axis.json.
+
 ## Amendments
 
-(none yet)
+- Amendment 1 (2026-11-29, after the lock commit but before any
+  aggregation result existed): section 3's majority mapping listed
+  five probabilities for the six possible counts 0..5, an internal
+  inconsistency the first harness run hit as an index error before
+  producing any output. Replaced with the smoothed fraction
+  (count + 0.5) / 6. No stream, constant, grid, or metric changed,
+  and no result had been generated under the old text.
+- Amendment 2 (2026-11-29, before any Q5 code was written or run):
+  adds section 8, the Q5 agent-decision-model family, on David's
+  ruling of the same day that agent decision models (truthful,
+  strategic, adaptive, adversarial policies) are a first-class axis
+  of the comparison design. Q1 to Q4 are unchanged; Q5 reuses the Q1
+  stream and adds registered reporting policies on top of it.
+- Amendment 3 (2026-11-29, before any Q6 or Q7 code was written or
+  run): adds section 9, stress-testing the suite's own decision
+  machinery across the same axis (chow under strategic and adaptive
+  posterior inflation; wald's monitors under adaptive burst-timed
+  slips), per David's full statement of the axis ruling. Q1 to Q5
+  are unchanged.
