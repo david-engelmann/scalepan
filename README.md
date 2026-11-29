@@ -76,6 +76,18 @@ The market's margin survives every policy cell and widens under herding, where t
 
 Every headline market-versus-mean Brier gap now carries a 95 percent confidence interval, and every interval excludes zero. At deceptive rate 0.12 the gap is 0.0598 with interval 0.0479 to 0.0715. Across the Q5 policy cells the intervals run 0.0477 to 0.0725 for truthful, 0.0525 to 0.0777 for adversarial clones, 0.0474 to 0.0749 for strategic shading, and 0.1231 to 0.1527 for adaptive herding.
 
+**Q8 Attribution accuracy** (harsanyi, from `attribution.json`)
+
+Exact Shapley from harsanyi's engine and from scalepan's own core agree to within 2e-15 on every one of the 200 registered games, so the ground truth is doubly verified. Against it, leave-one-out attribution is poor: mean squared error 0.0384 on weighted-voting games and 6.6197 on convex games, at 7 coalition evaluations. The package's Monte Carlo estimator, given the complete observation lattice, returns the exact values on convex games at every registered size (standard errors at float noise, about 1e-16), and on weighted-voting games its error falls with permutations, 0.0031 at 64, 0.0008 at 256, 0.0002 at 1024. The convex exactness is a measured property of this estimator on complete lattices, not a claim about permutation sampling in general.
+
+**Q9 Deviation profit as empirical regret** (vickrey, from `deviation.json`)
+
+In procurement form (Amendment 6), with bidder costs drawn from the registered stream and one strategic bidder misreporting its ask across a grid of multipliers: under vickrey's VCG mechanism the empirical regret is exactly 0.0000, the best multiplier is 1.0, and truthful play earns the strategic bidder 3.8894 per auction, which the adaptive cell also earns. Under the first-price contrast the same bidder gains 1.3580 per auction by inflating its ask by a factor of 1.5, and the adaptive cell captures 1.0693 of that. The registered expectation, stated before the run, was regret near zero under VCG and materially positive under first-price; both arms landed as registered.
+
+**Q10 Allocation clearing** (deror, from `allocation.json`)
+
+Across 300 rounds of Walrasian resource matching, deror's clearing realizes mean welfare 576.6 against the greedy baseline's 478.4, at a fill rate of 1.000 for both. Under strategic misreporting deror's welfare slips to 569.5 and under adaptive misreporting to 570.2, a small cost that leaves the margin intact. The greedy baseline is invariant across the policy cells because it reads only each agent's own ranking, which the registered misreports preserve. One mechanism property surfaced by the bench and recorded in Amendment 7: deror validates bids against karma balances, so expressible valuations are capped by an agent's balance.
+
 **Q6 and Q7 Decision-policy stress** (the suite's own decision machinery across the same axis, from `decision_axis.json`)
 
 Under strategic posterior inflation the ladder's net utility moves from 31087.6 to 29968.5, and under adaptive inflation to 29160.0, while the best static cutoff stays at 13170.0, so the ladder's margin narrows from 17917.6 to 15990.0 but does not close. Under burst-timed slips both monitors detect faster (e-process mean delay 57.0 under spread timing, 5.1 under bursts; z-test 27.4 and 2.9), at the same detection shares as the spread cells.

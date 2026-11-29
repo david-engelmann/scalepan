@@ -1,0 +1,43 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "evaluation_counts": {
+    "exact": 64,
+    "loo": 7,
+    "mc_1024": 6144,
+    "mc_256": 1536,
+    "mc_64": 384
+   },
+   "kind": "weighted_voting",
+   "loo_mse": 0.038437962962962945,
+   "mc_mse": {
+    "1024": 0.00022002167878327545,
+    "256": 0.0008277470341435184,
+    "64": 0.003086997251157407
+   },
+   "n_games": 100
+  },
+  {
+   "evaluation_counts": {
+    "exact": 64,
+    "loo": 7,
+    "mc_1024": 6144,
+    "mc_256": 1536,
+    "mc_64": 384
+   },
+   "kind": "convex",
+   "loo_mse": 6.619685510993947,
+   "mc_mse": {
+    "1024": 1.6859847523825114e-31,
+    "256": 1.6859847523825114e-31,
+    "64": 1.6859847523825114e-31
+   },
+   "n_games": 100
+  }
+ ],
+ "max_cross_check_abs_diff": 1.7763568394002505e-15,
+ "question": "Q8 attribution accuracy",
+ "scalepan_git_sha": "cb185c495bd9c51796cca0422e4fa66765d84cec",
+ "scenario": "benchmarks/SCENARIO.md section 10 (Q8)"
+}

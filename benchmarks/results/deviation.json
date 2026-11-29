@@ -1,0 +1,103 @@
+{
+ "base_seed": "20261129",
+ "cells": {
+  "first_price": {
+   "adaptive_mean_utility": 1.069325209843051,
+   "best_factor": 1.5,
+   "best_mean_utility": 1.358012272209209,
+   "empirical_regret": 1.358012272209209,
+   "final_factor": 1.5,
+   "per_factor": {
+    "0.9": {
+     "mean_welfare": 63.92834878428952,
+     "strategic_mean_utility": -1.1507754993954482
+    },
+    "0.95": {
+     "mean_welfare": 64.0453456964122,
+     "strategic_mean_utility": -0.49884995783343855
+    },
+    "1.0": {
+     "mean_welfare": 64.07557820755375,
+     "strategic_mean_utility": 0.0
+    },
+    "1.05": {
+     "mean_welfare": 64.04651398352493,
+     "strategic_mean_utility": 0.38427342618789456
+    },
+    "1.1": {
+     "mean_welfare": 63.971244543556416,
+     "strategic_mean_utility": 0.6616002962456368
+    },
+    "1.25": {
+     "mean_welfare": 63.64596569533231,
+     "strategic_mean_utility": 1.1648101863093974
+    },
+    "1.5": {
+     "mean_welfare": 62.94298704335408,
+     "strategic_mean_utility": 1.358012272209209
+    },
+    "2.0": {
+     "mean_welfare": 61.73143740984592,
+     "strategic_mean_utility": 0.9974435855095347
+    }
+   },
+   "truthful_mean_utility": 0.0
+  },
+  "vcg_second_price": {
+   "adaptive_mean_utility": 3.889390835631384,
+   "best_factor": 1.0,
+   "best_mean_utility": 3.889390835631384,
+   "empirical_regret": 0.0,
+   "final_factor": 1.0,
+   "per_factor": {
+    "0.9": {
+     "mean_welfare": 63.92834878428952,
+     "strategic_mean_utility": 3.7421614123671523
+    },
+    "0.95": {
+     "mean_welfare": 64.0453456964122,
+     "strategic_mean_utility": 3.859158324489829
+    },
+    "1.0": {
+     "mean_welfare": 64.07557820755375,
+     "strategic_mean_utility": 3.889390835631384
+    },
+    "1.05": {
+     "mean_welfare": 64.04651398352493,
+     "strategic_mean_utility": 3.8603266116025567
+    },
+    "1.1": {
+     "mean_welfare": 63.971244543556416,
+     "strategic_mean_utility": 3.7850571716340493
+    },
+    "1.25": {
+     "mean_welfare": 63.64596569533231,
+     "strategic_mean_utility": 3.4597783234099366
+    },
+    "1.5": {
+     "mean_welfare": 62.94298704335408,
+     "strategic_mean_utility": 2.756799671431708
+    },
+    "2.0": {
+     "mean_welfare": 61.73143740984592,
+     "strategic_mean_utility": 1.5452500379235488
+    }
+   },
+   "truthful_mean_utility": 3.889390835631384
+  }
+ },
+ "grid": [
+  0.9,
+  0.95,
+  1.0,
+  1.05,
+  1.1,
+  1.25,
+  1.5,
+  2.0
+ ],
+ "n_auctions_per_cell": 2000,
+ "question": "Q9 deviation profit as empirical regret",
+ "scalepan_git_sha": "cb185c495bd9c51796cca0422e4fa66765d84cec",
+ "scenario": "benchmarks/SCENARIO.md section 10 (Q9), Amendment 6 form"
+}
