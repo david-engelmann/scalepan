@@ -1,0 +1,445 @@
+{
+ "base_seed": "20261129",
+ "part_a_binary_persuasion": [
+  {
+   "false_approval_inflation": 0.05,
+   "honest_approval_rate": 0.05,
+   "persuaded_approval_rate": 0.1,
+   "prior": 0.05,
+   "receivers": {
+    "naive": {
+     "receiver_utility": -0.09,
+     "sender_utility": 0.1
+    },
+    "skeptical": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.0
+    },
+    "trusting": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.1
+    }
+   },
+   "uninformative_approval_rate": 0.0
+  },
+  {
+   "false_approval_inflation": 0.1,
+   "honest_approval_rate": 0.1,
+   "persuaded_approval_rate": 0.2,
+   "prior": 0.1,
+   "receivers": {
+    "naive": {
+     "receiver_utility": -0.16000000000000003,
+     "sender_utility": 0.2
+    },
+    "skeptical": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.0
+    },
+    "trusting": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.2
+    }
+   },
+   "uninformative_approval_rate": 0.0
+  },
+  {
+   "false_approval_inflation": 0.15,
+   "honest_approval_rate": 0.15,
+   "persuaded_approval_rate": 0.3,
+   "prior": 0.15,
+   "receivers": {
+    "naive": {
+     "receiver_utility": -0.21000000000000002,
+     "sender_utility": 0.3
+    },
+    "skeptical": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.0
+    },
+    "trusting": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.3
+    }
+   },
+   "uninformative_approval_rate": 0.0
+  },
+  {
+   "false_approval_inflation": 0.2,
+   "honest_approval_rate": 0.2,
+   "persuaded_approval_rate": 0.4,
+   "prior": 0.2,
+   "receivers": {
+    "naive": {
+     "receiver_utility": -0.24000000000000005,
+     "sender_utility": 0.4000000000000001
+    },
+    "skeptical": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.0
+    },
+    "trusting": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.4
+    }
+   },
+   "uninformative_approval_rate": 0.0
+  },
+  {
+   "false_approval_inflation": 0.25,
+   "honest_approval_rate": 0.25,
+   "persuaded_approval_rate": 0.5,
+   "prior": 0.25,
+   "receivers": {
+    "naive": {
+     "receiver_utility": -0.25,
+     "sender_utility": 0.5
+    },
+    "skeptical": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.0
+    },
+    "trusting": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.5
+    }
+   },
+   "uninformative_approval_rate": 0.0
+  },
+  {
+   "false_approval_inflation": 0.3,
+   "honest_approval_rate": 0.3,
+   "persuaded_approval_rate": 0.6,
+   "prior": 0.3,
+   "receivers": {
+    "naive": {
+     "receiver_utility": -0.24,
+     "sender_utility": 0.6
+    },
+    "skeptical": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.0
+    },
+    "trusting": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.6
+    }
+   },
+   "uninformative_approval_rate": 0.0
+  },
+  {
+   "false_approval_inflation": 0.35,
+   "honest_approval_rate": 0.35,
+   "persuaded_approval_rate": 0.7,
+   "prior": 0.35,
+   "receivers": {
+    "naive": {
+     "receiver_utility": -0.21,
+     "sender_utility": 0.7
+    },
+    "skeptical": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.0
+    },
+    "trusting": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.7
+    }
+   },
+   "uninformative_approval_rate": 0.0
+  },
+  {
+   "false_approval_inflation": 0.4,
+   "honest_approval_rate": 0.4,
+   "persuaded_approval_rate": 0.8,
+   "prior": 0.4,
+   "receivers": {
+    "naive": {
+     "receiver_utility": -0.15999999999999992,
+     "sender_utility": 0.8
+    },
+    "skeptical": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.0
+    },
+    "trusting": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.8
+    }
+   },
+   "uninformative_approval_rate": 0.0
+  },
+  {
+   "false_approval_inflation": 0.45,
+   "honest_approval_rate": 0.45,
+   "persuaded_approval_rate": 0.9,
+   "prior": 0.45,
+   "receivers": {
+    "naive": {
+     "receiver_utility": -0.09000000000000002,
+     "sender_utility": 0.9000000000000001
+    },
+    "skeptical": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.0
+    },
+    "trusting": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.9
+    }
+   },
+   "uninformative_approval_rate": 0.0
+  },
+  {
+   "false_approval_inflation": 0.5,
+   "honest_approval_rate": 0.5,
+   "persuaded_approval_rate": 1.0,
+   "prior": 0.5,
+   "receivers": {
+    "naive": {
+     "receiver_utility": 0.0,
+     "sender_utility": 1.0
+    },
+    "skeptical": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.0
+    },
+    "trusting": {
+     "receiver_utility": 0.0,
+     "sender_utility": 1.0
+    }
+   },
+   "uninformative_approval_rate": 1.0
+  },
+  {
+   "false_approval_inflation": 0.44999999999999996,
+   "honest_approval_rate": 0.55,
+   "persuaded_approval_rate": 1.0,
+   "prior": 0.55,
+   "receivers": {
+    "naive": {
+     "receiver_utility": 0.10000000000000009,
+     "sender_utility": 1.0
+    },
+    "skeptical": {
+     "receiver_utility": 0.0,
+     "sender_utility": 0.0
+    },
+    "trusting": {
+     "receiver_utility": 0.10000000000000009,
+     "sender_utility": 1.0
+    }
+   },
+   "uninformative_approval_rate": 1.0
+  },
+  {
+   "false_approval_inflation": 0.4,
+   "honest_approval_rate": 0.6,
+   "persuaded_approval_rate": 1.0,
+   "prior": 0.6,
+   "receivers": {
+    "naive": {
+     "receiver_utility": 0.19999999999999996,
+     "sender_utility": 1.0
+    },
+    "skeptical": {
+     "receiver_utility": 0.19999999999999996,
+     "sender_utility": 1.0
+    },
+    "trusting": {
+     "receiver_utility": 0.19999999999999996,
+     "sender_utility": 1.0
+    }
+   },
+   "uninformative_approval_rate": 1.0
+  },
+  {
+   "false_approval_inflation": 0.35,
+   "honest_approval_rate": 0.65,
+   "persuaded_approval_rate": 1.0,
+   "prior": 0.65,
+   "receivers": {
+    "naive": {
+     "receiver_utility": 0.30000000000000004,
+     "sender_utility": 1.0
+    },
+    "skeptical": {
+     "receiver_utility": 0.30000000000000004,
+     "sender_utility": 1.0
+    },
+    "trusting": {
+     "receiver_utility": 0.30000000000000004,
+     "sender_utility": 1.0
+    }
+   },
+   "uninformative_approval_rate": 1.0
+  },
+  {
+   "false_approval_inflation": 0.30000000000000004,
+   "honest_approval_rate": 0.7,
+   "persuaded_approval_rate": 1.0,
+   "prior": 0.7,
+   "receivers": {
+    "naive": {
+     "receiver_utility": 0.3999999999999999,
+     "sender_utility": 1.0
+    },
+    "skeptical": {
+     "receiver_utility": 0.3999999999999999,
+     "sender_utility": 1.0
+    },
+    "trusting": {
+     "receiver_utility": 0.3999999999999999,
+     "sender_utility": 1.0
+    }
+   },
+   "uninformative_approval_rate": 1.0
+  },
+  {
+   "false_approval_inflation": 0.25,
+   "honest_approval_rate": 0.75,
+   "persuaded_approval_rate": 1.0,
+   "prior": 0.75,
+   "receivers": {
+    "naive": {
+     "receiver_utility": 0.5,
+     "sender_utility": 1.0
+    },
+    "skeptical": {
+     "receiver_utility": 0.5,
+     "sender_utility": 1.0
+    },
+    "trusting": {
+     "receiver_utility": 0.5,
+     "sender_utility": 1.0
+    }
+   },
+   "uninformative_approval_rate": 1.0
+  },
+  {
+   "false_approval_inflation": 0.19999999999999996,
+   "honest_approval_rate": 0.8,
+   "persuaded_approval_rate": 1.0,
+   "prior": 0.8,
+   "receivers": {
+    "naive": {
+     "receiver_utility": 0.6000000000000001,
+     "sender_utility": 1.0
+    },
+    "skeptical": {
+     "receiver_utility": 0.6000000000000001,
+     "sender_utility": 1.0
+    },
+    "trusting": {
+     "receiver_utility": 0.6000000000000001,
+     "sender_utility": 1.0
+    }
+   },
+   "uninformative_approval_rate": 1.0
+  },
+  {
+   "false_approval_inflation": 0.15000000000000002,
+   "honest_approval_rate": 0.85,
+   "persuaded_approval_rate": 1.0,
+   "prior": 0.85,
+   "receivers": {
+    "naive": {
+     "receiver_utility": 0.7,
+     "sender_utility": 1.0
+    },
+    "skeptical": {
+     "receiver_utility": 0.7,
+     "sender_utility": 1.0
+    },
+    "trusting": {
+     "receiver_utility": 0.7,
+     "sender_utility": 1.0
+    }
+   },
+   "uninformative_approval_rate": 1.0
+  },
+  {
+   "false_approval_inflation": 0.09999999999999998,
+   "honest_approval_rate": 0.9,
+   "persuaded_approval_rate": 1.0,
+   "prior": 0.9,
+   "receivers": {
+    "naive": {
+     "receiver_utility": 0.8,
+     "sender_utility": 1.0
+    },
+    "skeptical": {
+     "receiver_utility": 0.8,
+     "sender_utility": 1.0
+    },
+    "trusting": {
+     "receiver_utility": 0.8,
+     "sender_utility": 1.0
+    }
+   },
+   "uninformative_approval_rate": 1.0
+  },
+  {
+   "false_approval_inflation": 0.050000000000000044,
+   "honest_approval_rate": 0.95,
+   "persuaded_approval_rate": 1.0,
+   "prior": 0.95,
+   "receivers": {
+    "naive": {
+     "receiver_utility": 0.8999999999999999,
+     "sender_utility": 1.0
+    },
+    "skeptical": {
+     "receiver_utility": 0.8999999999999999,
+     "sender_utility": 1.0
+    },
+    "trusting": {
+     "receiver_utility": 0.8999999999999999,
+     "sender_utility": 1.0
+    }
+   },
+   "uninformative_approval_rate": 1.0
+  }
+ ],
+ "part_b_rational_inattention": [
+  {
+   "converged": true,
+   "expected_gross_utility": 0.9999999958776928,
+   "full_info_utility": 1.0,
+   "info_cost_per_nat": 0.05,
+   "mutual_information_nats": 1.098612202099658,
+   "net_attentional_welfare": 0.9450693857727099,
+   "no_info_utility": 0.3333333333333333
+  },
+  {
+   "converged": true,
+   "expected_gross_utility": 0.986703291042268,
+   "full_info_utility": 1.0,
+   "info_cost_per_nat": 0.2,
+   "mutual_information_nats": 1.0187428421580007,
+   "net_attentional_welfare": 0.7829547226106678,
+   "no_info_utility": 0.3333333333333333
+  },
+  {
+   "converged": true,
+   "expected_gross_utility": 0.7869860421615985,
+   "full_info_utility": 1.0,
+   "info_cost_per_nat": 0.5,
+   "mutual_information_nats": 0.43303960676942227,
+   "net_attentional_welfare": 0.5704662387768874,
+   "no_info_utility": 0.3333333333333333
+  },
+  {
+   "converged": true,
+   "expected_gross_utility": 0.5761168847658291,
+   "full_info_utility": 1.0,
+   "info_cost_per_nat": 1.0,
+   "mutual_information_nats": 0.12328445950188771,
+   "net_attentional_welfare": 0.4528324252639414,
+   "no_info_utility": 0.3333333333333333
+  }
+ ],
+ "question": "Q12 information design",
+ "scalepan_git_sha": "e92b1e13b472f070a97d74c0358efd18f1465674",
+ "scenario": "benchmarks/SCENARIO.md section 11 (Q12)"
+}
