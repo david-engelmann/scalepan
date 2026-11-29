@@ -1,0 +1,35 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "greedy_density_mean": 90.40402361961259,
+   "greedy_gain_mean": 85.6323238829558,
+   "kantor_mean_realized_utility": 90.3811289301081,
+   "kantor_over_budget_rounds": 0,
+   "kantor_regret_vs_optimum": 1.4267803049716652,
+   "optimum_mean": 91.80790923507976,
+   "policy": "truthful"
+  },
+  {
+   "greedy_density_mean": 87.4216201739668,
+   "greedy_gain_mean": 81.936046596375,
+   "kantor_mean_realized_utility": 87.41474578898408,
+   "kantor_over_budget_rounds": 0,
+   "kantor_regret_vs_optimum": 4.39316344609569,
+   "optimum_mean": 91.80790923507976,
+   "policy": "strategic"
+  },
+  {
+   "greedy_density_mean": 87.46849524888076,
+   "greedy_gain_mean": 82.31475948891524,
+   "kantor_mean_realized_utility": 87.46162086389802,
+   "kantor_over_budget_rounds": 0,
+   "kantor_regret_vs_optimum": 4.346288371181739,
+   "optimum_mean": 91.80790923507976,
+   "policy": "adaptive"
+  }
+ ],
+ "question": "Q11 context selection under a token budget",
+ "scalepan_git_sha": "e92b1e13b472f070a97d74c0358efd18f1465674",
+ "scenario": "benchmarks/SCENARIO.md section 11 (Q11)"
+}
