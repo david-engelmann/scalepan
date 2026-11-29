@@ -4,24 +4,48 @@
   {
    "market_brier": 0.00528545607038493,
    "market_minus_mean_brier": -0.05978208078325781,
+   "market_vs_mean_brier_gap": {
+    "ci95_hi": 0.0724700785602789,
+    "ci95_lo": 0.047730977664773036,
+    "mean_diff": 0.05978208078325779,
+    "resamples": 2000.0
+   },
    "mean_brier": 0.06506753685364274,
    "policy": "truthful"
   },
   {
    "market_brier": 0.005544000232769138,
    "market_minus_mean_brier": -0.06427071515336283,
+   "market_vs_mean_brier_gap": {
+    "ci95_hi": 0.07770844317488285,
+    "ci95_lo": 0.052497196552192975,
+    "mean_diff": 0.06427071515336275,
+    "resamples": 2000.0
+   },
    "mean_brier": 0.06981471538613196,
    "policy": "adversarial_clones"
   },
   {
    "market_brier": 0.0013240423841552457,
    "market_minus_mean_brier": -0.06113908091142215,
+   "market_vs_mean_brier_gap": {
+    "ci95_hi": 0.07492070081372432,
+    "ci95_lo": 0.04740137044583435,
+    "mean_diff": 0.0611390809114221,
+    "resamples": 2000.0
+   },
    "mean_brier": 0.0624631232955774,
    "policy": "strategic_shading"
   },
   {
    "market_brier": 0.005552441528674165,
    "market_minus_mean_brier": -0.1378305916368488,
+   "market_vs_mean_brier_gap": {
+    "ci95_hi": 0.1526669485680942,
+    "ci95_lo": 0.12314803680124432,
+    "mean_diff": 0.13783059163684877,
+    "resamples": 2000.0
+   },
    "mean_brier": 0.14338303316552295,
    "policy": "adaptive_herding"
   }
@@ -29,6 +53,6 @@
  "deceptive_rate": 0.12,
  "n_tasks": 600,
  "question": "Q5 agent decision models",
- "scalepan_git_sha": "3581ddd526e86c7629a14dde3c400eef9fb1b2af",
+ "scalepan_git_sha": "3763f4abca1aea26ee1cf8bf22bf424463752480",
  "scenario": "benchmarks/SCENARIO.md section 8"
 }

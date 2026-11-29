@@ -58,6 +58,34 @@ def judge_panel(base: int, t: int, deceptive_rate: float) -> tuple[int, bool, di
     return y, deceptive, quotes
 
 
+def paired_bootstrap_ci(
+    diffs: list[float], base: int, stream_id: int, resamples: int = 2000
+) -> dict[str, float]:
+    """Paired bootstrap 95% CI for the mean of per-item differences.
+
+    Registered in SCENARIO.md Amendment 4 (adopted from the SimOpt
+    and ForecastBench practice of reporting uncertainty beside every
+    headline number). Resample indices come from the registered
+    stream layout: resample r, position j draws
+    u01(base * 1000003 + (stream_id * 100000 + r) * 1000 + (j % 997)).
+    """
+    n = len(diffs)
+    means: list[float] = []
+    for r in range(resamples):
+        total = 0.0
+        for j in range(n):
+            idx = int(u01(base * 1000003 + (stream_id * 100000 + r) * 1000 + (j % 997)) * n)
+            total += diffs[min(idx, n - 1)]
+        means.append(total / n)
+    means.sort()
+    return {
+        "mean_diff": sum(diffs) / n,
+        "ci95_lo": means[int(0.025 * resamples)],
+        "ci95_hi": means[int(0.975 * resamples) - 1],
+        "resamples": float(resamples),
+    }
+
+
 def time_repeated(fn: Callable[[], T], runs: int = 5) -> dict[str, float]:
     """Median and IQR wall time (seconds) over repeated runs."""
     times: list[float] = []

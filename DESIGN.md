@@ -229,77 +229,207 @@ pooled into a single reassuring average.
   There is no established cross-mechanism league table in the
   literature, which is itself evidence for section 1's position.
 
-## 6b. External landscape (added under David's big-decision research rule, 2026-11-29)
+## 6b. External landscape (primary sources; rebuilt 2026-11-29 under David's big-decision research rule)
 
-What the wider field already built, and what scalepan takes from
-each line of work:
+This section was rebuilt from primary sources after David's
+widening order: the design record must be informed by the current
+state of the art, not only by the eleven repos' internal logic.
+Each entry names the primary source, the method scalepan adopts or
+beats, and where the suite's ground is unoccupied. An earlier,
+shorter version of this section shipped in v0.1.0; this rebuild
+supersedes it, and SCENARIO Amendment 4 records the two method
+adoptions that follow from it.
 
-- **Game and multi-agent frameworks.** OpenSpiel (DeepMind) is the
-  reference framework for game-theoretic evaluation; its central
-  lesson for scalepan is metric choice: in multi-agent settings a
-  raw win rate is meaningless without the opponent pool, so the
-  field uses pool-independent measures such as exploitability and
-  NashConv, the distance to an unexploitable profile. scalepan's
-  counterpart is the maximum profitable deviation and the
-  best-of-grid adversary: never a score against one fixed opponent.
-  PettingZoo standardized the multi-agent environment API, and
-  BenchMARL standardized the benchmarking pipeline on top of it;
-  Melting Pot's contribution is evaluating generalization to new
-  co-players rather than new tasks, which is the direct ancestor of
-  scalepan's decision-model axis (section 3b). SMACv2 randomizes its
-  scenarios specifically to resist benchmark overfitting, the same
-  failure pre-registration guards against here.
-- **Simulation-optimization testbeds.** SimOpt (Eckman et al.) is
-  the mature testbed for comparing stochastic solvers: a shared
-  problem library, automated common random numbers with stream and
-  substream control, and bootstrapped error estimates as defaults.
-  scalepan adopts all three defaults (one registered stream layout,
-  CRN everywhere, uncertainty reported beside every headline
-  number). Recent work on paired-seed evaluation in multi-agent
-  economic simulation confirms the size of the prize: pairing seeds
-  across contenders recovers most of the statistical power that
-  independent runs discard.
-- **Empirical mechanism design.** The RegretNet line (Dütting et
-  al.) evaluates learned auction mechanisms by empirical regret,
-  the measured gain from optimal misreporting, rather than by
-  assumed truthfulness; the mechanism-testing literature layers
-  evidence as theory, then simulation across a library of agent
-  behaviours (equilibrium, heuristic, level-k, logit, learning,
-  and scripted failure-mode agents), then automated property
-  checks that search for profitable deviations, then stress
-  scenarios. scalepan's policy menu in section 3b mirrors that
-  behaviour library, and its later vickrey family is registered to
-  report deviation profit in exactly the empirical-regret form.
-- **Forecast and monitoring evaluation.** Proper scoring rules
-  (Brier 1950, log score) and calibration decomposition are the
-  settled standard brierbook is judged by. For sequential
-  monitoring, the anytime-valid literature (Ville's inequality;
-  Howard, Ramdas and collaborators on e-processes and confidence
-  sequences) supplies both wald's methods and the evaluation
-  standard: a monitor is judged first on whether its realized
-  Type-I rate respects its nominal level under optional
-  continuation, which is why Q3's null regime is primary and the
-  peeking z-test's delay advantage is reported as an artifact.
-- **Agent evaluation harnesses.** HELM, Inspect, and the
-  task-suite practice of METR and SWE-bench established the
-  surrounding norms scalepan inherits: versioned task sets,
-  published harness code, contamination awareness, and results
-  that name the exact scaffold and policy the agent ran. The
-  pre-registration norm itself comes from experimental science
-  (OSF-style registration): hypotheses, grids, and adversary rules
-  fixed before outcomes exist, amendments dated in the open. The
-  suite's own Chunk B protocol is that norm applied after the
-  3.87x failure; scalepan generalizes it from one flagship
-  benchmark to every comparison it ships.
-- **What does not exist.** No established framework benchmarks
-  heterogeneous mechanism libraries against each other per
-  decision, with decision-model variation as a first-class axis.
-  The MARL suites benchmark policies in shared games; the
-  mechanism literature benchmarks one mechanism family at a time.
-  scalepan's niche, per-decision comparisons across a mechanism
-  suite with a shared integrity protocol, is unoccupied, which is
-  precisely why section 1 refuses the league-table form those
-  frameworks can support and scalepan cannot.
+### Agent markets and mechanism design for agent economies
+
+- Tomasev et al., "Virtual Agent Economies" (arXiv:2509.10147,
+  2025, Google DeepMind). The framing paper for the field: agent
+  economies classified by origin (emergent or intentional) and
+  separateness (permeable or impermeable), with auction mechanisms
+  for resource allocation and preference resolution, reputation
+  management, and auditability named as the steerability levers.
+  scalepan's suite is a parts kit for exactly those levers; the
+  paper proposes the architecture but benchmarks no mechanism.
+- Gemp et al., "Decentralized LLM Workflows via Sequential
+  Auctions" (arXiv, Google DeepMind). The strongest empirical
+  agent-market study: LLM agents buy and sell task state through
+  sequential auctions under three protocols (first-price,
+  second-price, Credit-Conserving Vickrey), four bidding
+  algorithms, and imperfect competition with strategic bid
+  shading. Its evaluation varies the bidder population and the
+  protocol jointly, which is the decision-model axis applied to
+  allocation; scalepan adopts that joint variation for its
+  deferred allocation family and cites this as the bar.
+- Dutting, Mirrokni, Paes Leme, Xu, Zuo, "Mechanism Design for
+  Large Language Models" (WWW 2024; IJCAI 2025 extended abstract).
+  Auctions where agents' preferences are themselves LLMs, with
+  token-by-token aggregation and incentive properties reduced to a
+  monotonicity condition. Establishes that mechanism design for
+  LLM participants is a live research field with its own
+  solution concepts, not an application of textbook auctions.
+- Yang et al., "Agent Exchange: Shaping the Future of AI Agent
+  Economics" (arXiv:2507.03904, 2025). AEX, a real-time-bidding
+  style exchange architecture for agent marketplaces (user-side
+  platform, agent-side platform, agent hubs, data platform).
+  Infrastructure proposal, no comparative evaluation; scalepan
+  supplies the missing evaluation layer for mechanisms of this
+  kind.
+- Alazraki et al., "Scaling Small Agents Through Strategy
+  Auctions" (SALE). Agents bid strategic plans scored by a
+  cost-value mechanism; per-task routing by auction beats static
+  routers on cost and quality. Direct evidence that
+  kantor/weitzman-style selection mechanisms are the field's
+  current frontier for agent routing, and that the comparison
+  form is mechanism versus strongest router baseline, as
+  registered here.
+- The commerce protocols are primary sources too: Google's Agent
+  Payments Protocol (AP2, September 2025) with cryptographically
+  signed intent and cart mandates, and OpenAI/Stripe's Agentic
+  Commerce Protocol (ACP, September 2025) with delegated payment
+  tokens. Both define how agent transactions will actually be
+  authorized and settled; neither evaluates the mechanisms that
+  decide among agents. AP2's mandate is, in mechanism terms, a
+  registered commitment device, and scalepan's pre-registration
+  discipline is its research analogue.
+
+### Compute and tool allocation by auction and pricing
+
+- Harris, Prasad, Trockman, Haghtalab, Jordan, "Inference
+  Auctions" (arXiv:2609.40070, 2026). The first auction for LLM
+  inference priority: users bid for queue position, VCG payments
+  computed efficiently over cache-aware (DFS) schedules, welfare
+  up with latency and cache utilization preserved on SGLang. The
+  evaluation standard it sets, welfare reported jointly with the
+  systems quantities the mechanism must not degrade, is the form
+  scalepan's Q4 and deferred allocation families follow: never
+  welfare alone.
+- Ghodsi et al., "Dominant Resource Fairness" (NSDI 2011). The
+  canonical multi-resource allocation mechanism, defined by four
+  properties: sharing incentive, strategy-proofness,
+  envy-freeness, Pareto efficiency. scalepan adopts the property
+  checklist as reporting requirements for any allocation
+  comparison (Amendment 4): a welfare win that fails
+  strategy-proofness checks is reported as such.
+- The classical foundations the suite implements and is judged
+  against: Myerson (1981) optimal auctions, Vickrey (1961),
+  Clarke (1971) and Groves (1973) for VCG, Eisenberg and Gale
+  (1959) for Fisher-market equilibrium (walras), Weitzman (1979)
+  for optimal sequential search (weitzman), Townsend (1979) for
+  costly state verification (chow), Gale and Shapley (1962) for
+  stable matching.
+
+### Reputation and credit systems
+
+- Kamvar, Schlosser, Garcia-Molina, "The EigenTrust Algorithm
+  for Reputation Management in P2P Networks" (WWW 2003). Global
+  trust as the principal eigenvector of normalized local trust,
+  evaluated under colluding malicious peers. The evaluation
+  lesson scalepan inherits: a reputation mechanism is only
+  evaluated under adversarial coalitions, never on honest traffic
+  alone, which Q5's adversarial-clone cell applies to brierbook.
+- Vishnumurthy, Chandrakumar, Sirer, "KARMA: A Secure Economic
+  Framework for Peer-to-Peer Resource Sharing" (2003). Credit
+  with bank-set accountability: every participant's balance is
+  maintained by a quorum of peers, making credit itself an
+  auditable mechanism. brierbook's stake-and-settle design sits
+  in this lineage; the deferred reputation work compares
+  score-based trust against credit-based trust under the same
+  adversarial cells.
+- Josang's beta reputation system (2001) and Prelec's Bayesian
+  Truth Serum (Science, 2004) bound the design space: subjective
+  probability aggregation of ratings on one side, incentive-
+  compatible elicitation without verification on the other.
+  Chen and Pennock's market scoring rules and Hanson's LMSR
+  (2003) are the forecasting-market machinery brierbook builds
+  on, and the standard its aggregation numbers are read against.
+
+### Forecasting and scoring harnesses
+
+- Karger et al., "ForecastBench: A Dynamic Benchmark of AI
+  Forecasting Capabilities" (arXiv:2409.19839, ICLR 2025). The
+  current standard for forecast evaluation: questions about
+  future events only, so no leakage; expert, public, and model
+  forecasters on identical questions; bootstrapped confidence
+  intervals on headline claims. Two adoptions: uncertainty beside
+  every headline number (Amendment 4), and the principle that a
+  forecasting claim is only as good as its anti-leakage
+  discipline, which in scalepan's synthetic setting translates to
+  pre-registered streams the mechanism cannot have been tuned on.
+- Gneiting and Raftery, "Strictly Proper Scoring Rules,
+  Prediction, and Estimation" (JASA, 2007). The foundation:
+  proper scores are the unique honest way to grade probabilistic
+  forecasts, and Murphy's decomposition separates calibration
+  from refinement. scalepan's core implements exactly this
+  scoring family, and Q1 reports ECE beside Brier for the same
+  reason.
+- Howard, Ramdas, McAuliffe, Sekhon, "Time-Uniform,
+  Nonparametric, Nonasymptotic Confidence Sequences" (Annals of
+  Statistics, 2021), building on Ville (1939). The anytime-valid
+  standard behind wald: a monitor's Type-I claim is a claim about
+  optional continuation, and Q3's design (null regime primary,
+  delay never reported without the realized Type-I rate) is this
+  literature applied as evaluation discipline.
+
+### Multi-agent evaluation and benchmark methodology
+
+- Lanctot et al., "OpenSpiel" (2019). The reference framework
+  for game-theoretic evaluation; its central lesson is that raw
+  win rates are meaningless without the opponent pool, so the
+  field uses pool-independent measures (exploitability,
+  NashConv). scalepan's counterpart is the maximum profitable
+  deviation under a best-of-grid adversary: never a score against
+  one fixed opponent.
+- Leibo et al., "Scalable Evaluation of Multi-Agent
+  Reinforcement Learning with Melting Pot" (ICML 2021).
+  Evaluation as generalization to novel co-players, with the
+  substrate/scenario separation: fixed simulation substrates,
+  registered scenario variations on top. This is the direct
+  ancestor of the decision-model axis in section 3b, and
+  scalepan's scenario files follow its separation.
+- Eckman et al., SimOpt (ACM TOMACS and Winter Simulation
+  Conference). The mature testbed for comparing stochastic
+  solvers: shared problem library, automated common random
+  numbers with stream control, bootstrapped error estimates by
+  default. scalepan adopts all three defaults. Recent paired-seed
+  work in multi-agent economic simulation confirms the size of
+  the prize: pairing recovers most of the power independent runs
+  discard.
+- Dutting et al., "Optimal Auctions through Deep Learning"
+  (ICML 2019; CACM 2021). RegretNet evaluates mechanisms by
+  empirical regret, the measured gain from optimal misreporting,
+  rather than assumed truthfulness. Amendment 4 adopts this form
+  for the deferred vickrey family: deviation profit reported as
+  empirical regret against a searched best response, the
+  strongest incentive evidence simulation can give.
+- The agent-eval mainstream: HELM (Liang et al., 2022,
+  multi-metric reporting as an institutional norm), AgentBench
+  (Liu et al., 2023, one agent across eight environments),
+  SWE-bench (Jimenez et al., 2024, functionally verified
+  outcomes), Inspect (UK AISI, evals as versioned reproducible
+  code), METR's task-suite practice. scalepan inherits their
+  shared norms: versioned task sets, published harness code,
+  functional rather than judged outcomes wherever the domain
+  allows, and results that name the exact policy the agent ran.
+
+### The frontier claim
+
+No source above benchmarks a heterogeneous mechanism library per
+decision, across decision-model variation, under a pre-registered
+integrity protocol. The MARL suites benchmark policies inside
+shared games; the mechanism literature benchmarks one family at a
+time; the agent-market papers propose architectures and evaluate
+single mechanisms against routers or fixed opponents; the
+commerce protocols specify transactions and evaluate nothing.
+The unoccupied ground, and scalepan's claim, is the cross-product:
+eleven mechanisms, four decision classes, four decision-model
+policies, every comparison pre-registered with its strongest
+baseline and its uncertainty attached. The proof design is the
+protocol itself: if the margins in section 8 of the README
+survive the registered adversarial cells with intervals that
+exclude zero, the claim stands on evidence no single-mechanism
+paper produces; where a margin fails or an interval crosses zero,
+that is published too, because the full-grid honesty rule is what
+makes the surviving claims worth believing.
 
 ## 7. Architecture
 

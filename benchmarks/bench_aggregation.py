@@ -11,7 +11,14 @@ import statistics
 from typing import Any
 
 from brierbook import Market
-from common import BASE_SEED, judge_panel, provenance, time_repeated, write_results
+from common import (
+    BASE_SEED,
+    judge_panel,
+    paired_bootstrap_ci,
+    provenance,
+    time_repeated,
+    write_results,
+)
 from scalepan import brier_loss, expected_calibration_error, log_loss
 
 JUDGES = ["det_sig", "cal_judge", "clone_1", "clone_2", "clone_3"]
@@ -51,6 +58,13 @@ def run_cell(deceptive_rate: float) -> dict[str, Any]:
             "log_loss": log_loss(ps, outcomes, 1e-6),
             "ece": expected_calibration_error(ps, outcomes, 10),
         }
+    diffs = [
+        (m - y) ** 2 - (k - y) ** 2
+        for m, k, y in zip(preds["mean"], preds["market"], outcomes)
+    ]
+    cell["market_vs_mean_brier_gap"] = paired_bootstrap_ci(
+        diffs, BASE_SEED, int(deceptive_rate * 100)
+    )
     judge_briers = {j: brier_loss(ps, outcomes) for j, ps in per_judge.items()}
     best = min(judge_briers, key=lambda j: judge_briers[j])
     cell["best_judge_oracle"] = {"judge": best, "brier": judge_briers[best]}
