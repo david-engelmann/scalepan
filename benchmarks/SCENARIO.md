@@ -207,6 +207,77 @@ decision policies, and adaptive agents aim at the policy.
   null stream).
 - Output: results/decision_axis.json.
 
+## 10. Deferred families (registered 2026-11-29, Amendment 5)
+
+Registered before any code for these families exists. All three
+carry the decision-model axis: every family runs under truthful
+participants and under at least one strategic policy, and results
+are reported per cell, never pooled.
+
+### Q8 Attribution accuracy (harsanyi)
+
+- Question: how close do cheap attribution methods land to exact
+  Shapley values, at matched compute?
+- Games: 200 registered cooperative games, 6 players each. Game g
+  uses stream base + g * 7919. Two kinds alternating: weighted
+  voting (weights from draws k=1..6 scaled to 1..9, quota 0.5 of
+  total weight) and random convex (characteristic values from a
+  random supermodular construction over draws k=10..73).
+- Methods: exact Shapley (harsanyi, ground truth), leave-one-out
+  marginal at the grand coalition, Monte Carlo permutation
+  sampling at 64, 256, and 1024 permutations (draws from the game
+  stream, offsets k=1000+).
+- Metric: mean squared error of each method's attribution vector
+  against exact Shapley, per game kind; evaluation counts reported
+  beside errors (exact 64 coalition evaluations at n=6, LOO 7,
+  MC equal to its permutation count times n).
+- Output: results/attribution.json.
+
+### Q9 Deviation profit as empirical regret (vickrey)
+
+- Question: what does a bidder gain by deviating from truthful
+  bidding, measured as empirical regret in the RegretNet sense?
+- Setting: single-item auctions, 4 bidders, values iid from the
+  stream (u01 at k=2000+i per auction), 2000 auctions per cell.
+  Mechanisms: vickrey second-price (from the vickrey package) and
+  a first-price sealed-bid implemented in the bench as the
+  contrast mechanism.
+- Policies: all-truthful; one strategic bidder shading by each
+  factor in {0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.05, 1.1} (best of
+  grid reported, full grid in the JSON); one adaptive bidder whose
+  shading factor moves toward the best factor of the previous 200
+  auctions.
+- Metrics: the strategic bidder's mean utility per auction under
+  truthful play and under its best grid factor (empirical regret
+  is the difference, floored at zero for the headline), total
+  welfare per cell.
+- Registered expectation, stated before running: second-price
+  empirical regret near zero (dominant strategy), first-price
+  regret materially positive. Either result is published.
+- Output: results/deviation.json.
+
+### Q10 Allocation clearing (deror)
+
+- Question: what does deror's clearing add over naive clearing,
+  and what does quote shading cost it?
+- Setting: 300 rounds; each round draws 12 buy and 12 sell limit
+  orders from the stream (prices 90..110 around a latent 100,
+  quantities 1..10). Latent stream base + round * 7919, offsets
+  k=3000+.
+- Contenders: deror clearing (the package's own engine),
+  fixed-price clearing at 100, no-trade (welfare zero, the floor).
+- Policies: truthful quotes; strategic shading (buys bid 3 lower,
+  sells ask 3 higher); adaptive shading (shade grows by 1 every
+  50 rounds to a cap of 6).
+- Metrics: realized welfare (sum over trades of buy price limit
+  minus sell price limit times quantity, the gains from trade the
+  clearing actually captures against the submitted limits),
+  fill rate, per policy cell.
+- Collision note: this family prices deror's clearing alone. The
+  composed walras stack comparison remains Chunk B's surface and
+  is cited, not duplicated.
+- Output: results/allocation.json.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -252,3 +323,10 @@ decision policies, and adaptive agents aim at the policy.
   carry no interval until a registered per-item decomposition
   exists; inventing one post hoc is exactly what this protocol
   forbids.
+- Amendment 5 (2026-11-29, before any Q8, Q9, or Q10 code was
+  written or run): adds section 10, registering the three deferred
+  families (harsanyi attribution accuracy, vickrey deviation
+  profit as empirical regret, deror allocation clearing), each
+  with the decision-model axis built in and each in the stronger
+  form Amendment 4 adopted from the landscape. Q1 to Q7 are
+  unchanged.
