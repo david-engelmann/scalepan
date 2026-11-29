@@ -228,3 +228,27 @@ decision policies, and adaptive agents aim at the policy.
   posterior inflation; wald's monitors under adaptive burst-timed
   slips), per David's full statement of the axis ruling. Q1 to Q5
   are unchanged.
+- Amendment 4 (2026-11-29, after the v0.1.0 results existed, under
+  David's widened research order of the same day): the design
+  record's external landscape was rebuilt from primary sources
+  (DESIGN.md section 6b) and the lock was re-audited against it.
+  Two method adoptions follow from that audit, and no scenario
+  constant, stream, grid, or metric changes. (1) Every headline
+  paired gap that has per-item data (Q1 and Q5, market versus mean
+  Brier) now also reports a paired bootstrap 95 percent confidence
+  interval, 2000 resamples, resample indices drawn from the
+  registered stream layout via common.paired_bootstrap_ci; the
+  point estimates are unchanged by construction, and the intervals
+  either confirm or qualify the claims already published, with any
+  qualification reported in the open. (2) The deferred families
+  (allocation, attribution, deviation profit) adopt the landscape's
+  stronger forms where they exist: deviation profit reported as
+  empirical regret in the RegretNet sense, attribution accuracy
+  against leave-one-out and Monte Carlo baselines at matched
+  compute, and allocation welfare reported beside the Dominant
+  Resource Fairness property checks (sharing incentive,
+  strategy-proofness, envy-freeness) rather than as welfare alone.
+  Families without per-item data (Q2 welfare, Q4 net utility)
+  carry no interval until a registered per-item decomposition
+  exists; inventing one post hoc is exactly what this protocol
+  forbids.

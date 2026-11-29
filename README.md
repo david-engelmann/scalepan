@@ -72,6 +72,10 @@ The z-test looks faster only because it alarms on almost half of all clean strea
 
 The market's margin survives every policy cell and widens under herding, where the clones stop carrying independent information and the unweighted mean collapses.
 
+**Uncertainty** (Amendment 4, paired bootstrap with 2000 resamples, from `aggregation.json` and `strategic.json`)
+
+Every headline market-versus-mean Brier gap now carries a 95 percent confidence interval, and every interval excludes zero. At deceptive rate 0.12 the gap is 0.0598 with interval 0.0479 to 0.0715. Across the Q5 policy cells the intervals run 0.0477 to 0.0725 for truthful, 0.0525 to 0.0777 for adversarial clones, 0.0474 to 0.0749 for strategic shading, and 0.1231 to 0.1527 for adaptive herding.
+
 **Q6 and Q7 Decision-policy stress** (the suite's own decision machinery across the same axis, from `decision_axis.json`)
 
 Under strategic posterior inflation the ladder's net utility moves from 31087.6 to 29968.5, and under adaptive inflation to 29160.0, while the best static cutoff stays at 13170.0, so the ladder's margin narrows from 17917.6 to 15990.0 but does not close. Under burst-timed slips both monitors detect faster (e-process mean delay 57.0 under spread timing, 5.1 under bursts; z-test 27.4 and 2.9), at the same detection shares as the spread cells.

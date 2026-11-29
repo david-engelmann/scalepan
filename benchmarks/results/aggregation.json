@@ -17,6 +17,12 @@
     "ece": 0.06652278980006941,
     "log_loss": 0.0690527924768897
    },
+   "market_vs_mean_brier_gap": {
+    "ci95_hi": 0.03511157622755659,
+    "ci95_lo": 0.019774332671265413,
+    "mean_diff": 0.027399075600910542,
+    "resamples": 2000.0
+   },
    "mean": {
     "brier": 0.032174786915601467,
     "ece": 0.12793086401466647,
@@ -51,6 +57,12 @@
     "brier": 0.00528545607038493,
     "ece": 0.06707524802470327,
     "log_loss": 0.07011718304573136
+   },
+   "market_vs_mean_brier_gap": {
+    "ci95_hi": 0.07149914496064688,
+    "ci95_lo": 0.047861777611580295,
+    "mean_diff": 0.05978208078325779,
+    "resamples": 2000.0
    },
    "mean": {
     "brier": 0.06506753685364274,
@@ -87,6 +99,12 @@
     "ece": 0.06853456653431923,
     "log_loss": 0.07219160814666523
    },
+   "market_vs_mean_brier_gap": {
+    "ci95_hi": 0.12078066833866913,
+    "ci95_lo": 0.09052364297271995,
+    "mean_diff": 0.10512277178196545,
+    "resamples": 2000.0
+   },
    "mean": {
     "brier": 0.1109256759039365,
     "ece": 0.22548750148194105,
@@ -108,11 +126,11 @@
   }
  ],
  "market_timing_central_cell": {
-  "iqr_s": 0.05813200000056895,
-  "median_s": 0.08111930799987022,
+  "iqr_s": 0.693024071000309,
+  "median_s": 7.623328955000034,
   "runs": 5.0
  },
  "question": "Q1 aggregation",
- "scalepan_git_sha": "3581ddd526e86c7629a14dde3c400eef9fb1b2af",
+ "scalepan_git_sha": "3763f4abca1aea26ee1cf8bf22bf424463752480",
  "scenario": "benchmarks/SCENARIO.md section 3"
 }

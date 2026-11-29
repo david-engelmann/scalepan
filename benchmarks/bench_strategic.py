@@ -12,7 +12,14 @@ import statistics
 from typing import Any
 
 from brierbook import Market
-from common import BASE_SEED, clip, judge_panel, provenance, write_results
+from common import (
+    BASE_SEED,
+    clip,
+    judge_panel,
+    paired_bootstrap_ci,
+    provenance,
+    write_results,
+)
 from scalepan import brier_loss
 
 JUDGES = ["det_sig", "cal_judge", "clone_1", "clone_2", "clone_3"]
@@ -57,11 +64,18 @@ def run_policy(policy: str) -> dict[str, Any]:
         mean_preds.append(statistics.fmean(adjusted[j] for j in JUDGES))
     market_brier = brier_loss(market_preds, outcomes)
     mean_brier = brier_loss(mean_preds, outcomes)
+    diffs = [
+        (m - y) ** 2 - (k - y) ** 2
+        for m, k, y in zip(mean_preds, market_preds, outcomes)
+    ]
     return {
         "policy": policy,
         "market_brier": market_brier,
         "mean_brier": mean_brier,
         "market_minus_mean_brier": market_brier - mean_brier,
+        "market_vs_mean_brier_gap": paired_bootstrap_ci(
+            diffs, BASE_SEED, 500 + POLICIES.index(policy)
+        ),
     }
 
 
