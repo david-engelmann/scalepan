@@ -1,0 +1,94 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "fixed_fee": {
+    "mean_admissions_per_epoch": 17.2,
+    "mean_welfare_per_epoch": 474.5259547819088
+   },
+   "free": {
+    "mean_admissions_per_epoch": 16.985,
+    "mean_welfare_per_epoch": 457.58740660257615
+   },
+   "pigou": {
+    "controller_realized_net_welfare_total": 142060.42406439225,
+    "mean_admissions_per_epoch": 20.31,
+    "mean_welfare_per_epoch": 703.2365396992105
+   },
+   "policy": "truthful"
+  },
+  {
+   "fixed_fee": {
+    "mean_admissions_per_epoch": 17.045,
+    "mean_welfare_per_epoch": 461.4131070370032
+   },
+   "free": {
+    "mean_admissions_per_epoch": 16.985,
+    "mean_welfare_per_epoch": 457.58740660257615
+   },
+   "pigou": {
+    "controller_realized_net_welfare_total": 213090.63609658848,
+    "mean_admissions_per_epoch": 20.31,
+    "mean_welfare_per_epoch": 703.2365396992105
+   },
+   "policy": "strategic"
+  },
+  {
+   "fixed_fee": {
+    "mean_admissions_per_epoch": 17.045,
+    "mean_welfare_per_epoch": 461.57003563439366
+   },
+   "free": {
+    "mean_admissions_per_epoch": 16.985,
+    "mean_welfare_per_epoch": 457.58740660257615
+   },
+   "pigou": {
+    "controller_realized_net_welfare_total": 213202.817735257,
+    "mean_admissions_per_epoch": 20.31,
+    "mean_welfare_per_epoch": 703.2365396992105
+   },
+   "policy": "adaptive"
+  }
+ ],
+ "part_b_naor": [
+  {
+   "arrival_rate": 2.0,
+   "deadweight_loss_recovered": 0.0,
+   "optimal_threshold": 20,
+   "optimal_toll": 17.95,
+   "selfish_threshold": 200,
+   "social_welfare_optimal": 39.7499999999997,
+   "social_welfare_selfish": 39.75
+  },
+  {
+   "arrival_rate": 4.0,
+   "deadweight_loss_recovered": 0.0,
+   "optimal_threshold": 34,
+   "optimal_toll": 16.55,
+   "selfish_threshold": 200,
+   "social_welfare_optimal": 79.33333333333232,
+   "social_welfare_selfish": 79.33333333333333
+  },
+  {
+   "arrival_rate": 6.0,
+   "deadweight_loss_recovered": 0.0,
+   "optimal_threshold": 58,
+   "optimal_toll": 14.149999999999999,
+   "selfish_threshold": 200,
+   "social_welfare_optimal": 118.4999999999983,
+   "social_welfare_selfish": 118.5
+  },
+  {
+   "arrival_rate": 8.0,
+   "deadweight_loss_recovered": 0.0002177925725845853,
+   "optimal_threshold": 43,
+   "optimal_toll": 15.649999999999999,
+   "selfish_threshold": 200,
+   "social_welfare_optimal": 156.00021779257258,
+   "social_welfare_selfish": 156.0
+  }
+ ],
+ "question": "Q13 externality pricing",
+ "scalepan_git_sha": "798216343e1d10c426a24626eff7d21d4cd17eae",
+ "scenario": "benchmarks/SCENARIO.md section 12 (Q13)"
+}
