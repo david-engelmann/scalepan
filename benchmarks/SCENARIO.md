@@ -330,3 +330,58 @@ are reported per cell, never pooled.
   with the decision-model axis built in and each in the stronger
   form Amendment 4 adopted from the landscape. Q1 to Q7 are
   unchanged.
+- Amendment 6 (2026-11-29, before any Q8, Q9, or Q10 code was
+  written or run): API-surface adaptations, forced by the
+  packages' real surfaces as probed firsthand from the installed
+  packages, with the incentive questions unchanged. Q8 needs no
+  adaptation (harsanyi's AttributionEngine takes coalition
+  observations exactly as registered; scalepan's own exact_shapley
+  cross-checks the engine's values on every game and the maximum
+  disagreement is reported). Q9: the vickrey package implements a
+  VCG scoring procurement auction (ScoreAuction), not a forward
+  single-item second-price sale, so the family runs in procurement
+  form: all bids carry quality 1.0 and latency 0.0 (gross
+  valuation 100 for every bidder, probed), bidder costs are
+  20 + 80 * u01 at registered offsets k = 200 + i on the auction
+  stream, the winner is the lowest ask and pays the second-lowest
+  ask (probed: asks 50/60/70 clear at payment 60, and inflating
+  the winning ask to 59 leaves the payment at 60). The deviation
+  variable is the ask multiplier on the strategic bidder's true
+  cost, grid {0.9, 0.95, 1.0, 1.05, 1.1, 1.25, 1.5, 2.0} replacing
+  the forward-auction shading grid (the mirror image: in
+  procurement, misreporting means asking away from cost). The
+  first-price contrast pays the winner its own ask. The adaptive
+  cell re-evaluates each completed 200-auction block
+  counterfactually over the grid and adopts the best factor for
+  the next block. The registered expectation is unchanged in
+  substance: empirical regret near zero under the VCG mechanism,
+  materially positive under first-price. Q10: deror's
+  Clearinghouse clears Walrasian resource matching
+  (match_walrasian over ValuationRequests with capacities, karma
+  debits at clearing prices, probed), not a limit-order book, so
+  the family runs as registered in spirit on that surface: 300
+  rounds, 16 agents, 4 resources (gpu, cpu, mem, io) with
+  capacities {2, 3, 3, 2}, true valuations 5 + 60 * u01 at
+  offsets k = 3000 + agent * 10 + resource on the round stream
+  (round stream base + round * 7919). Contenders: deror
+  match_walrasian on a fresh Clearinghouse per round, a greedy
+  first-come baseline implemented in the bench (agents in stream
+  order take their highest-valued resource with capacity left),
+  and no-trade as the floor. Policies: truthful reports; strategic
+  misreport (top resource reported at 1.4 times value, others at
+  0.7); adaptive misreport (the top-resource multiplier grows
+  from 1.0 to 1.6 across rounds). Metrics: realized welfare (sum
+  of true valuations of assignments), fill rate (assignments over
+  total capacity), per policy cell. Q1 to Q8 are unchanged.
+- Amendment 7 (2026-11-29, after the first Q10 run attempt failed
+  on a runtime constraint before producing any output): deror's
+  Clearinghouse validates bids against each agent's karma balance
+  (default initial karma 100), and match_walrasian rejects a
+  clearing whose implied bid exceeds the balance (observed error:
+  invalid bid 100.81 for an agent with balance 100). The bench
+  therefore constructs each round's Clearinghouse with
+  initial_karma 1000 and max_karma 10000 so the cap never binds at this family's
+  valuation scale; the cap itself is a mechanism property worth
+  noting, and at production scale it is a real constraint on
+  expressible valuations. No stream, metric, or policy changed,
+  and no Q10 result existed under the old setting.
