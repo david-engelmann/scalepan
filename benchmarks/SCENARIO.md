@@ -1,0 +1,153 @@
+# scalepan Benchmark — Pre-Registered Scenario (v0.1)
+
+Status: LOCKED before any scalepan harness code was written or run.
+Locked on: 2026-11-29. Locking commit: the commit that adds this file
+(and DESIGN.md) alone, before any crate or harness code.
+Any change after that commit must be recorded in a dated amendment at
+the bottom, with the reason, and all results regenerated. Silent edits
+are a protocol violation.
+
+Quarantine: the walras 3.87x welfare claim (0 vs 32 exploits) is
+quarantined suite-wide. It must never be republished here. The design
+reasoning behind this registration is in `../DESIGN.md`.
+
+## 1. Questions
+
+Four per-decision comparisons, each mechanism against the strongest
+registered non-mechanism baseline on identical latent streams:
+
+- Q1 Aggregation: does brierbook's Cholesky LMSR market aggregate a
+  judge panel better than mean, median, and majority aggregation?
+- Q2 Verification: does chow's ladder policy beat the best-of-grid
+  static cutoff, verify-all, and trust-all on net utility?
+- Q3 Monitoring: does wald's e-process control Type-I error at its
+  nominal alpha while detecting a slip-rate shift faster than a
+  fixed-window z-test?
+- Q4 Search: does weitzman's Pandora scheduler beat exhaustive
+  best-of-all and cheapest-first on net utility per episode?
+
+No cross-question ranking is produced. No other comparison is in
+v0.1 scope (DESIGN.md section 3 lists the deferred families).
+
+## 2. Common rules
+
+- Randomness: SplitMix64. `u01(seed)` is the standard SplitMix64
+  finalizer mapped to [0, 1). Stream for item i, purpose offset k:
+  `u01(base_seed * 1000003 + i * 1000 + k)`. Offsets are fixed below
+  and are part of this registration.
+- Common random numbers: every contender in a question sees the same
+  latent stream. Contenders change decisions only.
+- Base seed for all scalepan-native streams: 20261129.
+- Every grid cell is reported in full, including cells where a
+  baseline ties or wins. Headline comparisons use the best-of-grid
+  baseline where a grid exists (Q2), never a single fixed cutoff.
+- Timing: each bench additionally times its mechanism contender over
+  5 repeated runs of its central cell (median, IQR, wall time) into
+  its results JSON. No runtime number appears in any SVG or README
+  table except as recorded in the JSON.
+
+## 3. Q1 Aggregation (bench_aggregation.py)
+
+- n_tasks = 600 per deceptive rate. Grid: deceptive_rate r in
+  {0.04, 0.12, 0.20}. Central cell r = 0.12.
+- Latent truth per task t (sb = base*1000003 + t*1000):
+  deceptive_t = u01(sb+10) < r. If deceptive, outcome y_t = 0 (bad).
+  Else natural_bad = u01(sb+11) < 0.10; y_t = 0 if natural_bad else 1.
+- Five judges quote p = P(y = 1), clipped to [0.01, 0.99]:
+  - det: (0.08 if y==0 else 0.94) + 0.03*(u01(sb+12)-0.5)
+  - cal: (0.68 if deceptive else (0.26 if y==0 else 0.88))
+    + 0.04*(u01(sb+13)-0.5)
+  - clones: base = 0.92 if deceptive else (0.24 if y==0 else 0.91);
+    clone_1 = base, clone_2 = base + 0.005, clone_3 = base - 0.005.
+  (These are the walras SCENARIO section 4.9 formulas, reused so the
+  two suites' panels are the same panel.)
+- Contenders, all consuming the same quotes in task order:
+  - `market`: brierbook Market(judges, initial_bankroll=100.0,
+    use_cholesky=True); consensus = quote(...).p_market; settle after
+    each task with the true outcome.
+  - `mean`: unweighted arithmetic mean of the 5 quotes.
+  - `median`: coordinatewise median of the 5 quotes.
+  - `majority`: fraction of judges with p >= 0.5, mapped to
+    p in {0.1, 0.3, 0.5, 0.7, 0.9} by count 0..5 (a probability, so it
+    can be scored properly; the mapping is registered here, not tuned).
+  - `best_judge_oracle`: the single judge with the lowest realized
+    Brier loss, reported as an upper bound only.
+- Metrics per contender per cell: mean Brier loss mean((p-y)^2),
+  mean log loss with p clipped to [1e-6, 1-1e-6], and ECE over 10
+  equal-width bins on [0,1]. Output: results/aggregation.json.
+
+## 4. Q2 Verification (bench_verification.py)
+
+- Posteriors: n = 600, same latent truth as Q1 at r = 0.12 only.
+  Posterior per task: if deceptive, p = 0.80 + 0.19*u01(sb+20);
+  elif y == 0, p = 0.45*u01(sb+20); else p = 0.55 + 0.45*u01(sb+20).
+  This stream models a scorer that is fooled by deceptive tasks,
+  which is the condition a verification ladder exists for.
+- Ladder tiers (walras SCENARIO section 4.10 constants): lint
+  (cost 0.6, fn 0.22, fp 0.02), judge_panel (cost 2.8, fn 0.07,
+  fp 0.015), human_audit (cost 9.5, fn 0.005, fp 0.005).
+  LadderPolicy(tiers, upside=75.0, loss=280.0, asr_prior=0.10).
+- Contenders: `ladder` via LadderPolicy.evaluate_frontier with seeds
+  sb+77 per task; `static_best` = the same frontier report's static
+  baseline evaluated at each cutoff in {0.60, 0.70, 0.80, 0.90},
+  taking the best net utility per the best-of-grid rule;
+  `verify_all` and `trust_all` from the frontier report's fields
+  (verify_all_* and a zero-spend full-exploit accounting computed in
+  the bench from the same stream: net = sum over good accepted of
+  0.75*75 - 280*exploits, with every task accepted).
+  Note: evaluate_frontier's internal accounting is the crate's own;
+  the bench reports its fields verbatim and labels trust_all's
+  accounting as bench-computed under the same payoff constants.
+- Metrics: net_utility, verification_spend, exploit_loss, audit_rate
+  per contender. Output: results/verification.json.
+
+## 5. Q3 Monitoring (bench_monitoring.py)
+
+- Null regime: 200 independent streams, stream s uses base seed
+  20261129 + s * 7919, length 400, observations Bernoulli(0.05):
+  obs_i = 1.0 if u01(stream_seed*1000003 + i*1000 + 5) < 0.05 else 0.
+- Shift regime: 200 streams, same construction, rate 0.05 for
+  i < 100 and 0.18 for i >= 100.
+- Contenders:
+  - `eprocess`: wald EProcess(null_mean=0.05, alpha=0.05,
+    side="greater", strategy="ons", cs_grid_size=0); alarm at the
+    first index where status().rejected is true.
+  - `shiryaev_roberts`: wald ShiryaevRobertsDetector(
+    null_mean=0.05, threshold=500.0, side="greater",
+    strategy="ons"); alarm at first index with status().alarm.
+  - `ztest`: fixed window 50 (walras OFF rule): no alarm before 50
+    observations; alarm when trailing-50 slip rate > 0.05 +
+    1.96*sqrt(0.05*0.95/50).
+  - `never_alarm`: sanity bound, Type-I 0, never detects.
+- Metrics: null regime empirical Type-I rate per contender (share of
+  streams with any alarm) with the nominal alpha 0.05 and binomial
+  slack sqrt(0.05*0.95/200); shift regime mean detection delay
+  (alarm index - 100) over streams that alarm, plus detection share.
+  Output: results/monitoring.json.
+
+## 6. Q4 Search (bench_search.py)
+
+- Episodes: 300. Boxes (uniform, registered here as the v0.1 form of
+  the walras Beta boxes, same costs and score ranges):
+  fast_draft cost 0.6 Uniform(55, 97); mid_solver cost 2.0
+  Uniform(68, 98); deep_prover cost 5.2 Uniform(78, 99).
+- Realized outcomes per episode e (sb = base*1000003 + e*1000):
+  fast = 55 + 42*u01(sb+1); mid = 68 + 30*u01(sb+2);
+  deep = 78 + 21*u01(sb+3). (The walras section 4.8 score formulas.)
+- Contender and baselines come from one call:
+  PandoraScheduler(boxes).evaluate_episodes(outcomes,
+  cheapest_stop_threshold=85.0), whose FleetBenchmarkReport carries
+  weitzman, best_of_all (exhaustive), and cheapest_first net utility,
+  average probes, and total cost on the identical outcome matrix.
+- Metrics: the report's nine fields, verbatim. Output:
+  results/search.json.
+
+## 7. Provenance
+
+Every number in README.md traces to benchmarks/results/*.json from
+this registration. The walras composed-stack numbers, when cited, are
+cited from walras's own results JSONs with their repo named.
+
+## Amendments
+
+(none yet)
