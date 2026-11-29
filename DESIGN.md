@@ -122,6 +122,49 @@ in the AE brief's Phase 2), kamenica rate-utility frontier (charged to
 kamenica Phase 2), harsanyi attribution accuracy (needs a ground-truth
 coalitional game corpus, designed in the next registration).
 
+## 3b. The agent decision-model axis (David's ruling, 2026-11-29)
+
+The agents inside a scenario are themselves a variable, not a fixed
+backdrop. Every scenario family declares the decision models its
+agents run, chosen from a standing menu, and varies them deliberately:
+
+- **Truthful**: agents report and act on their real signals.
+- **Strategic**: agents shade, extremize, or misreport where the
+  mechanism makes it profitable; the deviation profit is measured,
+  not assumed away.
+- **Adaptive**: agents herd, copy, learn, or reallocate across rounds
+  in response to the mechanism's past outputs.
+- **Adversarial**: agents coordinate against the mechanism (colluding
+  clones, deceptive tasks crafted to fool the scorer).
+
+A mechanism that wins only under truthful agents has a weaker claim
+than one whose margin survives the strategic and adversarial cells,
+and scalepan reports the margin per policy cell so the degradation,
+where it exists, is the headline rather than a footnote. v0.1
+implements this axis as Q5 (SCENARIO section 8): the aggregation
+panel under truthful, adversarial-clone, strategic-shading, and
+adaptive-herding policies, and as Q6 and Q7 (SCENARIO section 9):
+the verification ladder under strategic and adaptive posterior
+inflation, and the monitors under adaptive burst-timed slips.
+Later families extend the same axis to procurement (shirking and
+bid shading in vickrey's class).
+
+Two refinements of the axis matter. First, several suite members
+are themselves decision machinery, not neutral referees: chow
+decides when verification is worth its cost, wald decides when an
+evaluation has seen enough evidence, weitzman prices the decision
+to keep searching. Those decision policies are also stress-tested
+across the axis, because an adaptive participant aims at the
+decision rule, not at the payoff table (Q6 inflates exactly the
+posteriors chow's ladder reads). Second, this axis is where the
+suite meets peira's discipline: peira measures the adversarial
+robustness of decision models, and a mechanism whose participants
+adapt and game it is a decision model under adversarial pressure.
+scalepan's policy cells are the mechanism-design counterpart of
+peira's attack cases, and the reporting rule is the same one peira
+uses: a result counts per cell, under the named policy, never
+pooled into a single reassuring average.
+
 ## 4. Scenario corpus design
 
 - **Common random numbers everywhere.** One SplitMix64 stream per
@@ -185,6 +228,78 @@ coalitional game corpus, designed in the next registration).
   random numbers, and treat a tuned baseline as a protocol violation.
   There is no established cross-mechanism league table in the
   literature, which is itself evidence for section 1's position.
+
+## 6b. External landscape (added under David's big-decision research rule, 2026-11-29)
+
+What the wider field already built, and what scalepan takes from
+each line of work:
+
+- **Game and multi-agent frameworks.** OpenSpiel (DeepMind) is the
+  reference framework for game-theoretic evaluation; its central
+  lesson for scalepan is metric choice: in multi-agent settings a
+  raw win rate is meaningless without the opponent pool, so the
+  field uses pool-independent measures such as exploitability and
+  NashConv, the distance to an unexploitable profile. scalepan's
+  counterpart is the maximum profitable deviation and the
+  best-of-grid adversary: never a score against one fixed opponent.
+  PettingZoo standardized the multi-agent environment API, and
+  BenchMARL standardized the benchmarking pipeline on top of it;
+  Melting Pot's contribution is evaluating generalization to new
+  co-players rather than new tasks, which is the direct ancestor of
+  scalepan's decision-model axis (section 3b). SMACv2 randomizes its
+  scenarios specifically to resist benchmark overfitting, the same
+  failure pre-registration guards against here.
+- **Simulation-optimization testbeds.** SimOpt (Eckman et al.) is
+  the mature testbed for comparing stochastic solvers: a shared
+  problem library, automated common random numbers with stream and
+  substream control, and bootstrapped error estimates as defaults.
+  scalepan adopts all three defaults (one registered stream layout,
+  CRN everywhere, uncertainty reported beside every headline
+  number). Recent work on paired-seed evaluation in multi-agent
+  economic simulation confirms the size of the prize: pairing seeds
+  across contenders recovers most of the statistical power that
+  independent runs discard.
+- **Empirical mechanism design.** The RegretNet line (Dütting et
+  al.) evaluates learned auction mechanisms by empirical regret,
+  the measured gain from optimal misreporting, rather than by
+  assumed truthfulness; the mechanism-testing literature layers
+  evidence as theory, then simulation across a library of agent
+  behaviours (equilibrium, heuristic, level-k, logit, learning,
+  and scripted failure-mode agents), then automated property
+  checks that search for profitable deviations, then stress
+  scenarios. scalepan's policy menu in section 3b mirrors that
+  behaviour library, and its later vickrey family is registered to
+  report deviation profit in exactly the empirical-regret form.
+- **Forecast and monitoring evaluation.** Proper scoring rules
+  (Brier 1950, log score) and calibration decomposition are the
+  settled standard brierbook is judged by. For sequential
+  monitoring, the anytime-valid literature (Ville's inequality;
+  Howard, Ramdas and collaborators on e-processes and confidence
+  sequences) supplies both wald's methods and the evaluation
+  standard: a monitor is judged first on whether its realized
+  Type-I rate respects its nominal level under optional
+  continuation, which is why Q3's null regime is primary and the
+  peeking z-test's delay advantage is reported as an artifact.
+- **Agent evaluation harnesses.** HELM, Inspect, and the
+  task-suite practice of METR and SWE-bench established the
+  surrounding norms scalepan inherits: versioned task sets,
+  published harness code, contamination awareness, and results
+  that name the exact scaffold and policy the agent ran. The
+  pre-registration norm itself comes from experimental science
+  (OSF-style registration): hypotheses, grids, and adversary rules
+  fixed before outcomes exist, amendments dated in the open. The
+  suite's own Chunk B protocol is that norm applied after the
+  3.87x failure; scalepan generalizes it from one flagship
+  benchmark to every comparison it ships.
+- **What does not exist.** No established framework benchmarks
+  heterogeneous mechanism libraries against each other per
+  decision, with decision-model variation as a first-class axis.
+  The MARL suites benchmark policies in shared games; the
+  mechanism literature benchmarks one mechanism family at a time.
+  scalepan's niche, per-decision comparisons across a mechanism
+  suite with a shared integrity protocol, is unoccupied, which is
+  precisely why section 1 refuses the league-table form those
+  frameworks can support and scalepan cannot.
 
 ## 7. Architecture
 

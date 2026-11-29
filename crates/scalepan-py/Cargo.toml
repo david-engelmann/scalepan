@@ -1,0 +1,20 @@
+[package]
+name = "scalepan-py"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Python bindings for scalepan: deterministic benchmark primitives for Agent Economics mechanisms"
+publish = false
+
+[lib]
+name = "_scalepan"
+crate-type = ["cdylib"]
+
+[features]
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+scalepan = { path = "../scalepan" }
+pyo3 = { version = "0.24", features = ["abi3-py39"] }

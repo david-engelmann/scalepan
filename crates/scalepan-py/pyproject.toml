@@ -1,0 +1,40 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "scalepan"
+version = "0.1.0"
+description = "Deterministic benchmark primitives for comparing Agent Economics mechanisms against strong baselines"
+readme = "../../README.md"
+requires-python = ">=3.9"
+license = { file = "../../LICENSE" }
+authors = [{ name = "David Engelmann" }]
+keywords = ["benchmarking", "mechanism-design", "agent-economics", "evaluation", "statistics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/david-engelmann/scalepan"
+Repository = "https://github.com/david-engelmann/scalepan"
+Documentation = "https://github.com/david-engelmann/scalepan#readme"
+Changelog = "https://github.com/david-engelmann/scalepan/blob/main/CHANGELOG.md"
+Issues = "https://github.com/david-engelmann/scalepan/issues"
+
+[tool.maturin]
+python-source = "python"
+module-name = "scalepan._scalepan"
+features = ["pyo3/extension-module"]
