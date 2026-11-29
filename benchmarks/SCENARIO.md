@@ -278,6 +278,64 @@ are reported per cell, never pooled.
   is cited, not duplicated.
 - Output: results/allocation.json.
 
+## 11. Selection families (registered 2026-11-29, Amendment 8)
+
+Registered before any code for these families exists. Both carry
+the decision-model axis and report per cell, never pooled.
+
+### Q11 Context selection under a token budget (kantor)
+
+- Question: how close does kantor's shadow-price compiler land
+  to the exact knapsack optimum, and what does gain inflation by
+  context providers cost it?
+- Instances: 300 rounds; round stream base + round * 7919. Each
+  round has 14 atoms: tokens 50 + int(350 * u01) at offsets
+  k = 4000 + atom * 10, true gains 1 + 19 * u01 at offsets
+  k = 4001 + atom * 10. Budget 1200 tokens.
+- Contenders: kantor ContextCompiler at shadow price 0.01
+  (compile with the budget passed), greedy by gain density
+  (gain per token, descending, skip what does not fit), greedy by
+  raw gain, and the exact brute-force optimum over all 2^14
+  subsets as the ceiling (not a contender, the yardstick).
+- Policies (the decision-model axis, applied to reported gains):
+  truthful (reports equal true gains); strategic inflation (the
+  first four atoms report twice their true gain); adaptive
+  inflation (the first four atoms' multiplier grows from 1.0 to
+  3.0 across rounds).
+- Metrics, per policy cell: realized utility (sum of TRUE gains
+  of the selected set) for each contender, regret of kantor
+  against the brute-force optimum computed on true gains, and
+  budget feasibility (selected tokens against the 1200 budget).
+- Output: results/selection_kantor.json.
+
+### Q12 Information design (kamenica)
+
+- Question: what does optimal persuasion buy the sender over
+  honest and uninformative disclosure, and what happens when the
+  receiver's decision model is not the trusting one the
+  equilibrium assumes?
+- Part A, binary persuasion: solve_binary_persuasion over the
+  prior grid 0.05 to 0.95 in steps of 0.05 at receiver threshold
+  0.5. Report per prior: persuaded, honest, and uninformative
+  approval rates and the false approval inflation, all from the
+  package's equilibrium object.
+- Part B, rational inattention: InattentionCompiler on a
+  3-state, 3-action problem (prior uniform; payoff 1 for the
+  action matching the state, 0 otherwise) at information costs
+  {0.05, 0.2, 0.5, 1.0} per nat. Report net attentional welfare
+  against the channel's own full-information and no-information
+  utilities.
+- Decision-model axis (Part A): realized sender and receiver
+  outcomes under three receiver policies applied to the same
+  equilibrium channel: trusting (approve exactly on
+  recommendation), skeptical (approve on recommendation only when
+  the recommendation's posterior clears threshold + 0.1),
+  naive (approve at the uninformative rate regardless of the
+  signal). Receiver utility: +1 for approving a good state, -1
+  for approving a bad state, 0 for rejecting. Sender utility: 1
+  per approval.
+- Output: results/selection_kamenica.json.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -385,3 +443,16 @@ are reported per cell, never pooled.
   noting, and at production scale it is a real constraint on
   expressible valuations. No stream, metric, or policy changed,
   and no Q10 result existed under the old setting.
+- Amendment 8 (2026-11-29, before any Q11 or Q12 code was written
+  or run): adds section 11, registering the two selection
+  families that complete the suite's coverage: Q11 kantor context
+  selection against greedy baselines and the brute-force optimum,
+  under truthful, strategic, and adaptive gain inflation; Q12
+  kamenica information design (binary persuasion across a prior
+  grid plus rational inattention across an information-cost grid),
+  with receiver decision models (trusting, skeptical, naive) as
+  the axis in Part A. Both packages' surfaces were probed from
+  their type stubs before registration and need no adaptation:
+  kantor's ContextCompiler.compile and kamenica's
+  solve_binary_persuasion and InattentionCompiler match the
+  registered forms. Q1 to Q10 are unchanged.
