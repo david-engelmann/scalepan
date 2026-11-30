@@ -1,0 +1,89 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "clear_only": {
+    "first_epoch_price_above_10x_floor": 80,
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "price_final": 0.0003172388140586272,
+    "price_max": 0.0003172388140586272,
+    "price_min": 1e-06
+   },
+   "fixed_fee": {
+    "mean_admissions_per_epoch": 11.885,
+    "mean_welfare_per_epoch": 341.6927894451687
+   },
+   "free": {
+    "mean_admissions_per_epoch": 11.495,
+    "mean_welfare_per_epoch": 309.12159772183554
+   },
+   "observed_loop": {
+    "first_epoch_price_above_10x_floor": 40,
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "price_final": 0.10064046514532402,
+    "price_max": 0.10064046514532402,
+    "price_min": 1e-06
+   },
+   "policy": "truthful"
+  },
+  {
+   "clear_only": {
+    "first_epoch_price_above_10x_floor": 80,
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "price_final": 0.0003172388140586272,
+    "price_max": 0.0003172388140586272,
+    "price_min": 1e-06
+   },
+   "fixed_fee": {
+    "mean_admissions_per_epoch": 11.66,
+    "mean_welfare_per_epoch": 321.0385533803019
+   },
+   "free": {
+    "mean_admissions_per_epoch": 11.495,
+    "mean_welfare_per_epoch": 309.12159772183554
+   },
+   "observed_loop": {
+    "first_epoch_price_above_10x_floor": 40,
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "price_final": 0.10064046514532402,
+    "price_max": 0.10064046514532402,
+    "price_min": 1e-06
+   },
+   "policy": "strategic"
+  },
+  {
+   "clear_only": {
+    "first_epoch_price_above_10x_floor": 80,
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "price_final": 0.0003172388140586272,
+    "price_max": 0.0003172388140586272,
+    "price_min": 1e-06
+   },
+   "fixed_fee": {
+    "mean_admissions_per_epoch": 11.665,
+    "mean_welfare_per_epoch": 321.9014161048105
+   },
+   "free": {
+    "mean_admissions_per_epoch": 11.495,
+    "mean_welfare_per_epoch": 309.12159772183554
+   },
+   "observed_loop": {
+    "first_epoch_price_above_10x_floor": 40,
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "price_final": 0.10064046514532402,
+    "price_max": 0.10064046514532402,
+    "price_min": 1e-06
+   },
+   "policy": "adaptive"
+  }
+ ],
+ "question": "S2 pigou prices exercised as designed",
+ "scalepan_git_sha": "fb555ceca62edd7cd104420c44d17a2500eb1b42",
+ "scenario": "benchmarks/SCENARIO.md section 14 (S2)"
+}

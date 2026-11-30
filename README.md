@@ -120,6 +120,18 @@ The v0.2 round re-examined the v0.1 margins under seed, grid, and load variation
 
 **Confirmed: deviation regret.** VCG empirical regret is exactly 0.0000 at all three cost spreads, while first-price regret stays materially positive (0.7046, 1.3580, 1.3678). The middle spread reproduces the Q9 figure exactly, as it should (R6, `robust_r6.json`).
 
+## Anatomy (v0.3, from benchmarks/results/v03_s*.json)
+
+The v0.3 round took the three weaknesses v0.2 exposed plus the downgrade's open question, on terms registered in SCENARIO section 14.
+
+**The ladder gap, decomposed (S1, `v03_s1.json`).** The gap's seed spread is not baseline-selection noise: the best static cutoff is 0.60 in 35 of 36 cells. It is not sampling noise either: doubling the stream to 1200 tasks leaves the per-task spread where it was (at deceptive rate 0.12, 29.9 to 41.0 per task at 600 tasks and 30.6 to 39.1 at 1200). What the gap is, stably, is a function of the deceptive rate: roughly 15 to 22 per task at rate 0.06, 30 to 41 at 0.12, and 49 to 62 at 0.20, with the seed moving the figure by about a fifth around its rate level. The Q2 claim therefore reads: the ladder beats the best static cutoff at every rate and seed tested, by a per-task margin that grows with the deceptive rate; no single point magnitude is claimed.
+
+**Pigou's price, exercised as designed (S2, `v03_s2.json`).** Closing the epoch loop through observe_epoch makes the price engage: it leaves the floor at epoch 40 and rises to 0.10064. It changes nothing economically. Welfare is 624.04 per epoch with the loop closed, exactly the clear-only figure, in every policy cell, because a price of 0.10 per unit against values of 5 to 50 still does not bind admission. The v0.2 verdict stands in sharper form: the pricing machinery works as designed and, at these scales, the selection rule remains the whole of pigou's measured value.
+
+**The kantor boundary (S3, `v03_s3.json`).** The separation boundary is clean and monotone in both axes. At penalty scale zero the margin is −0.02 at every group size (the Q11 tie). It crosses zero before scale 0.15 everywhere and grows with both scale and group size, reaching +15.93 at scale 0.5 with eight overlapping atoms. Kantor's edge turns on exactly where redundancy exists, and the dose-response is orderly.
+
+**The search downgrade is final (S4, `v03_s4.json`).** At 1500 episodes the margins read +44.2 (base seed), +14.8, −4.0, and +23.2: seed 20261203 still flips. Under the rule registered in advance, the Q4 downgrade stands as final. The Pandora scheduler and cheapest-first are indistinguishable at every scale tested, and the README claims nothing more for weitzman on this family.
+
 ## How it is used
 
 ### Python

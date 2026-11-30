@@ -652,27 +652,6 @@ downgrade stands as final and the README says so.
   pigou surface was probed from its type stubs before
   registration and matches the registered form (CongestionController
   with clear_epoch, naor_toll). Q1 to Q12 are unchanged.
-- Amendment 12 (2026-11-29, DRAFT staged for Main's review;
-  locks when Main lands it, and no v0.3 code precedes that
-  landing): adds section 14, the v0.3 programme, aimed at the
-  three weaknesses v0.2 exposed plus the downgrade's open
-  question: S1 ladder gap anatomy (the R3 magnitude
-  sensitivity), S2 pigou prices exercised through observe_epoch
-  (the R5 inert-pricing finding), S3 the kantor separation
-  boundary over penalty scale and group size (the R1 result),
-  S4 the search margin at 1500 episodes on the flipping seeds
-  (the R2 downgrade, with its restoration rule registered in
-  advance). Q1 to Q13 and R1 to R6 registrations are unchanged.
-- Amendment 11 (2026-11-29, before any v0.2 code was written or
-  run): clarifies R4's stream parameterization. Section 13's R4
-  text described the shift in success-probability language that
-  does not match the Q3 stream form it re-examines (Bernoulli
-  slip indicators, pre-shift rate 0.05, post-shift rate 0.18 in
-  v0.1). R4 therefore uses the Q3 stream form with post-shift
-  slip rates {0.13, 0.18} bracketing the v0.1 value, pre-shift
-  0.05, and the z-test bound at each alpha uses the matching
-  normal quantile (2.326 at 0.01, 1.96 at 0.05 as in Q3, 1.645
-  at 0.10). No other family changes.
 - Amendment 10 (2026-11-29, before any v0.2 code was written or
   run): adds section 13, the v0.2 robustness programme, scoped
   from the suite's own v0.1 records: R1 kantor separation
@@ -686,3 +665,25 @@ downgrade stands as final and the README says so.
   Sign-flip and downgrade rules are registered per family, so a
   margin that does not survive is reported as no margin. Q1 to
   Q13 registrations are unchanged.
+
+- Amendment 11 (2026-11-29, before any v0.2 code was written or
+  run): clarifies R4's stream parameterization. Section 13's R4
+  text described the shift in success-probability language that
+  does not match the Q3 stream form it re-examines (Bernoulli
+  slip indicators, pre-shift rate 0.05, post-shift rate 0.18 in
+  v0.1). R4 therefore uses the Q3 stream form with post-shift
+  slip rates {0.13, 0.18} bracketing the v0.1 value, pre-shift
+  0.05, and the z-test bound at each alpha uses the matching
+  normal quantile (2.326 at 0.01, 1.96 at 0.05 as in Q3, 1.645
+  at 0.10). No other family changes.
+- Amendment 12 (2026-11-29, DRAFT staged for Main's review;
+  locks when Main lands it, and no v0.3 code precedes that
+  landing): adds section 14, the v0.3 programme, aimed at the
+  three weaknesses v0.2 exposed plus the downgrade's open
+  question: S1 ladder gap anatomy (the R3 magnitude
+  sensitivity), S2 pigou prices exercised through observe_epoch
+  (the R5 inert-pricing finding), S3 the kantor separation
+  boundary over penalty scale and group size (the R1 result),
+  S4 the search margin at 1500 episodes on the flipping seeds
+  (the R2 downgrade, with its restoration rule registered in
+  advance). Q1 to Q13 and R1 to R6 registrations are unchanged.
