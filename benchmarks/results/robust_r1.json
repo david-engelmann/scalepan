@@ -43,6 +43,6 @@
   }
  },
  "question": "R1 kantor separation",
- "scalepan_git_sha": "0589018c80258165bedc864bfca29b3cfb0cbd68",
+ "scalepan_git_sha": "b6c5545813bc7443c80e927700d88275ce2d969b",
  "scenario": "benchmarks/SCENARIO.md section 13 (R1)"
 }

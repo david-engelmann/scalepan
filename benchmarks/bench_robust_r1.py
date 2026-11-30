@@ -116,9 +116,9 @@ def main() -> None:
                 f"kantor@{sp}={v:.2f}" for sp, v in c["kantor_by_shadow_price"].items()
             )
         )
-    for sp, oc in overlap_cells.items():
+    for sp_key, oc in overlap_cells.items():
         print(
-            f"overlap sp={sp}: kantor={oc['kantor_overlap_adjusted_mean']:.2f} "
+            f"overlap sp={sp_key}: kantor={oc['kantor_overlap_adjusted_mean']:.2f} "
             f"greedy={oc['greedy_overlap_adjusted_mean']:.2f}"
         )
     print(f"wrote {path}")
