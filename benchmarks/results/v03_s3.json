@@ -1,0 +1,92 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "greedy_adjusted_mean": 90.40402361961259,
+   "group_size": 3,
+   "kantor_adjusted_mean": 90.3811289301081,
+   "margin": -0.022894689504482812,
+   "penalty_scale": 0.0
+  },
+  {
+   "greedy_adjusted_mean": 90.40402361961259,
+   "group_size": 5,
+   "kantor_adjusted_mean": 90.3811289301081,
+   "margin": -0.022894689504482812,
+   "penalty_scale": 0.0
+  },
+  {
+   "greedy_adjusted_mean": 90.40402361961259,
+   "group_size": 8,
+   "kantor_adjusted_mean": 90.3811289301081,
+   "margin": -0.022894689504482812,
+   "penalty_scale": 0.0
+  },
+  {
+   "greedy_adjusted_mean": 89.22928635576181,
+   "group_size": 3,
+   "kantor_adjusted_mean": 89.31515316909889,
+   "margin": 0.08586681333707702,
+   "penalty_scale": 0.15
+  },
+  {
+   "greedy_adjusted_mean": 86.7975803300673,
+   "group_size": 5,
+   "kantor_adjusted_mean": 87.42216201497719,
+   "margin": 0.6245816849098844,
+   "penalty_scale": 0.15
+  },
+  {
+   "greedy_adjusted_mean": 80.785921263326,
+   "group_size": 8,
+   "kantor_adjusted_mean": 82.79348302297385,
+   "margin": 2.0075617596478423,
+   "penalty_scale": 0.15
+  },
+  {
+   "greedy_adjusted_mean": 88.05454909191103,
+   "group_size": 3,
+   "kantor_adjusted_mean": 88.71318286434048,
+   "margin": 0.6586337724294538,
+   "penalty_scale": 0.3
+  },
+  {
+   "greedy_adjusted_mean": 83.19113704052212,
+   "group_size": 5,
+   "kantor_adjusted_mean": 85.69515176301418,
+   "margin": 2.504014722492059,
+   "penalty_scale": 0.3
+  },
+  {
+   "greedy_adjusted_mean": 71.1678189070394,
+   "group_size": 8,
+   "kantor_adjusted_mean": 78.03360870124317,
+   "margin": 6.865789794203764,
+   "penalty_scale": 0.3
+  },
+  {
+   "greedy_adjusted_mean": 86.48823274011,
+   "group_size": 3,
+   "kantor_adjusted_mean": 88.13450381909517,
+   "margin": 1.6462710789851656,
+   "penalty_scale": 0.5
+  },
+  {
+   "greedy_adjusted_mean": 78.3825459877952,
+   "group_size": 5,
+   "kantor_adjusted_mean": 84.266450549267,
+   "margin": 5.883904561471809,
+   "penalty_scale": 0.5
+  },
+  {
+   "greedy_adjusted_mean": 58.343682431990615,
+   "group_size": 8,
+   "kantor_adjusted_mean": 74.27820412125762,
+   "margin": 15.934521689267001,
+   "penalty_scale": 0.5
+  }
+ ],
+ "question": "S3 kantor separation boundary",
+ "scalepan_git_sha": "fb555ceca62edd7cd104420c44d17a2500eb1b42",
+ "scenario": "benchmarks/SCENARIO.md section 14 (S3)"
+}
