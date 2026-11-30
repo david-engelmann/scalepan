@@ -2,11 +2,26 @@
 
 **The comparison and benchmarking suite for the Agent Economics repos: each mechanism measured against the strongest simple alternative for its own decision, on pre-registered scenarios with common random numbers.**
 
-[![Crates.io](https://img.shields.io/crates/v/scalepan.svg?style=flat-square&logo=rust)](https://crates.io/crates/scalepan)
-[![PyPI](https://img.shields.io/pypi/v/scalepan.svg?style=flat-square&logo=python&logoColor=white)](https://pypi.org/project/scalepan/)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B%20(abi3)-3776AB?style=flat-square&logo=python&logoColor=white)](https://pypi.org/project/scalepan/)
 [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-10B981?style=flat-square&logo=rust)](./crates/scalepan/src/lib.rs)
 [![License: MIT](https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square)](./LICENSE)
+
+## 30-second run
+
+From a clone, with a Rust toolchain installed:
+
+```bash
+cargo run -p scalepan --example quickstart
+```
+
+Output:
+
+```text
+brier A=0.0450 B=0.1600
+paired mean delta 0.1150 over 4 items
+shapley = [5.0, 5.0]
+```
+
+The example scores two forecasters on the same four outcomes with the Brier loss, summarizes the per-item difference between them as a paired comparison, and computes exact Shapley values for a two-player game whose grand coalition is worth 10. These are the primitives every harness under `benchmarks/` is built from. The comparisons themselves, and the numbers below, come from the benchmark scripts and their JSON results.
 
 ## What scalepan is
 
@@ -136,8 +151,12 @@ The v0.3 round took the three weaknesses v0.2 exposed plus the downgrade's open 
 
 ### Python
 
+The package is not on PyPI yet. Build it from a clone:
+
 ```bash
-pip install scalepan
+python3 -m venv .venv
+./.venv/bin/pip install maturin
+./.venv/bin/maturin develop --release --manifest-path crates/scalepan-py/Cargo.toml
 ```
 
 ```python
@@ -150,8 +169,11 @@ print(exact_shapley([0.0, 3.0, 3.0, 10.0], 2))  # [5.0, 5.0]
 
 ### Rust
 
-```bash
-cargo add scalepan
+The crate is not on crates.io yet. Depend on the repository:
+
+```toml
+[dependencies]
+scalepan = { git = "https://github.com/david-engelmann/scalepan" }
 ```
 
 ### Running the benchmarks
@@ -169,8 +191,29 @@ Each script implements exactly the scenario registered for it in `benchmarks/SCE
 
 ## The Agent Economics suite
 
-scalepan is the benchmarking companion to the eleven suite repos: `chow`, `wald`, `brierbook`, `kantor`, `deror`, `pigou`, `weitzman`, `harsanyi`, `vickrey`, `kamenica`, and `walras`, all at github.com/david-engelmann.
+scalepan is the benchmarking companion to the eleven suite repos.
+
+| Library | Mechanism |
+| :--- | :--- |
+| [`chow`](https://github.com/david-engelmann/chow) | Costly state verification and spot-audit scheduling |
+| [`wald`](https://github.com/david-engelmann/wald) | Anytime-valid betting e-processes, confidence sequences, and drift detectors |
+| [`brierbook`](https://github.com/david-engelmann/brierbook) | Correlation-discounted judge markets and Bayesian Truth Serum |
+| [`kantor`](https://github.com/david-engelmann/kantor) | Shadow-priced, dependency-closed context compilation |
+| [`deror`](https://github.com/david-engelmann/deror) | Non-monetary karma clearinghouse, matching, and deadlock netting |
+| [`pigou`](https://github.com/david-engelmann/pigou) | Congestion tolls and queue admission pricing |
+| [`weitzman`](https://github.com/david-engelmann/weitzman) | Pandora's Box reservation prices and sequential search |
+| [`harsanyi`](https://github.com/david-engelmann/harsanyi) | Counterfactual Shapley credit attribution and step pruning |
+| [`vickrey`](https://github.com/david-engelmann/vickrey) | Second-score procurement auctions, VCG, and escrows |
+| [`kamenica`](https://github.com/david-engelmann/kamenica) | Rational inattention compression and persuasion auditing |
+| [`walras`](https://github.com/david-engelmann/walras) | Fisher and Arrow-Debreu general equilibrium clearing |
+
+## Documentation
+
+- [docs/README.md](./docs/README.md) is the index.
+- [docs/primitives.md](./docs/primitives.md) covers the Rust and Python primitives and their input rules.
+- [DESIGN.md](./DESIGN.md) holds the design reasoning, and [benchmarks/SCENARIO.md](./benchmarks/SCENARIO.md) holds the locked scenarios.
+- [CHANGELOG.md](./CHANGELOG.md), [CONTRIBUTING.md](./CONTRIBUTING.md), and [SECURITY.md](./SECURITY.md).
 
 ## License
 
-MIT License — Copyright (c) 2026 David Engelmann. See [LICENSE](./LICENSE).
+MIT. Copyright (c) 2026 David Engelmann. See [LICENSE](./LICENSE).
