@@ -104,6 +104,22 @@ Across 300 rounds of Walrasian resource matching, deror's clearing realizes mean
 
 Under strategic posterior inflation the ladder's net utility moves from 31087.6 to 29968.5, and under adaptive inflation to 29160.0, while the best static cutoff stays at 13170.0, so the ladder's margin narrows from 17917.6 to 15990.0 but does not close. Under burst-timed slips both monitors detect faster (e-process mean delay 57.0 under spread timing, 5.1 under bursts; z-test 27.4 and 2.9), at the same detection shares as the spread cells.
 
+## Robustness (v0.2, from benchmarks/results/robust_r*.json)
+
+The v0.2 round re-examined the v0.1 margins under seed, grid, and load variation, under rules registered in advance (SCENARIO section 13). Most headlines survived. One did not, and it is downgraded here in the open, as the registration required.
+
+**Downgraded: the Q4 search margin.** On the v0.1 seed the Pandora scheduler led cheapest-first by 32.5. Across five alternate seeds the margin reads +20.6, +5.5, −14.6, +21.5, and −32.1: it flips sign on two of five seeds (R2, `robust_r2.json`). Under the registered rule that is no margin, and the Q4 table above should be read as the two policies being indistinguishable at this scale. The margin does grow under cost-regime shifts (+96.5 at half probe costs, +137.6 at double), but a headline that depends on the seed is not a headline.
+
+**Confirmed: the aggregation headlines.** The Q1 market gap replicates on all five alternate seeds (0.064 to 0.079, every bootstrap interval excluding zero), as does the Q5 herding gap (0.131 to 0.157, all intervals excluding zero). The Q2 ladder gap stays positive on every seed, though its size is seed-sensitive (17990 to 24572 against the v0.1 figure of 17917.6), so the ladder claim is directional, not a stable magnitude (R3, `robust_r3.json`).
+
+**Confirmed and sharpened: monitoring.** The e-process holds its nominal level at every alpha (realized Type-I 0.005 at alpha 0.01, 0.040 at 0.05, 0.050 at 0.10), while the peeking z-test is inflated at every alpha (0.225, 0.485, 0.485) — worst in relative terms at the strictest alpha, 22 times nominal. Its speed is bought with false alarms at every setting, not just the v0.1 one (R4, `robust_r4.json`).
+
+**Refined: kantor.** On independent atoms kantor never separates from density-greedy at any registered shadow price or budget, and trails at high shadow prices. Under overlap penalties it separates cleanly (85.70 against 83.19), so its edge is specifically redundancy pricing, not selection in general (R1, `robust_r1.json`).
+
+**Refined: pigou.** Under 1.5 times load the welfare margin grows (624.04 against fixed-fee 341.69), yet the controller's quoted price still never leaves the floor (range 0.0000 to 0.0003) under clearing alone, and value inflation still changes nothing for pigou while now costing the fixed-fee regime (341.69 down to 321.04). The v0.2 verdict: pigou's measured value is its selection rule; its dynamic pricing did not engage in either regime tested (R5, `robust_r5.json`).
+
+**Confirmed: deviation regret.** VCG empirical regret is exactly 0.0000 at all three cost spreads, while first-price regret stays materially positive (0.7046, 1.3580, 1.3678). The middle spread reproduces the Q9 figure exactly, as it should (R6, `robust_r6.json`).
+
 ## How it is used
 
 ### Python

@@ -379,6 +379,87 @@ against the naive regimes it exists to replace.
   the toll recovers, all from the package's NaorSchedule.
 - Output: results/externality.json.
 
+## 13. v0.2 robustness programme (registered 2026-11-29, Amendment 10)
+
+v0.1 established the margins. v0.2 asks which of them survive
+variation: different seeds, wider grids, tighter budgets, heavier
+load. Every family below names the v0.1 result it re-examines and
+the variation it must survive. The composed walras stack remains
+Chunk B's surface and is out of scope. Alternate base seeds,
+where a family varies the stream, are {20261201, 20261202,
+20261203, 20261204, 20261205} under the same stream layout.
+Decision-model policies carry over from the v0.1 families
+unchanged. All results land in benchmarks/results/robustness.json
+unless a family names its own file.
+
+### R1 Kantor separation (re-examines Q11)
+
+Q11's open wound: kantor tied density-greedy (90.38 against
+90.40) at shadow price 0.01. R1 varies the registered Q11
+instances along four axes: shadow price {0.005, 0.01, 0.02,
+0.04}; budget {900, 1200, 1500}; and, decisively, overlap
+penalties: instances where atoms 0 to 4 share a cache prefix
+group with pairwise overlap penalties of 30 percent of the
+smaller gain, cleared through kantor's compile_with_overlaps,
+against density-greedy, which has no overlap handling and is
+scored on true gains minus the same penalties for the pairs it
+selects. Registered question: does kantor separate from
+density-greedy anywhere on this grid, and specifically under
+overlaps? Either answer is published.
+
+### R2 Search margin sensitivity (re-examines Q4)
+
+Q4's margin was the thinnest in v0.1 (Pandora 25902.1 against
+cheapest-first 25869.6, about 0.1 percent). R2 reruns the Q4
+family under the five alternate base seeds and under two regime
+shifts (probe costs scaled by 0.5 and by 2.0 through weitzman's
+own evaluation entry points where they accept them, else by
+regenerating the episode stream with scaled costs in the bench).
+Report the margin per seed and per regime, with the sign of the
+margin as the headline: a margin that flips sign under seed
+variation is reported as no margin.
+
+### R3 Headline replication under stream variation (Q1, Q5, Q2)
+
+The Q1 central cell (deceptive rate 0.12), the Q5 adaptive-
+herding cell, and the Q2 ladder-versus-static gap are recomputed
+under the five alternate base seeds, each with its paired
+bootstrap interval (Amendment 4 method). Report per seed: the
+point estimate, the interval, and whether the interval excludes
+zero. A headline that depends on the seed is downgraded in the
+README, in the open.
+
+### R4 Monitoring frontier (re-examines Q3)
+
+Q3 fixed alpha at 0.05 and one shift size. R4 maps the frontier:
+alpha {0.01, 0.05, 0.10} crossed with post-shift success
+probability {0.65, 0.75} (pre-shift 0.5), 200 streams per cell,
+the same three detectors. Report realized Type-I and mean delay
+per cell. The claim under test: the e-process holds its nominal
+level at every alpha while the peeking z-test's inflation grows
+as alpha shrinks.
+
+### R5 Pigou under load (re-examines Q13)
+
+Q13's qualification was that admission was capacity-bound and
+prices never bound. R5 raises the load: 60 requests per epoch
+and demands scaled by 1.5, same capacities, same contenders and
+policies. Registered question: when demand exceeds capacity by
+half again, do pigou's prices engage (report the price path's
+range), does its welfare margin over fixed-fee and free
+admission grow or shrink, and does value inflation start to
+matter? Whichever way it lands is the published answer.
+
+### R6 Deviation regret across cost spreads (re-examines Q9)
+
+Q9's regret result (VCG 0.0000, first-price 1.3580) used one
+cost distribution (20 + 80 * u01). R6 reruns the Q9 grid at cost
+spreads {20 + 40 * u01, 20 + 80 * u01, 5 + 95 * u01} to check
+that the VCG regret stays at zero and the first-price regret
+stays materially positive when the spread changes. A VCG regret
+above 0.01 at any spread is reported as a finding against the
+mechanism's implementation, not smoothed over.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -509,3 +590,26 @@ against the naive regimes it exists to replace.
   pigou surface was probed from its type stubs before
   registration and matches the registered form (CongestionController
   with clear_epoch, naor_toll). Q1 to Q12 are unchanged.
+- Amendment 11 (2026-11-29, before any v0.2 code was written or
+  run): clarifies R4's stream parameterization. Section 13's R4
+  text described the shift in success-probability language that
+  does not match the Q3 stream form it re-examines (Bernoulli
+  slip indicators, pre-shift rate 0.05, post-shift rate 0.18 in
+  v0.1). R4 therefore uses the Q3 stream form with post-shift
+  slip rates {0.13, 0.18} bracketing the v0.1 value, pre-shift
+  0.05, and the z-test bound at each alpha uses the matching
+  normal quantile (2.326 at 0.01, 1.96 at 0.05 as in Q3, 1.645
+  at 0.10). No other family changes.
+- Amendment 10 (2026-11-29, before any v0.2 code was written or
+  run): adds section 13, the v0.2 robustness programme, scoped
+  from the suite's own v0.1 records: R1 kantor separation
+  (shadow-price and budget grids plus overlap instances, the
+  Q11 tie), R2 search margin sensitivity (Q4's 0.1 percent
+  margin under seed and cost-regime variation), R3 headline
+  replication of Q1, Q5, and Q2 under five alternate base seeds
+  with Amendment 4 intervals, R4 the monitoring frontier over
+  alpha and shift size, R5 pigou under load (the Q13 capacity-
+  bound qualification), R6 deviation regret across cost spreads.
+  Sign-flip and downgrade rules are registered per family, so a
+  margin that does not survive is reported as no margin. Q1 to
+  Q13 registrations are unchanged.

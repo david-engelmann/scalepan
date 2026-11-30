@@ -1,0 +1,48 @@
+{
+ "base_seed": "20261129",
+ "grid_cells": [
+  {
+   "budget": 900,
+   "greedy_density_mean": 75.18895028846977,
+   "kantor_by_shadow_price": {
+    "0.005": 75.18895028846977,
+    "0.01": 75.18207423260317,
+    "0.02": 75.09922427639209,
+    "0.04": 74.00425582547112
+   }
+  },
+  {
+   "budget": 1200,
+   "greedy_density_mean": 90.40402361961259,
+   "kantor_by_shadow_price": {
+    "0.005": 90.40402361961259,
+    "0.01": 90.3811289301081,
+    "0.02": 90.21553503519495,
+    "0.04": 88.12968750305637
+   }
+  },
+  {
+   "budget": 1500,
+   "greedy_density_mean": 103.73719006723063,
+   "kantor_by_shadow_price": {
+    "0.005": 103.73309447909841,
+    "0.01": 103.70452312817672,
+    "0.02": 103.51001286751544,
+    "0.04": 98.92394173785667
+   }
+  }
+ ],
+ "overlap_cells": {
+  "0.01": {
+   "greedy_overlap_adjusted_mean": 83.19113704052214,
+   "kantor_overlap_adjusted_mean": 85.69515176301418
+  },
+  "0.02": {
+   "greedy_overlap_adjusted_mean": 83.19113704052214,
+   "kantor_overlap_adjusted_mean": 85.44525141492093
+  }
+ },
+ "question": "R1 kantor separation",
+ "scalepan_git_sha": "b6c5545813bc7443c80e927700d88275ce2d969b",
+ "scenario": "benchmarks/SCENARIO.md section 13 (R1)"
+}
