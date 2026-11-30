@@ -460,6 +460,68 @@ stays materially positive when the spread changes. A VCG regret
 above 0.01 at any spread is reported as a finding against the
 mechanism's implementation, not smoothed over.
 
+## 14. v0.3 programme (DRAFT, registered 2026-11-29, Amendment 12)
+
+Draft status: this section is staged for Main's review. It
+locks when Main lands it; no v0.3 code is written before then.
+Each family answers a weakness the v0.2 round exposed, named in
+its first line. The composed walras stack remains out of scope.
+
+### S1 Ladder gap anatomy (answers R3: Q2 magnitude sensitivity)
+
+R3 found the ladder gap positive on every seed but sized
+anywhere from 17990 to 24572. S1 decomposes it on the registered
+Q2 stream form: deceptive rate {0.06, 0.12, 0.20} crossed with
+the base seed and the five R3 alternate seeds, at 600 tasks and
+again at 1200 tasks. Per cell, report the gap, the identity of
+the best static cutoff, and the ladder's audit rate. Registered
+questions: does the best cutoff move with the seed (if it does,
+part of the magnitude spread is baseline-selection noise, not
+ladder variance); does the gap's spread across seeds shrink at
+1200 tasks; and is the gap a stable function of deceptive rate
+even where it is seed-noisy at fixed size? The README's Q2 claim
+is rewritten from whichever of these the data supports.
+
+### S2 Pigou prices, exercised as designed (answers R5)
+
+R5 found pigou's price never leaves the floor under clear_epoch
+alone. The package exposes observe_epoch as its price-update
+route; S2 registers the intended epoch loop: clear each epoch,
+then call observe_epoch with the epoch's admitted usage, under
+the R5 load (60 requests, demands scaled 1.5). Report the price
+path (min, max, final, and the first epoch the price exceeds
+ten times its floor), welfare against the clear-only controller
+from R5 and against fixed-fee and free admission, under the
+truthful, strategic, and adaptive policies. Registered
+question: with the price loop closed, does dynamic pricing
+engage, and does engaging help or hurt bench-side welfare? If
+the price still never engages, that is reported as a property
+of the package's update rule at this scale, with the observed
+utilizations stated.
+
+### S3 Kantor separation boundary (answers R1)
+
+R1 found separation only under overlaps, at one penalty scale
+and one group size. S3 maps the boundary: overlap penalty scale
+{0.0, 0.15, 0.30, 0.50} crossed with overlap group size {3, 5,
+8} atoms, at shadow price 0.01 and budget 1200, overlap-adjusted
+scoring as in R1. Report kantor's margin over density-greedy
+per cell. Registered question: where does the margin cross
+zero, and is the crossing monotone in both axes? A non-monotone
+boundary is reported as such, not smoothed.
+
+### S4 Search margin at power (answers R2's downgrade)
+
+R2 downgraded the Q4 margin because it flipped sign across
+seeds at 300 episodes. S4 asks whether the margin resolves with
+more data: the two flipping seeds (20261203, 20261205), the base
+seed, and the strongest positive seed (20261201) rerun at 1500
+episodes. Registered rule: if the margin is positive and of the
+same sign on all four seeds at 1500 episodes, the Q4 claim is
+restored in the qualified form "a small margin that needs
+roughly 1500 episodes to resolve"; if any seed still flips, the
+downgrade stands as final and the README says so.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -590,6 +652,17 @@ mechanism's implementation, not smoothed over.
   pigou surface was probed from its type stubs before
   registration and matches the registered form (CongestionController
   with clear_epoch, naor_toll). Q1 to Q12 are unchanged.
+- Amendment 12 (2026-11-29, DRAFT staged for Main's review;
+  locks when Main lands it, and no v0.3 code precedes that
+  landing): adds section 14, the v0.3 programme, aimed at the
+  three weaknesses v0.2 exposed plus the downgrade's open
+  question: S1 ladder gap anatomy (the R3 magnitude
+  sensitivity), S2 pigou prices exercised through observe_epoch
+  (the R5 inert-pricing finding), S3 the kantor separation
+  boundary over penalty scale and group size (the R1 result),
+  S4 the search margin at 1500 episodes on the flipping seeds
+  (the R2 downgrade, with its restoration rule registered in
+  advance). Q1 to Q13 and R1 to R6 registrations are unchanged.
 - Amendment 11 (2026-11-29, before any v0.2 code was written or
   run): clarifies R4's stream parameterization. Section 13's R4
   text described the shift in success-probability language that
