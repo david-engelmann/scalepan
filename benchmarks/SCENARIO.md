@@ -593,6 +593,93 @@ refresh cadence's third term, unamended.
   is smuggled into a bench PR.
 - Output: results/allocation_locks.json.
 
+## 16. Admission under per-tenant budget caps (registered 2026-12-02, Amendment 14)
+
+Registered before any code for this family exists. Locked by
+Main's ruling of 2026-12-02 on the draft prepared under the
+refresh cadence's third term, unamended.
+
+### Q15 Admission under per-tenant budget caps (pigou)
+
+- Question: on Q13's registered streams with the registered
+  tip rule below, what happens to bench-side welfare,
+  admissions, and the distribution of admissions across
+  tenants when per-tenant per-epoch budget caps bind, compared
+  with the identical streams uncapped?
+- Setting: Q13's operative construction exactly (section 12,
+  the bench_externality.py form): 200 epochs, 40 requests per
+  epoch, one compute dimension with capacity 100 and target
+  usage 80; epoch e values 5 + 45 * u01 at offsets k=5000 +
+  i * 10 and demands 2 + 8 * u01 at k=5001 + i * 10 on stream
+  base + e * 7919. Common random numbers across arms; caps
+  change decisions only.
+- Tenancy: eight tenants, fixed for all epochs. Tenant t
+  submits requests i in [5t, 5t + 5) of each epoch's stream.
+  The grouping adds no draws and changes no latent value.
+- Tip rule: each request carries priority_tip = 0.25 * its
+  reported value, the value its policy presents, so inflation
+  inflates tips as it inflates values. A construction constant,
+  registered because the bare Q13 regime leaves admitted spend
+  near zero (price at its floor, no tips) and any cap inert
+  there; the comparison stays internal, capped and uncapped
+  running under the identical tipped regime, and every claim
+  is confined to this construction.
+- Cap arms, fixed in advance: uncapped (the comparison);
+  tight cap 12.0 per tenant per epoch; loose cap 30.0 per
+  tenant per epoch. Derivation from the construction's stated
+  quantities and no run: mean value is 27.5, so a fully
+  admitted tenant's spend at the tip rule is about 5 * 0.25 *
+  27.5 = 34.4 with tolls at the floor negligible; 12.0 is
+  about a third of that, 30.0 just under it.
+- Baselines: the uncapped pigou clear on the same streams
+  (the comparison). Q13's fixed-fee and free bench-side arms
+  are not rerun; they cannot express caps.
+- Policies: all cap arms under Q13's three policies (truthful;
+  strategic inflation at 1.5; adaptive inflation growing 1.0
+  to 2.0 across epochs). Inflation interacts with caps by
+  construction, since spend follows reported value; that
+  interaction is part of the question.
+- Metrics: bench-side welfare per epoch on true values,
+  Q13's welfare function verbatim (admitted true value minus
+  0.02 * squared over-target usage), per cap arm against
+  uncapped on identical streams, with paired bootstrap
+  intervals over epochs (stream id base + 15001); mean
+  admissions per epoch per arm; mean TenantBudgetExhausted
+  rejections per epoch from the result's own counter, reported
+  beside every welfare figure (a cap that never binds is
+  reported as never binding, not as costing nothing); the
+  distributional split, reported always and never pooled:
+  per-tenant mean admitted true value, capped against
+  uncapped, all eight tenants in the JSON, plus the spread
+  (max minus min tenant admitted value) per arm.
+- Claim limits: claims hold per cap level and per policy,
+  never pooled across either; no claim about optimal cap
+  levels, dynamic caps, or cross-epoch budgeting (caps reset
+  each epoch, as the mechanism implements); the controller's
+  own reported-value accounting is never the welfare measure.
+- Registered verdict rules: if a cap level's welfare interval
+  includes zero while its mean budget rejections exceed one
+  per epoch, the headline for that level reads caps bind and
+  cost nothing measurable at this scale. If welfare falls
+  outside the interval downward at both cap levels, the family
+  reports caps as a welfare cost at this scale with the
+  per-tenant split as the explanation, and no narrower re-run
+  is registered to rescue a positive claim. If under strategic
+  or adaptive inflation a capped arm's welfare exceeds its
+  uncapped cell outside the interval, that is the headline for
+  that policy cell, stated with the truthful cell of the same
+  cap level beside it. Any cell that cannot be computed as
+  registered is reported as unmeasurable with the reason,
+  never silently dropped.
+- Feasibility gate, registered: the family runs on the landed
+  pigou Python binding (set_tenant_budget, tenant_id on
+  AdmissionRequest, and the rejected_tenant_budget counter
+  all exposed at 0.4.0, verified 2026-12-02 before the draft
+  was written). Had they not been, the family would be blocked
+  and reported as such; no binding work is smuggled into a
+  bench PR.
+- Output: results/externality_caps.json.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -772,3 +859,20 @@ refresh cadence's third term, unamended.
   is exposed in the landed Python binding at deror 0.4.0).
   Q1 to Q13, R1 to R6, and S1 to S4 registrations are
   unchanged.
+- Amendment 14 (2026-12-02, locked by Main's ruling of
+  2026-12-02 on the draft prepared under the refresh cadence's
+  third term; no Q15 code precedes this lock): adds section
+  16, Q15 admission under per-tenant budget caps, forced by
+  pigou's Phase 2 landing at b3005a38, which gave the benched
+  Q13 admission a spend dimension (per-tenant per-epoch budget
+  caps with a dedicated rejection reason) that Q13, R5, and S2
+  measured without. The draft's one judgment call, the
+  registered tip rule that makes spend material in a regime
+  whose bare form leaves it near zero, stands as registered:
+  the constant is fixed in advance and disclosed in the open,
+  the comparison stays internal to the tipped regime, and the
+  claim limits confine every claim to the registered
+  construction. The feasibility gate was verified before the
+  draft (the full tenant surface is exposed in the landed
+  Python binding at pigou 0.4.0). Q1 to Q14, R1 to R6, and
+  S1 to S4 registrations are unchanged.
