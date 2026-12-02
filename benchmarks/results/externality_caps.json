@@ -1,0 +1,206 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "cap_arm": "uncapped",
+   "mean_admissions_per_epoch": 20.31,
+   "mean_budget_rejections_per_epoch": 0.0,
+   "mean_welfare_per_epoch": 703.2365396992104,
+   "per_tenant_mean_admitted_value": [
+    89.01963944378666,
+    91.75944262462652,
+    92.21555961011985,
+    82.96868430206834,
+    89.62596484449993,
+    88.48721112433373,
+    86.90080510860547,
+    89.32481326392104
+   ],
+   "policy": "truthful",
+   "tenant_spread": 9.246875308051514
+  },
+  {
+   "cap_arm": "tight_12",
+   "mean_admissions_per_epoch": 12.535,
+   "mean_budget_rejections_per_epoch": 27.465,
+   "mean_welfare_per_epoch": 339.74696962099597,
+   "per_tenant_mean_admitted_value": [
+    42.342834695175036,
+    42.01699130891191,
+    42.64351039827547,
+    42.19215134042364,
+    42.21466183246656,
+    43.28686213628154,
+    42.57264242807737,
+    42.50489072723312
+   ],
+   "policy": "truthful",
+   "tenant_spread": 1.2698708273696298,
+   "welfare_diff_ci": {
+    "ci95_hi": -355.38332712614204,
+    "ci95_lo": -371.33724497699376,
+    "mean_diff": -363.4895700782144,
+    "resamples": 2000.0
+   }
+  },
+  {
+   "cap_arm": "loose_30",
+   "mean_admissions_per_epoch": 20.345,
+   "mean_budget_rejections_per_epoch": 2.97,
+   "mean_welfare_per_epoch": 679.6955067844445,
+   "per_tenant_mean_admitted_value": [
+    86.5103937321711,
+    89.27415234335525,
+    85.63014551779435,
+    84.58807844199383,
+    83.80043057145747,
+    84.87929801502627,
+    85.35116049756277,
+    86.54226351625857
+   ],
+   "policy": "truthful",
+   "tenant_spread": 5.473721771897786,
+   "welfare_diff_ci": {
+    "ci95_hi": -20.71348987485136,
+    "ci95_lo": -26.3665869058318,
+    "mean_diff": -23.541032914765793,
+    "resamples": 2000.0
+   }
+  },
+  {
+   "cap_arm": "uncapped",
+   "mean_admissions_per_epoch": 20.31,
+   "mean_budget_rejections_per_epoch": 0.0,
+   "mean_welfare_per_epoch": 703.2365396992104,
+   "per_tenant_mean_admitted_value": [
+    89.01963944378666,
+    91.75944262462652,
+    92.21555961011985,
+    82.96868430206834,
+    89.62596484449993,
+    88.48721112433373,
+    86.90080510860547,
+    89.32481326392104
+   ],
+   "policy": "strategic",
+   "tenant_spread": 9.246875308051514
+  },
+  {
+   "cap_arm": "tight_12",
+   "mean_admissions_per_epoch": 10.925,
+   "mean_budget_rejections_per_epoch": 29.075,
+   "mean_welfare_per_epoch": 207.76261413119016,
+   "per_tenant_mean_admitted_value": [
+    26.50447919089427,
+    26.17784721570948,
+    25.402082553362987,
+    25.444335734557864,
+    26.059245791455208,
+    25.893570079960625,
+    26.3106528924424,
+    25.99748574722772
+   ],
+   "policy": "strategic",
+   "tenant_spread": 1.1023966375312817,
+   "welfare_diff_ci": {
+    "ci95_hi": -487.00259629715043,
+    "ci95_lo": -503.7748111626369,
+    "mean_diff": -495.4739255680202,
+    "resamples": 2000.0
+   }
+  },
+  {
+   "cap_arm": "loose_30",
+   "mean_admissions_per_epoch": 19.615,
+   "mean_budget_rejections_per_epoch": 15.695,
+   "mean_welfare_per_epoch": 563.5510734914055,
+   "per_tenant_mean_admitted_value": [
+    71.52951166298097,
+    71.47710184617317,
+    71.11131526088701,
+    71.09414045883769,
+    70.07572169877649,
+    70.31739758569606,
+    70.98228742626908,
+    72.1300108005939
+   ],
+   "policy": "strategic",
+   "tenant_spread": 2.054289101817403,
+   "welfare_diff_ci": {
+    "ci95_hi": -133.16798395287972,
+    "ci95_lo": -146.45423336318333,
+    "mean_diff": -139.68546620780486,
+    "resamples": 2000.0
+   }
+  },
+  {
+   "cap_arm": "uncapped",
+   "mean_admissions_per_epoch": 20.31,
+   "mean_budget_rejections_per_epoch": 0.0,
+   "mean_welfare_per_epoch": 703.2365396992104,
+   "per_tenant_mean_admitted_value": [
+    89.01963944378666,
+    91.75944262462652,
+    92.21555961011985,
+    82.96868430206834,
+    89.62596484449993,
+    88.48721112433373,
+    86.90080510860547,
+    89.32481326392104
+   ],
+   "policy": "adaptive",
+   "tenant_spread": 9.246875308051514
+  },
+  {
+   "cap_arm": "tight_12",
+   "mean_admissions_per_epoch": 10.815,
+   "mean_budget_rejections_per_epoch": 29.185,
+   "mean_welfare_per_epoch": 218.17987949020144,
+   "per_tenant_mean_admitted_value": [
+    27.043822451185154,
+    27.56141651341626,
+    26.79680653112554,
+    27.17651178312617,
+    27.351472140631017,
+    27.01958467828991,
+    27.678646450572394,
+    27.571136192311222
+   ],
+   "policy": "adaptive",
+   "tenant_spread": 0.881839919446854,
+   "welfare_diff_ci": {
+    "ci95_hi": -473.4248185199719,
+    "ci95_lo": -496.85904652400745,
+    "mean_diff": -485.0566602090089,
+    "resamples": 2000.0
+   }
+  },
+  {
+   "cap_arm": "loose_30",
+   "mean_admissions_per_epoch": 19.15,
+   "mean_budget_rejections_per_epoch": 14.79,
+   "mean_welfare_per_epoch": 558.8084451570155,
+   "per_tenant_mean_admitted_value": [
+    70.9625255138396,
+    71.69602240111416,
+    70.79684618682218,
+    69.81686032031978,
+    70.10675560797576,
+    69.93115049825239,
+    69.77312213757374,
+    70.39458280916983
+   ],
+   "policy": "adaptive",
+   "tenant_spread": 1.922900263540427,
+   "welfare_diff_ci": {
+    "ci95_hi": -131.5076252318196,
+    "ci95_lo": -157.89014692191432,
+    "mean_diff": -144.4280945421948,
+    "resamples": 2000.0
+   }
+  }
+ ],
+ "question": "Q15 admission under per-tenant budget caps",
+ "scalepan_git_sha": "c8bd4fc7f351ebd4e01e66bd5e7191d275d72437",
+ "scenario": "benchmarks/SCENARIO.md section 16 (Q15), Amendment 14"
+}
