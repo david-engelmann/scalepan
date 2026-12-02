@@ -522,6 +522,77 @@ restored in the qualified form "a small margin that needs
 roughly 1500 episodes to resolve"; if any seed still flips, the
 downgrade stands as final and the README says so.
 
+## 15. Allocation under advance locks (registered 2026-12-02, Amendment 13)
+
+Registered before any code for this family exists. Locked by
+Main's ruling of 2026-12-01 on the draft prepared under the
+refresh cadence's third term, unamended.
+
+### Q14 Allocation under advance locks (deror)
+
+- Question: on Q10's registered streams, what happens to total
+  welfare, fill, and the distribution of welfare across agents
+  when a subset of agents books advance locks, compared with the
+  identical streams with locks disabled?
+- Setting: Q10's operative construction exactly (section 10 as
+  adapted by Amendments 6 and 7, the bench_allocation.py form):
+  16 agents, resources gpu, cpu, mem, io with capacities 2, 3,
+  3, 2; 300 rounds; round r valuations from stream base + r *
+  7919 at offsets k=3000 + i * 10 + j, value 5 + 60 * u01;
+  Clearinghouse with initial_karma 1000.0 and max_karma 10000.0;
+  match_walrasian per round. Common random numbers: the lock and
+  no-lock arms see identical latent streams; locks change
+  decisions only.
+- Lock arms, fixed in advance. Holders are determined per round
+  from that round's true valuations: (1) top-quartile, the four
+  agents with the highest total valuation mass; (2) drawn
+  quarter, the four agents ranked highest by draw at offset
+  k=14001 + i on the round stream; (3) bottom-quartile, the four
+  agents with the lowest total valuation mass. Each holder books
+  one lock before the match, on its most-valued resource under
+  its true valuations (the same resource its policy presents as
+  top under every registered policy, by construction), for the
+  window covering the match epoch. One lock per holder.
+- Baselines: the no-lock deror match on the same streams (the
+  comparison), and the Q10 greedy baseline (reported for scale,
+  never as the comparison).
+- Policies: all arms under truthful reports; the top-quartile
+  arm also under Q10's strategic and adaptive policies, since
+  locking is a strategic instrument and its value under honest
+  reports alone would overstate the case for it.
+- Metrics: total welfare per arm against the no-lock arm on
+  identical streams, with paired bootstrap intervals (the
+  Amendment 4 machinery, stream id base + 14001); fill per arm;
+  the distributional split, reported always and never pooled:
+  mean per-agent welfare change against the no-lock arm for
+  holders, for locked-out non-holders (non-holders whose
+  most-valued resource is locked by another agent that round),
+  and for non-holders never locked out of anything; mean
+  clearing price on locked resources against the same resources
+  in the no-lock arm.
+- Claim limits: welfare claims hold per holder arm, never pooled
+  across arms; no claim about optimal lock pricing, lock
+  duration, or multi-epoch dynamics (the match is single-window,
+  as in Q10); the greedy baseline is never the headline
+  comparison.
+- Registered verdict rules: if total welfare under the
+  top-quartile arm is within the paired interval of the no-lock
+  arm while the locked-out group's mean welfare falls outside
+  its interval downward, the headline reads redistribution, not
+  improvement, regardless of the point estimates. If locks
+  reduce total welfare outside the interval in all three holder
+  arms, the family reports locks as a welfare cost at this scale
+  with the distributional split as the explanation, and no
+  narrower re-run is registered to rescue a positive claim. Any
+  cell that cannot be computed as registered is reported as
+  unmeasurable with the reason, never silently dropped.
+- Feasibility gate, registered: the family runs on the landed
+  deror Python binding (reserve_lock is exposed at 0.4.0,
+  verified 2026-12-02 before this lock). Had it not been, the
+  family would be blocked and reported as such; no binding work
+  is smuggled into a bench PR.
+- Output: results/allocation_locks.json.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -687,3 +758,17 @@ downgrade stands as final and the README says so.
   S4 the search margin at 1500 episodes on the flipping seeds
   (the R2 downgrade, with its restoration rule registered in
   advance). Q1 to Q13 and R1 to R6 registrations are unchanged.
+- Amendment 13 (2026-12-02, locked by Main's ruling of
+  2026-12-01 on the draft prepared under the refresh cadence's
+  third term; no Q14 code precedes this lock): adds section 15,
+  Q14 allocation under advance locks, forced by deror's Phase 2
+  landing at 08997863, which gave the benched Q10 allocation a
+  mechanism surface (advance lock reservations) that Q10's
+  verdict was measured without. The draft's one citation slip
+  is corrected in the section text: it cited Q10 at section 11;
+  Q10 stands in section 10 in its Amendment 6 form, and section
+  15 registers that operative construction exactly. The
+  feasibility gate was verified before the lock (reserve_lock
+  is exposed in the landed Python binding at deror 0.4.0).
+  Q1 to Q13, R1 to R6, and S1 to S4 registrations are
+  unchanged.
