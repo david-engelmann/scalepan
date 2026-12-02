@@ -1,0 +1,198 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "arm": "top_quartile",
+   "fill_lock": 0.5823333333333334,
+   "fill_no_lock": 1.0,
+   "greedy_mean_welfare": 478.41574641682536,
+   "groups": {
+    "holders": {
+     "ci95_hi": -7.203591425108204,
+     "ci95_lo": -9.546673094069577,
+     "mean_diff": -8.426802112035555,
+     "resamples": 2000.0
+    },
+    "locked_out": {
+     "ci95_hi": -23.926786544206422,
+     "ci95_lo": -25.833268108496775,
+     "mean_diff": -24.893945055433583,
+     "resamples": 2000.0
+    },
+    "untouched": {
+     "ci95_hi": 0.5452983347516221,
+     "ci95_lo": -1.6679364196651971,
+     "mean_diff": -0.5672057029687773,
+     "resamples": 2000.0
+    }
+   },
+   "locked_resource_price_lock": 8.881784197001252e-15,
+   "locked_resource_price_no_lock": 49.690824340751256,
+   "mean_locks_booked_per_round": 2.7733333333333334,
+   "mean_welfare_lock": 334.2248132930736,
+   "mean_welfare_no_lock": 576.6296705230757,
+   "policy": "truthful",
+   "welfare_diff_ci": {
+    "ci95_hi": -235.24552030655113,
+    "ci95_lo": -249.60141082135533,
+    "mean_diff": -242.40485723000242,
+    "resamples": 2000.0
+   }
+  },
+  {
+   "arm": "top_quartile",
+   "fill_lock": 0.5823333333333334,
+   "fill_no_lock": 1.0,
+   "greedy_mean_welfare": 478.41574641682536,
+   "groups": {
+    "holders": {
+     "ci95_hi": -7.898966952910614,
+     "ci95_lo": -10.319241378959692,
+     "mean_diff": -9.128983637918703,
+     "resamples": 2000.0
+    },
+    "locked_out": {
+     "ci95_hi": -23.534818639997816,
+     "ci95_lo": -25.34040277535373,
+     "mean_diff": -24.46367211854496,
+     "resamples": 2000.0
+    },
+    "untouched": {
+     "ci95_hi": -0.10353273394125104,
+     "ci95_lo": -0.44370228478324353,
+     "mean_diff": -0.2633598470187779,
+     "resamples": 2000.0
+    }
+   },
+   "locked_resource_price_lock": 1.014573040965143e-14,
+   "locked_resource_price_no_lock": 62.675889745879466,
+   "mean_locks_booked_per_round": 2.7733333333333334,
+   "mean_welfare_lock": 330.268065318258,
+   "mean_welfare_no_lock": 569.5019595273527,
+   "policy": "strategic",
+   "welfare_diff_ci": {
+    "ci95_hi": -232.24358515468765,
+    "ci95_lo": -246.33666990616402,
+    "mean_diff": -239.23389420909479,
+    "resamples": 2000.0
+   }
+  },
+  {
+   "arm": "top_quartile",
+   "fill_lock": 0.5823333333333334,
+   "fill_no_lock": 1.0,
+   "greedy_mean_welfare": 478.41574641682536,
+   "groups": {
+    "holders": {
+     "ci95_hi": -7.796866286866902,
+     "ci95_lo": -10.220264699275127,
+     "mean_diff": -9.041477433258917,
+     "resamples": 2000.0
+    },
+    "locked_out": {
+     "ci95_hi": -23.59377137002343,
+     "ci95_lo": -25.398045540078943,
+     "mean_diff": -24.529620501744986,
+     "resamples": 2000.0
+    },
+    "untouched": {
+     "ci95_hi": -0.034083012125268125,
+     "ci95_lo": -0.48769210335569085,
+     "mean_diff": -0.26099740880722483,
+     "resamples": 2000.0
+    }
+   },
+   "locked_resource_price_lock": 9.974926867401406e-15,
+   "locked_resource_price_no_lock": 58.59814406327196,
+   "mean_locks_booked_per_round": 2.7733333333333334,
+   "mean_welfare_lock": 330.6163583674867,
+   "mean_welfare_no_lock": 570.1595067698416,
+   "policy": "adaptive",
+   "welfare_diff_ci": {
+    "ci95_hi": -232.52356534309942,
+    "ci95_lo": -246.69169880202045,
+    "mean_diff": -239.54314840235486,
+    "resamples": 2000.0
+   }
+  },
+  {
+   "arm": "drawn_quarter",
+   "fill_lock": 0.5853333333333334,
+   "fill_no_lock": 1.0,
+   "greedy_mean_welfare": 478.41574641682536,
+   "groups": {
+    "holders": {
+     "ci95_hi": 3.4501973590541706,
+     "ci95_lo": 0.8183204256410047,
+     "mean_diff": 2.119074981536739,
+     "resamples": 2000.0
+    },
+    "locked_out": {
+     "ci95_hi": -29.354513287444174,
+     "ci95_lo": -31.510322840854375,
+     "mean_diff": -30.418144722507943,
+     "resamples": 2000.0
+    },
+    "untouched": {
+     "ci95_hi": -4.160623481045256,
+     "ci95_lo": -6.087498001445877,
+     "mean_diff": -5.123200978146355,
+     "resamples": 2000.0
+    }
+   },
+   "locked_resource_price_lock": 9.065247540074183e-15,
+   "locked_resource_price_no_lock": 49.554509432955754,
+   "mean_locks_booked_per_round": 2.743333333333333,
+   "mean_welfare_lock": 324.68276536807304,
+   "mean_welfare_no_lock": 576.6296705230757,
+   "policy": "truthful",
+   "welfare_diff_ci": {
+    "ci95_hi": -244.63897502268713,
+    "ci95_lo": -258.9946488748657,
+    "mean_diff": -251.94690515500284,
+    "resamples": 2000.0
+   }
+  },
+  {
+   "arm": "bottom_quartile",
+   "fill_lock": 0.5853333333333334,
+   "fill_no_lock": 1.0,
+   "greedy_mean_welfare": 478.41574641682536,
+   "groups": {
+    "holders": {
+     "ci95_hi": 16.517137991795927,
+     "ci95_lo": 13.906449760311228,
+     "mean_diff": 15.200249562662185,
+     "resamples": 2000.0
+    },
+    "locked_out": {
+     "ci95_hi": -36.96916713432151,
+     "ci95_lo": -38.79806849514059,
+     "mean_diff": -37.90216051486915,
+     "resamples": 2000.0
+    },
+    "untouched": {
+     "ci95_hi": -6.648003937487651,
+     "ci95_lo": -8.780640888059734,
+     "mean_diff": -7.707441662643827,
+     "resamples": 2000.0
+    }
+   },
+   "locked_resource_price_lock": 5.550309640883008e-15,
+   "locked_resource_price_no_lock": 49.146104438766834,
+   "mean_locks_booked_per_round": 2.756666666666667,
+   "mean_welfare_lock": 294.3464059843745,
+   "mean_welfare_no_lock": 576.6296705230757,
+   "policy": "truthful",
+   "welfare_diff_ci": {
+    "ci95_hi": -274.2231878582367,
+    "ci95_lo": -290.1927226508418,
+    "mean_diff": -282.2832645387013,
+    "resamples": 2000.0
+   }
+  }
+ ],
+ "question": "Q14 allocation under advance locks",
+ "scalepan_git_sha": "36ba10ffb4ce5c5ab155cb28d152311a85a4a398",
+ "scenario": "benchmarks/SCENARIO.md section 15 (Q14), Amendment 13"
+}
