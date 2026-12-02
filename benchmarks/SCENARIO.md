@@ -680,6 +680,96 @@ refresh cadence's third term, unamended.
   bench PR.
 - Output: results/externality_caps.json.
 
+## 17. Calibrated tiers under misspecification (registered 2026-12-02, Amendment 15)
+
+Registered before any code for this family exists. Locked by
+Main's ruling of 2026-12-02 on the draft prepared under the
+refresh cadence's third term, unamended.
+
+### Q16 Calibrated tiers under misspecification (chow)
+
+- Question: when the ladder's assumed tier rates are
+  misspecified by registered amounts, does a ladder calibrated
+  from a registered calibration sample recover the net utility
+  the misspecification costs, measured against the assumed-rate
+  ladder on identical evaluation streams and against an oracle
+  ladder that knows the true rates?
+- Evaluation streams: Q2's operative construction exactly
+  (section 4, the bench_verification.py form): 600 tasks per
+  stream, slip rate 0.12, posteriors and outcomes from the
+  registered judge panel, payoff constants as registered
+  (upside 75, loss 280, tier costs as in make_policy).
+  Replicated on the R3 grid: the base seed and the five
+  registered alternate seeds, calibration performed per seed.
+- True rates, fixed in advance, two misspecification cases.
+  Mild: lint fn 0.28 (assumed 0.22), judge_panel fp 0.03
+  (assumed 0.015), all other rates as assumed. Severe: lint
+  fn 0.35, judge_panel fn 0.12 (assumed 0.07), judge_panel fp
+  0.04, human_audit fn 0.02 (assumed 0.005). The evaluation
+  frontier for every arm runs with the true rates as the
+  environment; arms differ only in the rates the policy
+  believes. Implementation note: the environment is expressed
+  by evaluating a policy whose tiers carry the true rates for
+  outcome simulation while routing uses the arm's believed
+  rates, or by the closest faithful construction the landed
+  API supports; the construction chosen is named in the bench,
+  and any infidelity is a registered deviation, reported, not
+  absorbed silently.
+- Arms: (a) assumed, Q2's policy exactly as registered (the
+  comparison); (b) calibrated, the same policy after a
+  TierCalibrator (credibility as landed default construction
+  in the bench, prior alpha = beta = 1) is fed the calibration
+  sample and applied through apply_to; (c) oracle, a policy
+  carrying the true rates (bench-side ceiling, labelled as
+  such wherever it appears, never a contender).
+- Calibration sample, fixed in advance: per seed, 600 tasks
+  drawn from the same generator on a disjoint stream block
+  (stream id base + 16001), never overlapping the evaluation
+  stream. For each task and each tier, the bench records one
+  outcome drawn at the true rates (tier_passed, truth_bad from
+  the task's registered ground truth), using registered draw
+  offsets. The calibrator sees only these records; evaluation
+  tasks are never recorded.
+- Metrics: net utility per arm per seed from
+  evaluate_frontier under the true-rate environment; the
+  calibrated-minus-assumed difference per seed, reported as
+  the five-seed set with its sign pattern (the R3 directional
+  form, no pooled interval over five seeds); the
+  oracle-minus-assumed gap per seed as the cost of
+  misspecification, and calibrated-minus-oracle as what
+  calibration leaves on the table; per-tier calibrated rate
+  estimates against true and assumed rates in the JSON.
+- Claim limits: claims hold per misspecification case, never
+  pooled; no claim about other calibration sample sizes,
+  other credibility settings, or online (within-evaluation)
+  calibration, which this design does not test; the oracle is
+  a ceiling, never evidence about any deployable policy.
+- Registered verdict rules: if the calibrated-minus-assumed
+  difference is positive on all five seeds in a case, the
+  headline for that case reads calibration recovers value
+  under misspecification, stated with the share of the oracle
+  gap it closes. If the sign pattern is mixed in a case, the
+  headline reads calibration adds nothing measurable at this
+  sample size in that case, and no larger calibration sample
+  is registered to rescue a positive claim. If the difference
+  is negative on all five seeds in a case, the family reports
+  calibration as a net cost at this sample size in that case,
+  with the per-tier estimates as the explanation. Any cell
+  that cannot be computed as registered, including any
+  failure of the environment construction to express
+  believed-versus-true rates faithfully, is reported as
+  unmeasurable with the reason, never silently dropped or
+  approximated without a registered deviation.
+- Feasibility gate, registered: TierCalibrator (register,
+  record_outcome, calibrated_rates, apply_to) and
+  LadderPolicy.evaluate_frontier are exposed in the landed
+  Python binding at chow 0.4.0, verified 2026-12-02 before
+  the draft was written. The one open implementation point is
+  the believed-versus-true construction named above; if the
+  landed API cannot express it faithfully, the family is
+  blocked and reported as such rather than approximated.
+- Output: results/verification_calibrated.json.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -876,3 +966,19 @@ refresh cadence's third term, unamended.
   draft (the full tenant surface is exposed in the landed
   Python binding at pigou 0.4.0). Q1 to Q14, R1 to R6, and
   S1 to S4 registrations are unchanged.
+- Amendment 15 (2026-12-02, locked by Main's ruling of
+  2026-12-02 on the draft prepared under the refresh cadence's
+  third term; no Q16 code precedes this lock): adds section
+  17, Q16 calibrated tiers under misspecification, forced by
+  chow's Phase 2 landing at 712329d8, which added a
+  TierCalibrator that no family drove while Q2, Q6, and S1
+  benched the ladder on assumed tier rates. The draft's
+  hard point, expressing believed-versus-true rates
+  faithfully through the landed frontier API, is carried
+  inside the registration as a gate: a bench that hits that
+  wall stops and reports, and any infidelity is a registered
+  deviation, never absorbed silently. The feasibility gate
+  was verified before the draft (TierCalibrator and its full
+  method set are exposed in the landed Python binding at
+  chow 0.4.0). Q1 to Q15, R1 to R6, and S1 to S4
+  registrations are unchanged.
