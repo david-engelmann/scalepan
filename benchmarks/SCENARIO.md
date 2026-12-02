@@ -982,3 +982,34 @@ refresh cadence's third term, unamended.
   method set are exposed in the landed Python binding at
   chow 0.4.0). Q1 to Q15, R1 to R6, and S1 to S4
   registrations are unchanged.
+- Amendment 16 (2026-12-02, Q16 closing record, on Main's
+  ruling accepting the gate report as the deliverable): Q16
+  is blocked as registered, and this amendment is the record
+  of the block. Section 17 requires every arm evaluated in
+  one environment, the true rates, with arms differing only
+  in believed rates. The landed frontier evaluation cannot
+  express that separation: in evaluate_frontier_with_cutoff
+  (crates/chow/src/lib.rs), routing selects a tier from the
+  policy's own tiers and the outcome draw reads that same
+  tier object's fn_rate and fp_rate, so believed rates and
+  environment rates are a single vector in a single object,
+  with no second rates input anywhere in the call and no
+  other realized-outcome evaluator on the Python surface.
+  Both substitutes were considered and rejected in the open:
+  evaluating each arm in its own self-consistent world
+  answers a different question than the one registered, and
+  composing routing from decide with bench-side outcome and
+  payoff accounting rebuilds the frontier's accounting
+  outside the package. The family therefore stands as
+  registered, gated, and blocked on the landed API, reported
+  unmeasurable as registered with the reason, exactly as
+  section 17's verdict rules prescribe. It is reported, not
+  dropped. The unblock is named exactly: a chow-side
+  environment-rates surface on the frontier evaluation, on
+  landing of which Q16 becomes a refresh-trigger build on
+  the locked section 17 text with no new lock needed. No
+  charge for that surface change is made from this side; it
+  is a candidate for the AE line's own next phase, and this
+  record is what carries it there. Q1 to Q15, R1 to R6, and
+  S1 to S4 registrations are unchanged, and section 17 stands
+  as locked.
