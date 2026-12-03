@@ -1,6 +1,6 @@
 <div align="center">
 
-![scalepan — Pre-Registered Benchmark Suite for Agent Economics](./assets/banner.svg)
+![scalepan, a pre-registered benchmark suite for agent economics](./assets/banner.svg)
 
 # scalepan
 
@@ -10,7 +10,7 @@
 [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-10B981?style=flat-square&logo=rust)](./crates/scalepan/src/lib.rs)
 [![License: MIT](https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square)](./LICENSE)
 
-[**30-Second Run**](#30-second-run) · [**Results (Q1–Q16)**](#results-v01v04-from-benchmarksresultsjson) · [**Robustness (R1–R6)**](#robustness-v02-from-benchmarksresultsrobust_rjson) · [**Anatomy (S1–S4)**](#anatomy-v03-from-benchmarksresultsv03_sjson) · [**Agent Economics Suite**](#the-agent-economics-suite)
+[**30-Second Run**](#30-second-run) · [**Results (Q1 to Q16)**](#results-v01-to-v04-from-benchmarksresultsjson) · [**Robustness (R1 to R6)**](#robustness-v02-from-benchmarksresultsrobust_rjson) · [**Anatomy (S1 to S4)**](#anatomy-v03-from-benchmarksresultsv03_sjson) · [**Agent Economics Suite**](#the-agent-economics-suite)
 
 </div>
 
@@ -47,9 +47,9 @@ scalepan compares those approaches honestly. The eleven do not solve one problem
 ## What it does
 
 - A pure Rust core of deterministic benchmark primitives (SplitMix64 streams, proper scoring rules, calibration error, exact Shapley values, paired-difference statistics) with a thin Python wrapper.
-- Fourteen pre-registered benchmark harnesses under `benchmarks/` (`Q1–Q16`, `R1–R6`, `S1–S4`) that drive the real suite crates against their registered baselines and write all 25 result records to `benchmarks/results/*.json`. Every number in this README traces to those files.
+- Twenty-five pre-registered benchmark scripts under `benchmarks/` (`Q1` to `Q16`, `R1` to `R6`, `S1` to `S4`) that drive the real suite crates against their registered baselines and write all 25 result records to `benchmarks/results/*.json`. Every number in this README traces to those files.
 
-## Results (v0.1–v0.4, from benchmarks/results/*.json)
+## Results (v0.1 to v0.4, from benchmarks/results/*.json)
 
 Sixteen registered per-decision comparisons across the suite. Full grids, including every cell, are in the JSON files.
 
@@ -205,7 +205,7 @@ scalepan = { git = "https://github.com/david-engelmann/scalepan" }
 
 ### Running the benchmarks
 
-Install the suite packages you want to compare (for example `brierbook`, `chow`, `wald`, `weitzman`) plus `scalepan` into one environment, then:
+Build the suite packages a script imports (for example `brierbook`, `chow`, `wald`, `weitzman`) plus `scalepan` into one environment. None of them is on PyPI yet, so each is built from its own repository. Then run any of the 25 scripts from the repository root:
 
 ```bash
 python benchmarks/bench_aggregation.py
@@ -215,13 +215,24 @@ python benchmarks/bench_monitoring.py
 python benchmarks/bench_search.py
 python benchmarks/bench_strategic.py
 python benchmarks/bench_decision_axis.py
-python benchmarks/bench_deferred.py
-python benchmarks/bench_selection.py
+python benchmarks/bench_attribution.py
+python benchmarks/bench_deviation.py
+python benchmarks/bench_selection_kamenica.py
+python benchmarks/bench_selection_kantor.py
 python benchmarks/bench_externality.py
 python benchmarks/bench_externality_caps.py
+python benchmarks/bench_allocation.py
 python benchmarks/bench_allocation_locks.py
-python benchmarks/bench_robustness.py
-python benchmarks/bench_v03.py
+python benchmarks/bench_robust_r1.py
+python benchmarks/bench_robust_r2.py
+python benchmarks/bench_robust_r3.py
+python benchmarks/bench_robust_r4.py
+python benchmarks/bench_robust_r5.py
+python benchmarks/bench_robust_r6.py
+python benchmarks/bench_v03_s1.py
+python benchmarks/bench_v03_s2.py
+python benchmarks/bench_v03_s3.py
+python benchmarks/bench_v03_s4.py
 ```
 
 Each script implements exactly the scenario registered for it in `benchmarks/SCENARIO.md` and rewrites its results JSON. Scenario changes require a dated amendment in that file and a full regeneration.
