@@ -79,7 +79,7 @@ The market stays close to the hindsight-best single judge while the unweighted r
 | E-process | 0.040 | 1.000 | 57.0 |
 | Shiryaev-Roberts | 0.295 | 1.000 | 33.4 |
 | Fixed-window z-test | 0.485 | 1.000 | 27.4 |
-| Never alarm | 0.000 | 0.000 | — |
+| Never alarm | 0.000 | 0.000 | n/a |
 
 The z-test looks faster only because it alarms on almost half of all clean streams. The e-process is the one contender that holds its stated error rate while still detecting every shifted stream.
 
@@ -154,7 +154,7 @@ The v0.2 round re-examined the v0.1 margins under seed, grid, and load variation
 
 **Confirmed: the aggregation headlines.** The Q1 market gap replicates on all five alternate seeds (0.064 to 0.079, every bootstrap interval excluding zero), as does the Q5 herding gap (0.131 to 0.157, all intervals excluding zero). The Q2 ladder gap stays positive on every seed, though its size is seed-sensitive (17990 to 24572 against the v0.1 figure of 17917.6), so the ladder claim is directional, not a stable magnitude (R3, `robust_r3.json`).
 
-**Confirmed and sharpened: monitoring.** The e-process holds its nominal level at every alpha (realized Type-I 0.005 at alpha 0.01, 0.040 at 0.05, 0.050 at 0.10), while the peeking z-test is inflated at every alpha (0.225, 0.485, 0.485) — worst in relative terms at the strictest alpha, 22 times nominal. Its speed is bought with false alarms at every setting, not just the v0.1 one (R4, `robust_r4.json`).
+**Confirmed and sharpened: monitoring.** The e-process holds its nominal level at every alpha (realized Type-I 0.005 at alpha 0.01, 0.040 at 0.05, 0.050 at 0.10), while the peeking z-test is inflated at every alpha (0.225, 0.485, 0.485); worst in relative terms at the strictest alpha, 22 times nominal. Its speed is bought with false alarms at every setting, not just the v0.1 one (R4, `robust_r4.json`).
 
 **Refined: kantor.** On independent atoms kantor never separates from density-greedy at any registered shadow price or budget, and trails at high shadow prices. Under overlap penalties it separates cleanly (85.70 against 83.19), so its edge is specifically redundancy pricing, not selection in general (R1, `robust_r1.json`).
 
