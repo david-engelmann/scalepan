@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 //! Deterministic benchmark primitives shared by every scalepan
 //! comparison: a pure SplitMix64 stream, paired descriptive
 //! statistics, proper scoring rules, and exact Shapley values for

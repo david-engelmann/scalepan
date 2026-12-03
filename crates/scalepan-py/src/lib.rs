@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 //! Thin PyO3 wrapper over the scalepan core primitives.
 
 use pyo3::exceptions::PyValueError;
