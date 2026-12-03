@@ -1,12 +1,40 @@
+<div align="center">
+
+![scalepan — Pre-Registered Benchmark Suite for Agent Economics](./assets/banner.svg)
+
 # scalepan
 
 **The comparison and benchmarking suite for the Agent Economics repos: each mechanism measured against the strongest simple alternative for its own decision, on pre-registered scenarios with common random numbers.**
 
-[![Crates.io](https://img.shields.io/crates/v/scalepan.svg?style=flat-square&logo=rust)](https://crates.io/crates/scalepan)
-[![PyPI](https://img.shields.io/pypi/v/scalepan.svg?style=flat-square&logo=python&logoColor=white)](https://pypi.org/project/scalepan/)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B%20(abi3)-3776AB?style=flat-square&logo=python&logoColor=white)](https://pypi.org/project/scalepan/)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B%20(abi3)-3776AB?style=flat-square&logo=python&logoColor=white)](./crates/scalepan-py/pyproject.toml)
 [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-10B981?style=flat-square&logo=rust)](./crates/scalepan/src/lib.rs)
 [![License: MIT](https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square)](./LICENSE)
+
+[**30-Second Run**](#30-second-run) · [**Results (Q1–Q16)**](#results-v01v04-from-benchmarksresultsjson) · [**Robustness (R1–R6)**](#robustness-v02-from-benchmarksresultsrobust_rjson) · [**Anatomy (S1–S4)**](#anatomy-v03-from-benchmarksresultsv03_sjson) · [**Agent Economics Suite**](#the-agent-economics-suite)
+
+</div>
+
+---
+
+## 30-second run
+
+From a clone, with a Rust toolchain installed:
+
+```bash
+cargo run -q -p scalepan --example quickstart
+```
+
+Output:
+
+```text
+brier A=0.0450 B=0.1600
+paired mean delta 0.1150 over 4 items
+shapley = [5.0, 5.0]
+```
+
+![scalepan live terminal session](./assets/demo.svg)
+
+The example is [`crates/scalepan/examples/quickstart.rs`](./crates/scalepan/examples/quickstart.rs) (captured above with [`docs/demo/capture.py`](./docs/demo/capture.py)). It scores two forecasters on the same four outcomes with the Brier loss, summarizes the per-item difference between them as a paired comparison, and computes exact Shapley values for a two-player game whose grand coalition is worth 10. These are the primitives every harness under `benchmarks/` is built from. The comparisons themselves, and the numbers below, come from the benchmark scripts and their JSON results.
 
 ## What scalepan is
 
@@ -14,14 +42,16 @@ The eleven Agent Economics libraries each implement a mechanism for one decision
 
 scalepan compares those approaches honestly. The eleven do not solve one problem, so scalepan publishes no league table across all of them. Instead it runs per-decision comparisons: each mechanism against the strongest non-mechanism baseline for the same decision, on identical latent streams, under scenarios that were locked in writing before any harness code existed. The full reasoning is in [DESIGN.md](./DESIGN.md); the locked scenarios are in [benchmarks/SCENARIO.md](./benchmarks/SCENARIO.md). The composed eleven-crate stack comparison lives in `walras` (its Chunk B flagship benchmark); scalepan adds the per-decision resolution underneath it.
 
+![scalepan pre-registered empirical scorecard](./assets/money-shot.svg)
+
 ## What it does
 
 - A pure Rust core of deterministic benchmark primitives (SplitMix64 streams, proper scoring rules, calibration error, exact Shapley values, paired-difference statistics) with a thin Python wrapper.
-- Four pre-registered benchmark harnesses under `benchmarks/` that drive the real suite crates against their registered baselines and write every result to `benchmarks/results/*.json`. Every number in this README traces to those files.
+- Fourteen pre-registered benchmark harnesses under `benchmarks/` (`Q1–Q16`, `R1–R6`, `S1–S4`) that drive the real suite crates against their registered baselines and write all 25 result records to `benchmarks/results/*.json`. Every number in this README traces to those files.
 
-## Results (v0.1, from benchmarks/results/*.json)
+## Results (v0.1–v0.4, from benchmarks/results/*.json)
 
-Four comparisons, each on its registered scenario. Full grids, including every cell, are in the JSON files.
+Sixteen registered per-decision comparisons across the suite. Full grids, including every cell, are in the JSON files.
 
 **Q1 Aggregation** (brierbook against mean, median, and majority aggregation of the same five-judge panel, Brier loss, lower is better)
 
@@ -112,6 +142,10 @@ Advance locks are a welfare cost at this scale, in every holder arm registered. 
 
 Under strategic posterior inflation the ladder's net utility moves from 31087.6 to 29968.5, and under adaptive inflation to 29160.0, while the best static cutoff stays at 13170.0, so the ladder's margin narrows from 17917.6 to 15990.0 but does not close. Under burst-timed slips both monitors detect faster (e-process mean delay 57.0 under spread timing, 5.1 under bursts; z-test 27.4 and 2.9), at the same detection shares as the spread cells.
 
+**Q16 Calibrated tiers under misspecification** (chow, from `verification_calibrated.json`)
+
+Evaluated through `chow 0.5.0`'s `evaluate_frontier_in_environment`, which separates believed routing rates from true environment rates on Q2's streams across the base seed and the five R3 alternate seeds, with 600 disjoint calibration tasks per seed (`Beta(1, 1)` prior, 0.95 upper credible bounds). In the mild case (`lint` true false-negative rate 0.28 vs assumed 0.22, `judge_panel` false-positive rate 0.03 vs 0.015), the calibrated-minus-assumed differences across the five alternate seeds read −1370.6, +67.8, −667.0, −2422.8, and −583.9 (mixed sign pattern `−+−−−`, base seed −727.4): under the registered rule, calibration adds nothing measurable at this sample size in the mild case. In the severe case (`lint` fn 0.35, `judge_panel` fn 0.12 and fp 0.04, `human_audit` fn 0.02), the five alternate-seed differences are all negative (−1290.5, −367.4, −2461.6, −1627.6, and −365.0, pattern `−−−−−`, base seed +67.4), reported under the registered rule as a net cost at this sample size. The per-tier estimates explain why: 600 calibration tasks contain only about 109 bad items, so a 95 percent upper credible bound inflates even untouched rare-error tiers (for example `human_audit` fn bound ~0.027 at zero observed misses vs 0.005 true) while raising `lint` and `judge_panel` bounds; against Q2's uncalibrated `[0.80, 0.99]` deceptive posteriors, believing cheap verification is noisier lowers the top `Verify(lint) -> Trust` cutoff (audit rate ~0.91 vs ~0.94 assumed) and lets extra deceptive tasks through unverified, which also explains why the true-rate oracle ceiling itself sits slightly below the optimistic assumed ladder on these miscalibrated posteriors.
+
 ## Robustness (v0.2, from benchmarks/results/robust_r*.json)
 
 The v0.2 round re-examined the v0.1 margins under seed, grid, and load variation, under rules registered in advance (SCENARIO section 13). Most headlines survived. One did not, and it is downgraded here in the open, as the registration required.
@@ -144,8 +178,12 @@ The v0.3 round took the three weaknesses v0.2 exposed plus the downgrade's open 
 
 ### Python
 
+The package is not on PyPI yet. Build it from a clone:
+
 ```bash
-pip install scalepan
+python3 -m venv .venv
+./.venv/bin/pip install maturin
+./.venv/bin/maturin develop --release --manifest-path crates/scalepan-py/Cargo.toml
 ```
 
 ```python
@@ -158,8 +196,11 @@ print(exact_shapley([0.0, 3.0, 3.0, 10.0], 2))  # [5.0, 5.0]
 
 ### Rust
 
-```bash
-cargo add scalepan
+The crate is not on crates.io yet. Depend on the repository:
+
+```toml
+[dependencies]
+scalepan = { git = "https://github.com/david-engelmann/scalepan" }
 ```
 
 ### Running the benchmarks
@@ -169,16 +210,49 @@ Install the suite packages you want to compare (for example `brierbook`, `chow`,
 ```bash
 python benchmarks/bench_aggregation.py
 python benchmarks/bench_verification.py
+python benchmarks/bench_verification_calibrated.py
 python benchmarks/bench_monitoring.py
 python benchmarks/bench_search.py
+python benchmarks/bench_strategic.py
+python benchmarks/bench_decision_axis.py
+python benchmarks/bench_deferred.py
+python benchmarks/bench_selection.py
+python benchmarks/bench_externality.py
+python benchmarks/bench_externality_caps.py
+python benchmarks/bench_allocation_locks.py
+python benchmarks/bench_robustness.py
+python benchmarks/bench_v03.py
 ```
 
 Each script implements exactly the scenario registered for it in `benchmarks/SCENARIO.md` and rewrites its results JSON. Scenario changes require a dated amendment in that file and a full regeneration.
 
-## The Agent Economics suite
+## The Agent Economics Suite
 
-scalepan is the benchmarking companion to the eleven suite repos: `chow`, `wald`, `brierbook`, `kantor`, `deror`, `pigou`, `weitzman`, `harsanyi`, `vickrey`, `kamenica`, and `walras`, all at github.com/david-engelmann.
+Each library implements one mechanism for one decision an autonomous agent system makes repeatedly.
+
+| Library | Mechanism |
+| :--- | :--- |
+| [`chow`](https://github.com/david-engelmann/chow) | Costly state verification, Bellman cascades, and spot-audit scheduling |
+| [`wald`](https://github.com/david-engelmann/wald) | Anytime-valid betting e-processes, confidence sequences, and drift detectors |
+| [`brierbook`](https://github.com/david-engelmann/brierbook) | Correlation-discounted judge markets, calibration reports, and Bayesian Truth Serum |
+| [`kantor`](https://github.com/david-engelmann/kantor) | Shadow-priced, dependency-closed context compilation and submodular overlap discounting |
+| [`deror`](https://github.com/david-engelmann/deror) | Non-monetary karma clearinghouse, matching, advance locks, and deadlock netting |
+| [`pigou`](https://github.com/david-engelmann/pigou) | Multi-resource congestion tolls, per-tenant budget caps, and queue admission pricing |
+| [`weitzman`](https://github.com/david-engelmann/weitzman) | Pandora's Box reservation prices, conjugate prior updates, and sequential search |
+| [`harsanyi`](https://github.com/david-engelmann/harsanyi) | Counterfactual DAG Shapley credit attribution, Owen sampling, and step pruning |
+| [`vickrey`](https://github.com/david-engelmann/vickrey) | Second-score procurement auctions, optimal reserve scores, VCG, and escrows |
+| [`kamenica`](https://github.com/david-engelmann/kamenica) | Rational-inattention channel frontier compression and persuasion auditing |
+| [`walras`](https://github.com/david-engelmann/walras) | Fisher, CES, and Arrow-Debreu general equilibrium clearing with KKT certificates |
+| **`scalepan`** *(this repo)* | Pre-registered benchmarks comparing each mechanism against strong baselines |
+
+---
+## Documentation
+
+- [docs/README.md](./docs/README.md) is the index.
+- [docs/primitives.md](./docs/primitives.md) covers the Rust and Python primitives and their input rules.
+- [DESIGN.md](./DESIGN.md) holds the design reasoning, and [benchmarks/SCENARIO.md](./benchmarks/SCENARIO.md) holds the locked scenarios.
+- [CHANGELOG.md](./CHANGELOG.md), [CONTRIBUTING.md](./CONTRIBUTING.md), and [SECURITY.md](./SECURITY.md).
 
 ## License
 
-MIT License — Copyright (c) 2026 David Engelmann. See [LICENSE](./LICENSE).
+MIT. Copyright (c) 2026 David Engelmann. See [LICENSE](./LICENSE).

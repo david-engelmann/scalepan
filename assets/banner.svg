@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="scalepan — Pre-Registered Benchmark Suite for Agent Economics">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080C14"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.7" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bg)" stroke="#1E293B" stroke-width="2"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+
+  <!-- Left analytical twin-pan emblem -->
+  <g transform="translate(56, 44)">
+    <rect x="0" y="0" width="232" height="232" rx="28" fill="#0B0F17" stroke="#1F2937" stroke-width="2"/>
+    <path d="M 86 58 A 34 34 0 0 1 146 58" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="3,3"/>
+    <line x1="116" y1="42" x2="116" y2="190" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+    <line x1="72" y1="190" x2="160" y2="190" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+    <line x1="46" y1="92" x2="186" y2="76" stroke="url(#beam)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="116" cy="84" r="8" fill="#F59E0B" stroke="#0B0F17" stroke-width="2.5"/>
+
+    <!-- Mechanism pan (left, heavier epistemic weight) -->
+    <line x1="46" y1="92" x2="30" y2="144" stroke="#94A3B8" stroke-width="2"/>
+    <line x1="46" y1="92" x2="62" y2="144" stroke="#94A3B8" stroke-width="2"/>
+    <path d="M 20 144 Q 46 164 72 144 Z" fill="#10B981" fill-opacity="0.30" stroke="#10B981" stroke-width="2.5"/>
+    <rect x="33" y="128" width="26" height="14" rx="3" fill="#10B981" fill-opacity="0.65"/>
+
+    <!-- Baseline pan (right) -->
+    <line x1="186" y1="76" x2="170" y2="128" stroke="#94A3B8" stroke-width="2"/>
+    <line x1="186" y1="76" x2="202" y2="128" stroke="#94A3B8" stroke-width="2"/>
+    <path d="M 160 128 Q 186 148 212 128 Z" fill="#EF4444" fill-opacity="0.24" stroke="#EF4444" stroke-width="2.5"/>
+    <rect x="176" y="116" width="20" height="10" rx="2" fill="#EF4444" fill-opacity="0.55"/>
+
+    <text x="116" y="216" text-anchor="middle" fill="#64748B" class="mono" font-size="11">CRN · PAIRED Δ · LOCKED</text>
+  </g>
+
+  <!-- Typography & Spec -->
+  <text x="328" y="84" fill="#F59E0B" class="mono" font-size="13" font-weight="700" letter-spacing="1.5">AGENT ECONOMICS · EMPIRICAL VERIFICATION HARNESS</text>
+  <text x="328" y="148" fill="#F8FAFC" class="sans" font-size="60" font-weight="800" letter-spacing="-1">scalepan</text>
+  <text x="328" y="186" fill="#CBD5E1" class="sans" font-size="18.5" font-weight="500">Pre-registered per-decision benchmarks on common random numbers —</text>
+  <text x="328" y="213" fill="#94A3B8" class="sans" font-size="18.5" font-weight="400">reporting confirmed wins, boundary regimes, and falsified hypotheses alike.</text>
+
+  <!-- Metric Pills -->
+  <g transform="translate(328, 240)">
+    <rect x="0" y="0" width="186" height="32" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="1.2"/>
+    <text x="93" y="20" text-anchor="middle" fill="#6EE7B7" class="mono" font-size="12" font-weight="600">Q1–Q16 Per-Decision</text>
+
+    <rect x="200" y="0" width="190" height="32" rx="16" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="295" y="20" text-anchor="middle" fill="#7DD3FC" class="mono" font-size="12" font-weight="600">R1–R6 Seed &amp; Load</text>
+
+    <rect x="404" y="0" width="186" height="32" rx="16" fill="#1E293B" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="497" y="20" text-anchor="middle" fill="#FCD34D" class="mono" font-size="12" font-weight="600">S1–S4 Anatomies</text>
+
+    <rect x="604" y="0" width="212" height="32" rx="16" fill="#111827" stroke="#475569" stroke-width="1.2"/>
+    <text x="710" y="20" text-anchor="middle" fill="#CBD5E1" class="mono" font-size="12" font-weight="600">25 Locked JSON Records</text>
+  </g>
+</svg>

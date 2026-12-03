@@ -1013,3 +1013,13 @@ refresh cadence's third term, unamended.
   record is what carries it there. Q1 to Q15, R1 to R6, and
   S1 to S4 registrations are unchanged, and section 17 stands
   as locked.
+- Amendment 17 (2026-12-02, Q16 refresh-trigger unlock):
+  `chow 0.5.0` landed `LadderPolicy.evaluate_frontier_in_environment`
+  (the exact surface named in Amendment 16), separating the
+  policy's believed tier parameters for routing and post-signal
+  Bayes updates from the environment's true tier parameters for
+  signal generation and cost accounting. Under Amendment 16's
+  refresh-trigger clause, `benchmarks/bench_verification_calibrated.py`
+  executes section 17 verbatim with zero modifications to its
+  locked parameters, draw offsets, or verdict rules, writing
+  `benchmarks/results/verification_calibrated.json`.

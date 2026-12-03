@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "scalepan"
-version = "0.1.0"
+version = "0.4.0"
 description = "Deterministic benchmark primitives for comparing Agent Economics mechanisms against strong baselines"
 readme = "../../README.md"
 requires-python = ">=3.9"

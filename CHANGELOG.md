@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (2026-12-02)
+
+- **Q16 (`bench_verification_calibrated.py`, `verification_calibrated.json`):** Executed the locked section 17 pre-registered benchmark on `chow 0.5.0`'s `LadderPolicy.evaluate_frontier_in_environment` (Amendment 17 refresh-trigger build, zero changes to section 17's locked scenario or verdict rules). Reports the mild case as mixed across the five alternate seeds (`-+---`, adding nothing measurable at 600 calibration tasks) and the severe case as a net cost across all five alternate seeds (`-----`, `+67.4` on the base seed), explained by 95% credible-bound conservatism on ~109 bad calibration items lowering the top `Verify(lint) -> Trust` cutoff into Q2's uncalibrated `[0.80, 0.99]` deceptive posterior band.
+- **Q14 (`bench_allocation_locks.py`) & Q15 (`bench_externality_caps.py`):** Pre-registered advance-lock (`deror 0.4.0`) and per-tenant budget-cap (`pigou 0.4.0`) benchmarks and distributional welfare splits.
+- **v0.3 Anatomy (`S1–S4`) & v0.2 Robustness (`R1–R6`):** Ladder deceptive-rate decomposition, closed-loop `pigou` `observe_epoch`, `kantor` overlap dose-response boundary, final 1,500-episode Q4 search parity confirmation, and paired-bootstrap uncertainty intervals across Q1–Q13.
+- Upgraded `scalepan-py` to `pyo3 0.30.1` (`abi3-py39`), added storefront documentation (`docs/`), terminal capture, and suite visual assets (`assets/`).
+
 ## 0.1.0 (2026-11-29)
 
 - Initial release of the comparison and benchmarking suite for the
