@@ -205,7 +205,7 @@ scalepan = { git = "https://github.com/david-engelmann/scalepan" }
 
 ### Running the benchmarks
 
-Install the suite packages you want to compare (for example `brierbook`, `chow`, `wald`, `weitzman`) plus `scalepan` into one environment, then:
+Build the suite packages a script imports (for example `brierbook`, `chow`, `wald`, `weitzman`) plus `scalepan` into one environment. None of them is on PyPI yet, so each is built from its own repository. Then run any of the 25 scripts from the repository root:
 
 ```bash
 python benchmarks/bench_aggregation.py
@@ -215,13 +215,24 @@ python benchmarks/bench_monitoring.py
 python benchmarks/bench_search.py
 python benchmarks/bench_strategic.py
 python benchmarks/bench_decision_axis.py
-python benchmarks/bench_deferred.py
-python benchmarks/bench_selection.py
+python benchmarks/bench_attribution.py
+python benchmarks/bench_deviation.py
+python benchmarks/bench_selection_kamenica.py
+python benchmarks/bench_selection_kantor.py
 python benchmarks/bench_externality.py
 python benchmarks/bench_externality_caps.py
+python benchmarks/bench_allocation.py
 python benchmarks/bench_allocation_locks.py
-python benchmarks/bench_robustness.py
-python benchmarks/bench_v03.py
+python benchmarks/bench_robust_r1.py
+python benchmarks/bench_robust_r2.py
+python benchmarks/bench_robust_r3.py
+python benchmarks/bench_robust_r4.py
+python benchmarks/bench_robust_r5.py
+python benchmarks/bench_robust_r6.py
+python benchmarks/bench_v03_s1.py
+python benchmarks/bench_v03_s2.py
+python benchmarks/bench_v03_s3.py
+python benchmarks/bench_v03_s4.py
 ```
 
 Each script implements exactly the scenario registered for it in `benchmarks/SCENARIO.md` and rewrites its results JSON. Scenario changes require a dated amendment in that file and a full regeneration.
