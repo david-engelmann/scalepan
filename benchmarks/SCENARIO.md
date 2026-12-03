@@ -522,6 +522,254 @@ restored in the qualified form "a small margin that needs
 roughly 1500 episodes to resolve"; if any seed still flips, the
 downgrade stands as final and the README says so.
 
+## 15. Allocation under advance locks (registered 2026-12-02, Amendment 13)
+
+Registered before any code for this family exists. Locked by
+Main's ruling of 2026-12-01 on the draft prepared under the
+refresh cadence's third term, unamended.
+
+### Q14 Allocation under advance locks (deror)
+
+- Question: on Q10's registered streams, what happens to total
+  welfare, fill, and the distribution of welfare across agents
+  when a subset of agents books advance locks, compared with the
+  identical streams with locks disabled?
+- Setting: Q10's operative construction exactly (section 10 as
+  adapted by Amendments 6 and 7, the bench_allocation.py form):
+  16 agents, resources gpu, cpu, mem, io with capacities 2, 3,
+  3, 2; 300 rounds; round r valuations from stream base + r *
+  7919 at offsets k=3000 + i * 10 + j, value 5 + 60 * u01;
+  Clearinghouse with initial_karma 1000.0 and max_karma 10000.0;
+  match_walrasian per round. Common random numbers: the lock and
+  no-lock arms see identical latent streams; locks change
+  decisions only.
+- Lock arms, fixed in advance. Holders are determined per round
+  from that round's true valuations: (1) top-quartile, the four
+  agents with the highest total valuation mass; (2) drawn
+  quarter, the four agents ranked highest by draw at offset
+  k=14001 + i on the round stream; (3) bottom-quartile, the four
+  agents with the lowest total valuation mass. Each holder books
+  one lock before the match, on its most-valued resource under
+  its true valuations (the same resource its policy presents as
+  top under every registered policy, by construction), for the
+  window covering the match epoch. One lock per holder.
+- Baselines: the no-lock deror match on the same streams (the
+  comparison), and the Q10 greedy baseline (reported for scale,
+  never as the comparison).
+- Policies: all arms under truthful reports; the top-quartile
+  arm also under Q10's strategic and adaptive policies, since
+  locking is a strategic instrument and its value under honest
+  reports alone would overstate the case for it.
+- Metrics: total welfare per arm against the no-lock arm on
+  identical streams, with paired bootstrap intervals (the
+  Amendment 4 machinery, stream id base + 14001); fill per arm;
+  the distributional split, reported always and never pooled:
+  mean per-agent welfare change against the no-lock arm for
+  holders, for locked-out non-holders (non-holders whose
+  most-valued resource is locked by another agent that round),
+  and for non-holders never locked out of anything; mean
+  clearing price on locked resources against the same resources
+  in the no-lock arm.
+- Claim limits: welfare claims hold per holder arm, never pooled
+  across arms; no claim about optimal lock pricing, lock
+  duration, or multi-epoch dynamics (the match is single-window,
+  as in Q10); the greedy baseline is never the headline
+  comparison.
+- Registered verdict rules: if total welfare under the
+  top-quartile arm is within the paired interval of the no-lock
+  arm while the locked-out group's mean welfare falls outside
+  its interval downward, the headline reads redistribution, not
+  improvement, regardless of the point estimates. If locks
+  reduce total welfare outside the interval in all three holder
+  arms, the family reports locks as a welfare cost at this scale
+  with the distributional split as the explanation, and no
+  narrower re-run is registered to rescue a positive claim. Any
+  cell that cannot be computed as registered is reported as
+  unmeasurable with the reason, never silently dropped.
+- Feasibility gate, registered: the family runs on the landed
+  deror Python binding (reserve_lock is exposed at 0.4.0,
+  verified 2026-12-02 before this lock). Had it not been, the
+  family would be blocked and reported as such; no binding work
+  is smuggled into a bench PR.
+- Output: results/allocation_locks.json.
+
+## 16. Admission under per-tenant budget caps (registered 2026-12-02, Amendment 14)
+
+Registered before any code for this family exists. Locked by
+Main's ruling of 2026-12-02 on the draft prepared under the
+refresh cadence's third term, unamended.
+
+### Q15 Admission under per-tenant budget caps (pigou)
+
+- Question: on Q13's registered streams with the registered
+  tip rule below, what happens to bench-side welfare,
+  admissions, and the distribution of admissions across
+  tenants when per-tenant per-epoch budget caps bind, compared
+  with the identical streams uncapped?
+- Setting: Q13's operative construction exactly (section 12,
+  the bench_externality.py form): 200 epochs, 40 requests per
+  epoch, one compute dimension with capacity 100 and target
+  usage 80; epoch e values 5 + 45 * u01 at offsets k=5000 +
+  i * 10 and demands 2 + 8 * u01 at k=5001 + i * 10 on stream
+  base + e * 7919. Common random numbers across arms; caps
+  change decisions only.
+- Tenancy: eight tenants, fixed for all epochs. Tenant t
+  submits requests i in [5t, 5t + 5) of each epoch's stream.
+  The grouping adds no draws and changes no latent value.
+- Tip rule: each request carries priority_tip = 0.25 * its
+  reported value, the value its policy presents, so inflation
+  inflates tips as it inflates values. A construction constant,
+  registered because the bare Q13 regime leaves admitted spend
+  near zero (price at its floor, no tips) and any cap inert
+  there; the comparison stays internal, capped and uncapped
+  running under the identical tipped regime, and every claim
+  is confined to this construction.
+- Cap arms, fixed in advance: uncapped (the comparison);
+  tight cap 12.0 per tenant per epoch; loose cap 30.0 per
+  tenant per epoch. Derivation from the construction's stated
+  quantities and no run: mean value is 27.5, so a fully
+  admitted tenant's spend at the tip rule is about 5 * 0.25 *
+  27.5 = 34.4 with tolls at the floor negligible; 12.0 is
+  about a third of that, 30.0 just under it.
+- Baselines: the uncapped pigou clear on the same streams
+  (the comparison). Q13's fixed-fee and free bench-side arms
+  are not rerun; they cannot express caps.
+- Policies: all cap arms under Q13's three policies (truthful;
+  strategic inflation at 1.5; adaptive inflation growing 1.0
+  to 2.0 across epochs). Inflation interacts with caps by
+  construction, since spend follows reported value; that
+  interaction is part of the question.
+- Metrics: bench-side welfare per epoch on true values,
+  Q13's welfare function verbatim (admitted true value minus
+  0.02 * squared over-target usage), per cap arm against
+  uncapped on identical streams, with paired bootstrap
+  intervals over epochs (stream id base + 15001); mean
+  admissions per epoch per arm; mean TenantBudgetExhausted
+  rejections per epoch from the result's own counter, reported
+  beside every welfare figure (a cap that never binds is
+  reported as never binding, not as costing nothing); the
+  distributional split, reported always and never pooled:
+  per-tenant mean admitted true value, capped against
+  uncapped, all eight tenants in the JSON, plus the spread
+  (max minus min tenant admitted value) per arm.
+- Claim limits: claims hold per cap level and per policy,
+  never pooled across either; no claim about optimal cap
+  levels, dynamic caps, or cross-epoch budgeting (caps reset
+  each epoch, as the mechanism implements); the controller's
+  own reported-value accounting is never the welfare measure.
+- Registered verdict rules: if a cap level's welfare interval
+  includes zero while its mean budget rejections exceed one
+  per epoch, the headline for that level reads caps bind and
+  cost nothing measurable at this scale. If welfare falls
+  outside the interval downward at both cap levels, the family
+  reports caps as a welfare cost at this scale with the
+  per-tenant split as the explanation, and no narrower re-run
+  is registered to rescue a positive claim. If under strategic
+  or adaptive inflation a capped arm's welfare exceeds its
+  uncapped cell outside the interval, that is the headline for
+  that policy cell, stated with the truthful cell of the same
+  cap level beside it. Any cell that cannot be computed as
+  registered is reported as unmeasurable with the reason,
+  never silently dropped.
+- Feasibility gate, registered: the family runs on the landed
+  pigou Python binding (set_tenant_budget, tenant_id on
+  AdmissionRequest, and the rejected_tenant_budget counter
+  all exposed at 0.4.0, verified 2026-12-02 before the draft
+  was written). Had they not been, the family would be blocked
+  and reported as such; no binding work is smuggled into a
+  bench PR.
+- Output: results/externality_caps.json.
+
+## 17. Calibrated tiers under misspecification (registered 2026-12-02, Amendment 15)
+
+Registered before any code for this family exists. Locked by
+Main's ruling of 2026-12-02 on the draft prepared under the
+refresh cadence's third term, unamended.
+
+### Q16 Calibrated tiers under misspecification (chow)
+
+- Question: when the ladder's assumed tier rates are
+  misspecified by registered amounts, does a ladder calibrated
+  from a registered calibration sample recover the net utility
+  the misspecification costs, measured against the assumed-rate
+  ladder on identical evaluation streams and against an oracle
+  ladder that knows the true rates?
+- Evaluation streams: Q2's operative construction exactly
+  (section 4, the bench_verification.py form): 600 tasks per
+  stream, slip rate 0.12, posteriors and outcomes from the
+  registered judge panel, payoff constants as registered
+  (upside 75, loss 280, tier costs as in make_policy).
+  Replicated on the R3 grid: the base seed and the five
+  registered alternate seeds, calibration performed per seed.
+- True rates, fixed in advance, two misspecification cases.
+  Mild: lint fn 0.28 (assumed 0.22), judge_panel fp 0.03
+  (assumed 0.015), all other rates as assumed. Severe: lint
+  fn 0.35, judge_panel fn 0.12 (assumed 0.07), judge_panel fp
+  0.04, human_audit fn 0.02 (assumed 0.005). The evaluation
+  frontier for every arm runs with the true rates as the
+  environment; arms differ only in the rates the policy
+  believes. Implementation note: the environment is expressed
+  by evaluating a policy whose tiers carry the true rates for
+  outcome simulation while routing uses the arm's believed
+  rates, or by the closest faithful construction the landed
+  API supports; the construction chosen is named in the bench,
+  and any infidelity is a registered deviation, reported, not
+  absorbed silently.
+- Arms: (a) assumed, Q2's policy exactly as registered (the
+  comparison); (b) calibrated, the same policy after a
+  TierCalibrator (credibility as landed default construction
+  in the bench, prior alpha = beta = 1) is fed the calibration
+  sample and applied through apply_to; (c) oracle, a policy
+  carrying the true rates (bench-side ceiling, labelled as
+  such wherever it appears, never a contender).
+- Calibration sample, fixed in advance: per seed, 600 tasks
+  drawn from the same generator on a disjoint stream block
+  (stream id base + 16001), never overlapping the evaluation
+  stream. For each task and each tier, the bench records one
+  outcome drawn at the true rates (tier_passed, truth_bad from
+  the task's registered ground truth), using registered draw
+  offsets. The calibrator sees only these records; evaluation
+  tasks are never recorded.
+- Metrics: net utility per arm per seed from
+  evaluate_frontier under the true-rate environment; the
+  calibrated-minus-assumed difference per seed, reported as
+  the five-seed set with its sign pattern (the R3 directional
+  form, no pooled interval over five seeds); the
+  oracle-minus-assumed gap per seed as the cost of
+  misspecification, and calibrated-minus-oracle as what
+  calibration leaves on the table; per-tier calibrated rate
+  estimates against true and assumed rates in the JSON.
+- Claim limits: claims hold per misspecification case, never
+  pooled; no claim about other calibration sample sizes,
+  other credibility settings, or online (within-evaluation)
+  calibration, which this design does not test; the oracle is
+  a ceiling, never evidence about any deployable policy.
+- Registered verdict rules: if the calibrated-minus-assumed
+  difference is positive on all five seeds in a case, the
+  headline for that case reads calibration recovers value
+  under misspecification, stated with the share of the oracle
+  gap it closes. If the sign pattern is mixed in a case, the
+  headline reads calibration adds nothing measurable at this
+  sample size in that case, and no larger calibration sample
+  is registered to rescue a positive claim. If the difference
+  is negative on all five seeds in a case, the family reports
+  calibration as a net cost at this sample size in that case,
+  with the per-tier estimates as the explanation. Any cell
+  that cannot be computed as registered, including any
+  failure of the environment construction to express
+  believed-versus-true rates faithfully, is reported as
+  unmeasurable with the reason, never silently dropped or
+  approximated without a registered deviation.
+- Feasibility gate, registered: TierCalibrator (register,
+  record_outcome, calibrated_rates, apply_to) and
+  LadderPolicy.evaluate_frontier are exposed in the landed
+  Python binding at chow 0.4.0, verified 2026-12-02 before
+  the draft was written. The one open implementation point is
+  the believed-versus-true construction named above; if the
+  landed API cannot express it faithfully, the family is
+  blocked and reported as such rather than approximated.
+- Output: results/verification_calibrated.json.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -687,3 +935,81 @@ downgrade stands as final and the README says so.
   S4 the search margin at 1500 episodes on the flipping seeds
   (the R2 downgrade, with its restoration rule registered in
   advance). Q1 to Q13 and R1 to R6 registrations are unchanged.
+- Amendment 13 (2026-12-02, locked by Main's ruling of
+  2026-12-01 on the draft prepared under the refresh cadence's
+  third term; no Q14 code precedes this lock): adds section 15,
+  Q14 allocation under advance locks, forced by deror's Phase 2
+  landing at 08997863, which gave the benched Q10 allocation a
+  mechanism surface (advance lock reservations) that Q10's
+  verdict was measured without. The draft's one citation slip
+  is corrected in the section text: it cited Q10 at section 11;
+  Q10 stands in section 10 in its Amendment 6 form, and section
+  15 registers that operative construction exactly. The
+  feasibility gate was verified before the lock (reserve_lock
+  is exposed in the landed Python binding at deror 0.4.0).
+  Q1 to Q13, R1 to R6, and S1 to S4 registrations are
+  unchanged.
+- Amendment 14 (2026-12-02, locked by Main's ruling of
+  2026-12-02 on the draft prepared under the refresh cadence's
+  third term; no Q15 code precedes this lock): adds section
+  16, Q15 admission under per-tenant budget caps, forced by
+  pigou's Phase 2 landing at b3005a38, which gave the benched
+  Q13 admission a spend dimension (per-tenant per-epoch budget
+  caps with a dedicated rejection reason) that Q13, R5, and S2
+  measured without. The draft's one judgment call, the
+  registered tip rule that makes spend material in a regime
+  whose bare form leaves it near zero, stands as registered:
+  the constant is fixed in advance and disclosed in the open,
+  the comparison stays internal to the tipped regime, and the
+  claim limits confine every claim to the registered
+  construction. The feasibility gate was verified before the
+  draft (the full tenant surface is exposed in the landed
+  Python binding at pigou 0.4.0). Q1 to Q14, R1 to R6, and
+  S1 to S4 registrations are unchanged.
+- Amendment 15 (2026-12-02, locked by Main's ruling of
+  2026-12-02 on the draft prepared under the refresh cadence's
+  third term; no Q16 code precedes this lock): adds section
+  17, Q16 calibrated tiers under misspecification, forced by
+  chow's Phase 2 landing at 712329d8, which added a
+  TierCalibrator that no family drove while Q2, Q6, and S1
+  benched the ladder on assumed tier rates. The draft's
+  hard point, expressing believed-versus-true rates
+  faithfully through the landed frontier API, is carried
+  inside the registration as a gate: a bench that hits that
+  wall stops and reports, and any infidelity is a registered
+  deviation, never absorbed silently. The feasibility gate
+  was verified before the draft (TierCalibrator and its full
+  method set are exposed in the landed Python binding at
+  chow 0.4.0). Q1 to Q15, R1 to R6, and S1 to S4
+  registrations are unchanged.
+- Amendment 16 (2026-12-02, Q16 closing record, on Main's
+  ruling accepting the gate report as the deliverable): Q16
+  is blocked as registered, and this amendment is the record
+  of the block. Section 17 requires every arm evaluated in
+  one environment, the true rates, with arms differing only
+  in believed rates. The landed frontier evaluation cannot
+  express that separation: in evaluate_frontier_with_cutoff
+  (crates/chow/src/lib.rs), routing selects a tier from the
+  policy's own tiers and the outcome draw reads that same
+  tier object's fn_rate and fp_rate, so believed rates and
+  environment rates are a single vector in a single object,
+  with no second rates input anywhere in the call and no
+  other realized-outcome evaluator on the Python surface.
+  Both substitutes were considered and rejected in the open:
+  evaluating each arm in its own self-consistent world
+  answers a different question than the one registered, and
+  composing routing from decide with bench-side outcome and
+  payoff accounting rebuilds the frontier's accounting
+  outside the package. The family therefore stands as
+  registered, gated, and blocked on the landed API, reported
+  unmeasurable as registered with the reason, exactly as
+  section 17's verdict rules prescribe. It is reported, not
+  dropped. The unblock is named exactly: a chow-side
+  environment-rates surface on the frontier evaluation, on
+  landing of which Q16 becomes a refresh-trigger build on
+  the locked section 17 text with no new lock needed. No
+  charge for that surface change is made from this side; it
+  is a candidate for the AE line's own next phase, and this
+  record is what carries it there. Q1 to Q15, R1 to R6, and
+  S1 to S4 registrations are unchanged, and section 17 stands
+  as locked.
