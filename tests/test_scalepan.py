@@ -82,3 +82,21 @@ def test_u01_stream_spread() -> None:
     vals = [u01(1000 + i) for i in range(200)]
     assert 0.35 < sum(vals) / len(vals) < 0.65
     assert not math.isnan(sum(vals))
+
+
+def test_log_loss_rejects_bad_eps() -> None:
+    for eps in (0.0, 0.5, 0.9, float("nan")):
+        with pytest.raises(ValueError):
+            log_loss([0.5], [1.0], eps)
+
+
+def test_ece_rejects_non_binary_outcomes() -> None:
+    for y in (0.5, -1.0, float("nan")):
+        with pytest.raises(ValueError):
+            expected_calibration_error([0.5], [y], 10)
+
+
+def test_shapley_rejects_excessive_n() -> None:
+    for n in (21, 64):
+        with pytest.raises(ValueError):
+            exact_shapley([], n)

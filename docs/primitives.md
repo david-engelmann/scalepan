@@ -8,8 +8,8 @@ The `scalepan` crate is a small set of deterministic functions the benchmark har
 | `SplitMix64` | A stream object for many draws from one seed (Rust only) | |
 | `mean(xs)`, `median(xs)`, `iqr(xs)` | Arithmetic mean, median, and interquartile range (75th minus 25th percentile, linear interpolation) | Non-empty slice |
 | `brier_loss(p, y)` | Mean of `(p_i - y_i)^2` | Same length, non-empty, probabilities in [0, 1], outcomes 0 or 1 |
-| `log_loss(p, y, eps)` | Mean log loss with probabilities clipped to `[eps, 1 - eps]` | Same length, non-empty, outcomes 0 or 1 |
-| `expected_calibration_error(p, y, bins)` | Sample-weighted mean gap between each bin's mean forecast and its realized frequency, over equal-width bins | Same length, non-empty, `bins >= 1` |
+| `log_loss(p, y, eps)` | Mean log loss with probabilities clipped to `[eps, 1 - eps]` | Same length, non-empty, probabilities in [0, 1], outcomes 0 or 1, finite `0 < eps < 0.5` |
+| `expected_calibration_error(p, y, bins)` | Sample-weighted mean gap between each bin's mean forecast and its realized frequency, over equal-width bins | Same length, non-empty, probabilities in [0, 1], outcomes 0 or 1, `bins >= 1` |
 | `exact_shapley(values, n)` | Shapley value of each of `n` players | `values` has exactly `2^n` entries in bitmask order. The crate documents `n <= 20` |
 | `paired_summary(contender, baseline)` | `PairedSummary` with `n`, `mean_delta`, `median_delta`, `worst_delta`, `win_share` (Rust only) | Same length, non-empty |
 

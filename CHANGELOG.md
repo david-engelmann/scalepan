@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Validated `log_loss` (`eps` finite in `(0, 0.5)`), `expected_calibration_error` (binary `{0, 1}` outcomes), and `exact_shapley` (`n <= 20` guard before bitshift); switched `median`/`iqr` sorting to `f64::total_cmp`; added `crates/scalepan/tests/phase1_oracles.rs` and Python validation tests.
+
 ## 0.4.0 (2026-12-02)
 
 - **Q16 (`bench_verification_calibrated.py`, `verification_calibrated.json`):** Executed the locked section 17 pre-registered benchmark on `chow 0.5.0`'s `LadderPolicy.evaluate_frontier_in_environment` (Amendment 17 refresh-trigger build, zero changes to section 17's locked scenario or verdict rules). Reports the mild case as mixed across the five alternate seeds (`-+---`, adding nothing measurable at 600 calibration tasks) and the severe case as a net cost across all five alternate seeds (`-----`, `+67.4` on the base seed), explained by 95% credible-bound conservatism on ~109 bad calibration items lowering the top `Verify(lint) -> Trust` cutoff into Q2's uncalibrated `[0.80, 0.99]` deceptive posterior band.

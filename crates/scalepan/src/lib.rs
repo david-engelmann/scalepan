@@ -101,7 +101,7 @@ pub fn median(xs: &[f64]) -> Result<f64, ScalepanError> {
         return Err(ScalepanError::EmptyInput("median"));
     }
     let mut sorted = xs.to_vec();
-    sorted.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    sorted.sort_by(f64::total_cmp);
     let mid = sorted.len() / 2;
     if sorted.len() % 2 == 1 {
         Ok(sorted[mid])
@@ -117,7 +117,7 @@ pub fn iqr(xs: &[f64]) -> Result<f64, ScalepanError> {
         return Err(ScalepanError::EmptyInput("iqr"));
     }
     let mut sorted = xs.to_vec();
-    sorted.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    sorted.sort_by(f64::total_cmp);
     let pct = |p: f64| -> f64 {
         let rank = p * (sorted.len() - 1) as f64;
         let lo = rank.floor() as usize;
@@ -165,6 +165,9 @@ pub fn log_loss(p: &[f64], y: &[f64], eps: f64) -> Result<f64, ScalepanError> {
     if p.is_empty() {
         return Err(ScalepanError::EmptyInput("log_loss"));
     }
+    if !eps.is_finite() || eps <= 0.0 || eps >= 0.5 {
+        return Err(ScalepanError::InvalidProbability(eps));
+    }
     let mut acc = 0.0;
     for (&pi, &yi) in p.iter().zip(y.iter()) {
         check_finite_prob(pi)?;
@@ -195,6 +198,9 @@ pub fn expected_calibration_error(p: &[f64], y: &[f64], bins: usize) -> Result<f
     let mut ysum = vec![0.0f64; bins];
     for (&pi, &yi) in p.iter().zip(y.iter()) {
         check_finite_prob(pi)?;
+        if yi != 0.0 && yi != 1.0 {
+            return Err(ScalepanError::InvalidProbability(yi));
+        }
         let b = ((pi * bins as f64) as usize).min(bins - 1);
         counts[b] += 1;
         psum[b] += pi;
@@ -216,6 +222,12 @@ pub fn expected_calibration_error(p: &[f64], y: &[f64], bins: usize) -> Result<f
 /// (`values[mask]` is the value of the coalition whose member bits
 /// are set in `mask`). Requires `n <= 20`.
 pub fn exact_shapley(values: &[f64], n: usize) -> Result<Vec<f64>, ScalepanError> {
+    if n > 20 {
+        return Err(ScalepanError::BadCoalitionTable {
+            got: values.len(),
+            expected: 1usize << 20,
+        });
+    }
     let expected = 1usize << n;
     if values.len() != expected {
         return Err(ScalepanError::BadCoalitionTable {
