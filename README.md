@@ -6,6 +6,7 @@
 
 **The comparison and benchmarking suite for the Agent Economics repos: each mechanism measured against the strongest simple alternative for its own decision, on pre-registered scenarios with common random numbers.**
 
+[![CI](https://github.com/david-engelmann/scalepan/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/scalepan/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B%20(abi3)-3776AB?style=flat-square&logo=python&logoColor=white)](./crates/scalepan-py/pyproject.toml)
 [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-10B981?style=flat-square&logo=rust)](./crates/scalepan/src/lib.rs)
 [![License: MIT](https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square)](./LICENSE)

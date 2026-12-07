@@ -100,3 +100,8 @@ def test_shapley_rejects_excessive_n() -> None:
     for n in (21, 64):
         with pytest.raises(ValueError):
             exact_shapley([], n)
+
+def test_version() -> None:
+    import scalepan
+    assert isinstance(scalepan.__version__, str)
+    assert scalepan.__version__ == "0.4.0"

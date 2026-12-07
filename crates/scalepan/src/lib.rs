@@ -8,6 +8,24 @@
 //! Every function is deterministic. Stochastic helpers take an
 //! explicit `u64` seed; nothing here reads a clock, the OS, or any
 //! ambient entropy source.
+//!
+//! # Quickstart
+//!
+//! ```rust
+//! use scalepan::{brier_loss, exact_shapley, paired_summary, u01};
+//!
+//! let draw = u01(2026_1129);
+//! assert!((0.0..1.0).contains(&draw));
+//!
+//! let brier = brier_loss(&[0.8, 0.2], &[1.0, 0.0]).unwrap();
+//! assert!((brier - 0.04).abs() < 1e-12);
+//!
+//! let phi = exact_shapley(&[0.0, 3.0, 3.0, 10.0], 2).unwrap();
+//! assert!((phi[0] - 5.0).abs() < 1e-12);
+//!
+//! let summary = paired_summary(&[-0.04, -0.05], &[-0.16, -0.15]).unwrap();
+//! assert!(summary.mean_delta > 0.0);
+//! ```
 
 use serde::{Deserialize, Serialize};
 use thiserror::Error;

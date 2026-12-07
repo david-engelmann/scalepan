@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Launch-readiness packaging & polish: `crates/scalepan/LICENSE` for clean `.crate` archives, Python package `__version__`, live CI badge in `README.md`, automated GitHub Release artifact upload in `release.yml`, Rust `# Quickstart` doc-test coverage.
+
 - Validated `log_loss` (`eps` finite in `(0, 0.5)`), `expected_calibration_error` (binary `{0, 1}` outcomes), and `exact_shapley` (`n <= 20` guard before bitshift); switched `median`/`iqr` sorting to `f64::total_cmp`; added `crates/scalepan/tests/phase1_oracles.rs` and Python validation tests.
 
 ## 0.4.0 (2026-12-02)
