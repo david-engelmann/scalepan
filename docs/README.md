@@ -1,5 +1,7 @@
 # scalepan documentation
 
+Looking for the 10-second pass/fail scorecard across all 11 libraries? See [../README.md](../README.md).
+
 | Page | Read it for |
 | :--- | :--- |
 | [primitives.md](./primitives.md) | The deterministic stream, statistics, scoring rules, Shapley values, and paired summaries, with input rules |

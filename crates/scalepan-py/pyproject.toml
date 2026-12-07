@@ -5,12 +5,12 @@ build-backend = "maturin"
 [project]
 name = "scalepan"
 version = "0.4.0"
-description = "Deterministic benchmark primitives for comparing Agent Economics mechanisms against strong baselines"
+description = "Pre-registered benchmark suite testing each Agent Economics library against strong simple baselines"
 readme = "../../README.md"
 requires-python = ">=3.9"
 license = { file = "../../LICENSE" }
 authors = [{ name = "David Engelmann" }]
-keywords = ["benchmarking", "mechanism-design", "agent-economics", "evaluation", "statistics"]
+keywords = ["ai-agents", "benchmarking", "evaluation", "statistics", "agent-economics"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",

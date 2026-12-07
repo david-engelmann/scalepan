@@ -1,6 +1,6 @@
 # scalepan examples
 
-Each Python example runs against the bindings built as in the README's [Python section](../README.md#python). Run one with `python examples/<name>.py`.
+Each Python example runs against the bindings built as in the README's [Python section](../README.md#install--docs). Run one with `python examples/<name>.py`.
 
 | Example | What it shows |
 | :--- | :--- |
