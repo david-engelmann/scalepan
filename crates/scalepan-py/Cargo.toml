@@ -5,7 +5,7 @@ edition.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-description = "Python bindings for scalepan: honest benchmarks comparing agent-economics libraries against simple baselines"
+description = "Python bindings for scalepan: pre-registered benchmark suite comparing agent-economics libraries against strong simple baselines on shared random streams"
 publish = false
 
 [lib]

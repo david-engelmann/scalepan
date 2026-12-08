@@ -5,7 +5,7 @@ build-backend = "maturin"
 [project]
 name = "scalepan"
 version = "0.4.0"
-description = "Honest benchmarks comparing agent-economics libraries against simple baselines"
+description = "Pre-registered benchmark suite comparing agent-economics libraries against strong simple baselines on shared random streams"
 readme = "../../README.md"
 requires-python = ">=3.9"
 license = { file = "../../LICENSE" }
