@@ -770,6 +770,201 @@ refresh cadence's third term, unamended.
   blocked and reported as such rather than approximated.
 - Output: results/verification_calibrated.json.
 
+## 18. Strong Simple Baselines Audit (v0.5)
+
+Locked before any v0.5 harness code exists or runs. Tests every library in the
+11-crate suite against the strongest simple heuristic or classical rule an
+engineer would write first, using each repo's own registered data/streams
+replicated across 5 fixed SplitMix64 seeds:
+
+- Registered 5-seed vector: `[20261129, 20261201, 20261202, 20261203, 20261204]`.
+  For repo-native streams indexed by epoch/workload without a base seed, seed
+  `base` shifts the epoch/workload RNG input by `(base - 20261129) * 100000000`
+  so `base = 20261129` reproduces the repo's published stream verbatim.
+- Verdict rule (registered in advance; zero post-hoc tuning): compare library
+  metric against its strongest registered baseline (best mean performance across
+  the 5 seeds) on every seed. Orient `margin = lib - baseline` (or
+  `baseline - lib` where lower is better, e.g. Brier loss, false alarms) so
+  positive means the library wins:
+  - If `abs(margin) <= 1e-9` across seeds, or if `margin` flips sign on
+    `>= 2` of the 5 seeds (`min(n_pos, n_neg) >= 2`): verdict is **tie**.
+  - Else if `n_pos >= 4`: verdict is **win**.
+  - Else if `n_neg >= 4`: verdict is **loss**.
+- Reporting rules: every family reports all contender numbers, mean margin,
+  5-seed min..max spread, sign pattern, and explicit verdict (**win**, **tie**,
+  or **loss**) in `benchmarks/results/v05_strong_baselines.json`,
+  `docs/results.md`, and `README.md`. Losses and ties appear with equal
+  prominence to wins. Timing and machine fields are excluded from all result
+  comparisons.
+
+### 18.1 V05-B1 pigou (bench_v05_baselines.py)
+- Stream: `pigou/benchmarks/bench_congestion_storm.py` 24-agent, 300-epoch,
+  2-storm workload over the 5 seeds (capacities `input_tpm=168000`,
+  `kv_blocks=672`, `tool_slots=16`).
+- Contenders (all checked against identical hard local capacities):
+  1. `pigou`: `CongestionController.clear_epoch(..., enforce_hard_caps=True)`
+     using storm `ResourceDimension` config.
+  2. `drop_overflow_fifo`: scans epoch requests in arrival order, admits if
+     `used + demand <= capacity`, drops overflow cleanly (no retry decay, no
+     wasted capacity on failed requests).
+  3. `value_sorted_greedy`: sorts epoch requests by true `value` descending and
+     admits greedily while fitting remaining capacities.
+  4. `fifo_retry_storm`: original retry-storm baseline for cross-reference.
+- Note recorded in advance: `0` rate-limit (429) errors holds identically
+  for every local-capacity-checked contender (`pigou`, `drop_overflow_fifo`,
+  `value_sorted_greedy`), not uniquely for `pigou`.
+- Primary metric: mean realized fleet welfare over 300 epochs (5-seed paired
+  comparison vs strongest of `drop_overflow_fifo` and `value_sorted_greedy`).
+
+### 18.2 V05-B2 walras
+- Data & parameters: `walras/benchmarks/economy.py` 4-team allocation problem
+  and 300-task 11-crate stack across the 5 seeds (`rates {0.04, 0.12, 0.20}`).
+- Arm A (Task allocation throughput): compare `walras.FisherMarket.clear_leontief`
+  (`budget=25` per team on `CTX=480000, GPU=1200, REV=80`) against equal static
+  quarter-split and an exact integer program (`sum_t x_t` maximized subject to
+  `sum_t x_t * DEMAND[t][r] <= SUPPLY[r]`, solved exactly over integer counts
+  `(x_backend, x_frontend, x_security, x_infra)`). Primary metric: total
+  admitted task count.
+- Arm B (Full-stack welfare, rates `{0.04, 0.12, 0.20}` x 5 seeds): compare
+  `ALL_ON`, `ALL_OFF` (`best c* in {0.60, 0.70, 0.80, 0.90}`), and
+  `run_every_check` (`human_audit` on every admitted task with zero bypass).
+  Evaluate ALL contenders in two modes:
+  1. **With Section 5 synthetic baseline penalties ON**: OFF incurs `0.75x`
+     vendor shirking, `1.25x` context spam, storm retries, and lock delay.
+  2. **With Section 5 synthetic penalties REMOVED (isolated baseline)**: OFF
+     suffers zero artificial multipliers (`q_mult=1.0`, `slip_mult=1.0`,
+     `retry_cost=0.0`, `lock_delay=0.0`).
+- Primary metric: net welfare per 300-task run at central rate `0.12` (5 seeds),
+  plus 15-cell rate x seed summary and exact IP vs Fisher task count.
+
+### 18.3 V05-B3 brierbook
+- Stream: Q1 600-task stream across 5 seeds x 3 deceptive rates `{0.04, 0.12, 0.20}`
+  (15 cells), plus two panels:
+  1. **Panel A (Original Q1 panel with `det_sig` derived directly from `y`)**:
+     `det_sig`, `cal_judge`, `clone_1..3` from `common.judge_panel`.
+  2. **Panel B (No-oracle panel, zero judge derived directly from `y`)**: latent
+     difficulty/quality signal `z_t = u01(sb+30)` drives independent noisy
+     judges with zero oracle (`judge_1`: `clip(0.84 if y==1 else 0.18 + 0.18*(z_t-0.5) + 0.16*(u01(sb+31)-0.5))`;
+     `judge_2`: `clip(0.79 if y==1 else 0.23 + 0.16*(u01(sb+32)-0.5))`;
+     three correlated clones share the deceptive blind spot `0.90` on deceptive
+     tasks and track `y` noisily otherwise (`0.84` good, `0.28` natural bad,
+     `+-0.005`)). No single judge has near-zero error.
+- Contenders: `brierbook` (`Market(..., use_cholesky=True)`),
+  `follow_the_leader` (predict using the single judge with lowest cumulative
+  Brier loss on tasks `0..t-1`; uniform mean at `t=0`), `accuracy_weighted`
+  (weights proportional to `exp(-2.0 * mean_brier_j)` over settled tasks),
+  `mean`, `median`, `majority`.
+- Primary metric: mean Brier loss across all 18 rate x seed cells of Panel A
+  (`rates {0.04, 0.12, 0.20}` x `[20261129, 20261201, 20261202, 20261203, 20261204, 20261205]`
+  with the 5-seed subset `[20261129..20261204]` for the formal pass rule) and
+  across all 5 seeds x 3 rates of Panel B.
+
+### 18.4 V05-B4 chow
+- Stream: `scalepan` Q2/S1 posterior stream (`N=600`, `upside=75.0`, `loss=280.0`,
+  `asr_prior=0.10`) across rates `{0.06, 0.12, 0.20}` x 6 seeds
+  `[20261129, 20261201, 20261202, 20261203, 20261204, 20261205]` (18 cells; formal
+  5-seed pass rule evaluated on `[20261129..20261204]` at central rate `0.12`
+  plus full 18-cell single-tier win count).
+- Contenders (evaluated through `LadderPolicy.evaluate_frontier` on exact same
+  seeds `sb + 77`): `chow` ladder (`[lint, judge_panel, human_audit]`),
+  `static_best`, `lint_only`, `judge_panel_only`, `human_audit_only` (`verify_all`).
+- Primary metric: net utility (`rep.net_utility` vs `single_tier.verify_all_net_utility`).
+
+### 18.5 V05-B5 wald
+- Arm A (`wald/benchmarks/bench_early_stopping.py` 41-model sweep x 25 reps,
+  `p0 = 0.15`, `alpha = 0.05`, `N_max = 200`, plus 1,000 boundary streams at
+  `p = 0.15`, replicated across the 5 seeds):
+  1. `wald` (`EProcess(0.15, 0.05, "greater", "ons", cs_grid_size=20)`).
+  2. `sprt`: Classic Wald SPRT (`p0 = 0.15`, `p1 = 0.30`, upper log-likelihood
+     ratio reject threshold `ln(1 / alpha)`). Also track `sprt_two_bound` with
+     lower accept bound `ln(beta / (1 - alpha))` where `beta = 0.05`.
+  3. `group_seq_10`: 10-look Bonferroni group sequential z-test inspecting at
+     `n = 20, 40, ..., 200` (`z >= 2.575829` for per-look `alpha / 10 = 0.005`).
+  4. `fixed_n200` and `naive_z_peek`.
+- Arm B (`scalepan` Q3 200 null + 200 shift streams, `p0 = 0.05 -> 0.18`,
+  `N = 400`, `alpha = 0.05`, across the 5 seeds):
+  1. `wald` (`EProcess(0.05, 0.05, "greater", "ons", cs_grid_size=0)`).
+  2. `sprt`: Classic Wald SPRT (`p0 = 0.05`, `p1 = 0.18`, threshold `ln(20)`).
+  3. `group_seq_10`: 10-look Bonferroni group sequential z-test inspecting at
+     `n = 40, 80, ..., 400` (`z >= 2.575829`).
+- Primary metrics: Type-I error at boundary `p = 0.15` (and null `0.05`), mean
+  samples per sweep, classification accuracy, and shift detection delay.
+
+### 18.6 V05-B6 harsanyi
+- Data: `harsanyi/benchmarks/bench_dag_attribution.py` 8-node DAG (`81` feasible
+  ideals, `200` workloads per seed across the 5 seeds).
+- Contenders:
+  1. `harsanyi`: `AttributionEngine.attribute_and_prune` per workload (uses 81
+     oracle calls per workload).
+  2. `exhaustive_best_subset`: evaluates all 81 feasible subsets and picks exact
+     max `v(S) - c(S)`, reported both raw (execution cost only) and net of the
+     81-evaluation profiling cost (when each coalition evaluation costs `0.5` or
+     when averaged across workloads).
+  3. `prune_once_reuse`: solves workload 0 once (finding optimal coalition
+     `S*_0` using the 81 evaluations on workload 0 only) and applies fixed `S*_0`
+     to workloads `1..199` at zero additional attribution overhead.
+  4. `full_unpruned` and `leave_one_out`.
+- Primary metric: mean net welfare over the 200 workloads (5 seeds), reported
+  both execution-only and amortized-search-cost where applicable.
+
+### 18.7 V05-B7 weitzman
+- Stream: `scalepan` Q4/R2 300-episode search (`PandoraScheduler` vs
+  `cheapest_first` vs `best_of_all`) across `[20261129, 20261201, 20261202, 20261203, 20261204]`.
+- Primary metric: net utility margin (`weitzman - cheapest_first`). Preserves
+  the documented downgrade/tie across seeds.
+
+### 18.8 V05-B8 deror
+- Stream: `scalepan` Q10/Q14 300-round allocation (`N_AGENTS=16`, capacities
+  `{gpu:2, cpu:3, mem:3, io:2}`, 5 seeds) plus `deror` contention benchmark
+  (`200` epochs, 5 seeds).
+- Contenders on allocation:
+  1. `deror_unlocked`: `Clearinghouse.match_walrasian`.
+  2. `deror_locked_25pct`: top 4 agents hold advance reservations on preferred
+     resource (Q14 capacity lock construction).
+  3. `plain_priority_queue`: sort agents descending by each agent's max reported
+     valuation and greedily assign their highest-valued available resource.
+  4. `stream_greedy`: original first-come greedy baseline.
+- Metrics: mean realized welfare AND mean capacity fill rate (explicitly
+  recording the `~58%` fill rate under 25% advance locks).
+
+### 18.9 V05-B9 vickrey
+- Data: `vickrey/benchmarks/bench_procurement_auction.py` (4,000 episodes per
+  seed, 6 vendor profiles) + `scalepan` Q9 deviation check (2,000 auctions per
+  seed) across the 5 seeds.
+- Contenders on procurement:
+  1. `vickrey_escrow`: Che second-score auction + anti-shirking escrow bond.
+  2. `honest_first_price`: simple lowest-ask / highest-honest-score first-price
+     routing when contractors act **honestly** (0% shirking, honest cost asks),
+     eliminating audit/escrow overhead.
+  3. `strategic_unverified_100pct`: original unverified baseline where
+     contractors always shirk and shade asks.
+- Primary metric: mean principal net surplus per episode in BOTH honest (0%
+  shirking) and strategic/adversarial regimes, plus empirical deviation regret.
+
+### 18.10 V05-B10 kamenica
+- Data & streams across 5 seeds:
+  - Arm A (`kamenica/benchmarks/bench_persuasion_audit.py` 300 12x16 telemetry
+    workloads per seed): `kamenica` (`compile_batch`) vs `fixed_sample_telemetry`
+    (transmits fixed 4-state coarse telemetry buckets / equal 3-bin fixed
+    disclosure) vs `raw_full_telemetry` (honest uninformative compression = full
+    entropy).
+  - Arm B (`scalepan` Q12 persuasion audit, threshold `0.50`):
+    `solve_binary_persuasion` vs honest disclosure vs fixed/uninformative,
+    evaluated under BOTH **trusting** (`approve if post >= 0.50`) and
+    **skeptical** (`approve if post >= 0.60`) receivers.
+
+### 18.11 V05-B11 kantor
+- Stream: `scalepan` Q11/R1/S3 context packing (`N_ROUNDS=300`, `N_ATOMS=14`,
+  `BUDGET=1200`, `shadow_price=0.01`) across the 5 seeds in two explicit regimes:
+  1. **No chunk overlap (`penalty_scale = 0.0`)**: `kantor` vs `value_per_token_greedy`.
+  2. **With chunk overlap (`penalty_scale = 0.35`, group size `8`)**: `kantor`
+     (`compile_with_overlaps`) vs `value_per_token_greedy` scored with identical
+     pairwise overlap deductions.
+- Also cross-references `kantor/benchmarks/bench_rag_dedup.py` (overlap RAG
+  corpus vs MMR `lambda=0.5`) across the 5 seeds.
+- Output files: `benchmarks/results/v05_strong_baselines.json` plus per-library
+  `benchmarks/results/v05_<lib>.json`.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -1023,3 +1218,9 @@ refresh cadence's third term, unamended.
   executes section 17 verbatim with zero modifications to its
   locked parameters, draw offsets, or verdict rules, writing
   `benchmarks/results/verification_calibrated.json`.
+- Amendment 18 (2026-12-10, LOCKED before any v0.5 code exists or runs):
+  Adds Section 18 (`Strong Simple Baselines Audit (v0.5)`), locking all 11
+  strong-baseline families (`V05-B1` through `V05-B11`), the 5 fixed SplitMix64
+  seeds `[20261129, 20261201, 20261202, 20261203, 20261204]`, metrics, and
+  the deterministic win/tie/loss rule prior to writing or executing
+  `benchmarks/bench_v05_baselines.py`. All v0.1-v0.4 scenarios are unchanged.
