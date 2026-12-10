@@ -1,0 +1,100 @@
+{
+ "base_seed": "20261129",
+ "family": "V05-B9 vickrey",
+ "mean_honest_agent": 96.34272480221014,
+ "mean_strategic_unverified": 46.34014333720127,
+ "mean_vickrey": 94.19586755214719,
+ "per_seed": [
+  {
+   "base_seed": 20261129,
+   "honest_agent_surplus": 96.36090758887693,
+   "margin_vs_honest": -2.1763994289398836,
+   "margin_vs_strategic": 47.83241033162129,
+   "strategic_100pct_shirk_surplus": 46.352097828315756,
+   "vickrey_surplus": 94.18450815993705
+  },
+  {
+   "base_seed": 20261201,
+   "honest_agent_surplus": 96.33408892055019,
+   "margin_vs_honest": -2.1604433615480665,
+   "margin_vs_strategic": 47.85344264870433,
+   "strategic_100pct_shirk_surplus": 46.32020291029779,
+   "vickrey_surplus": 94.17364555900213
+  },
+  {
+   "base_seed": 20261202,
+   "honest_agent_surplus": 96.30506822938156,
+   "margin_vs_honest": -2.0872154941787158,
+   "margin_vs_strategic": 47.85184634964349,
+   "strategic_100pct_shirk_surplus": 46.36600638555936,
+   "vickrey_surplus": 94.21785273520285
+  },
+  {
+   "base_seed": 20261203,
+   "honest_agent_surplus": 96.34181565692099,
+   "margin_vs_honest": -2.1536191238975153,
+   "margin_vs_strategic": 47.85044906350973,
+   "strategic_100pct_shirk_surplus": 46.33774746951374,
+   "vickrey_surplus": 94.18819653302347
+  },
+  {
+   "base_seed": 20261204,
+   "honest_agent_surplus": 96.37174361532108,
+   "margin_vs_honest": -2.156608841750611,
+   "margin_vs_strategic": 47.89047268125074,
+   "strategic_100pct_shirk_surplus": 46.32466209231972,
+   "vickrey_surplus": 94.21513477357047
+  }
+ ],
+ "scalepan_git_sha": "bc04d3b94f8419e47ad6d48078db895dd15e9633",
+ "scenario": "benchmarks/SCENARIO.md section 18",
+ "strongest_baseline_honest_regime": "honest_first_score (0% shirking, zero escrow/audit cost)",
+ "verdict_honest_regime": {
+  "margins_by_seed": [
+   -2.1763994289398836,
+   -2.1604433615480665,
+   -2.0872154941787158,
+   -2.1536191238975153,
+   -2.156608841750611
+  ],
+  "max_margin": -2.0872154941787158,
+  "mean_margin": -2.1468572500629586,
+  "min_margin": -2.1763994289398836,
+  "n_neg": 5,
+  "n_pos": 0,
+  "sign_pattern": "-----",
+  "verdict": "loss"
+ },
+ "verdict_strategic_regime": {
+  "margins_by_seed": [
+   47.83241033162129,
+   47.85344264870433,
+   47.85184634964349,
+   47.85044906350973,
+   47.89047268125074
+  ],
+  "max_margin": 47.89047268125074,
+  "mean_margin": 47.855724214945916,
+  "min_margin": 47.83241033162129,
+  "n_neg": 0,
+  "n_pos": 5,
+  "sign_pattern": "+++++",
+  "verdict": "win"
+ },
+ "verdict_summary": {
+  "margins_by_seed": [
+   -2.1763994289398836,
+   -2.1604433615480665,
+   -2.0872154941787158,
+   -2.1536191238975153,
+   -2.156608841750611
+  ],
+  "max_margin": -2.0872154941787158,
+  "mean_margin": -2.1468572500629586,
+  "min_margin": -2.1763994289398836,
+  "n_neg": 5,
+  "n_pos": 0,
+  "sign_pattern": "-----",
+  "verdict": "loss"
+ }
+}

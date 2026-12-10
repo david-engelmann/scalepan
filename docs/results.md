@@ -128,3 +128,34 @@ The v0.3 round took the three weaknesses v0.2 exposed plus the downgrade's open 
 **The kantor boundary (S3, `v03_s3.json`).** The separation boundary is clean and monotone in both axes. At penalty scale zero the margin is −0.02 at every group size (the Q11 tie). It crosses zero before scale 0.15 everywhere and grows with both scale and group size, reaching +15.93 at scale 0.5 with eight overlapping atoms. Kantor's edge turns on exactly where redundancy exists, and the dose-response is orderly.
 
 **The search downgrade is final (S4, `v03_s4.json`).** At 1500 episodes the margins read +44.2 (base seed), +14.8, −4.0, and +23.2: seed 20261203 still flips. Under the rule registered in advance, the Q4 downgrade stands as final. The Pandora scheduler and cheapest-first are indistinguishable at every scale tested, and the README claims nothing more for weitzman on this family.
+
+## Strong Simple Baselines (v0.5, from benchmarks/results/v05_*.json)
+
+Locked in [`benchmarks/SCENARIO.md`](../benchmarks/SCENARIO.md) Section 18 and Amendment 19 across 5 fixed SplitMix64 seeds `[20261129, 20261201, 20261202, 20261203, 20261204]`. Losses and ties are reported with equal prominence to wins. No timing or machine fields appear below.
+
+### Summary Scorecard
+
+| Library | Strongest Simple Baseline | Library Mean | Baseline Mean | Margin (5-seed spread) | Sign Pattern | Verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `pigou` | Value-sorted greedy (local cap) | 64,170.3 | 65,846.2 | -1,675.9 (-1,727.8 to -1,591.6) | `-----` | **Loss** |
+| `walras` (alloc) | Exact Integer Program (task count) | 136 tasks | 160 tasks | -24 tasks (-24 to -24) | `-----` | **Loss** |
+| `walras` (stack) | IP-160 + every check (no synth penalties) | +3,030.6 | +2,903.0 | +127.6 (-190.9 to +760.9) | `-+-+-` | **Tie** |
+| `brierbook` (Q1) | Follow-the-Leader (`det_sig` oracle panel) | 0.0059 | 0.0045 | -0.0015 (-0.0022 to -0.0010) | `-----` | **Loss** (18/18 cells) |
+| `brierbook` (no-oracle) | Follow-the-Leader (`r=0.12`, no oracle) | 0.0659 | 0.0654 | -0.0005 (-0.0016 to +0.0006) | `++---` | **Tie** |
+| `chow` | Unconditional `judge_panel` on every task | 29,724.4 | 29,914.7 | -277.5 (-903.0 to +477.6) | `-+-+-` | **Tie** (panel won 10/18) |
+| `wald` (fixed-p1 sweep) | Classic Wald SPRT (`p0=0.15, p1=0.30`) | 3,013.1 samp | 2,827.8 samp | -185.3 samp (-215.3 to -169.2) | `-----` | **Loss** vs SPRT; **Win** vs 10-look |
+| `harsanyi` | Prune-once on workload 0 then reuse | 87.67 (exec) | 87.67 (exec) | +0.00 exec / -40.30 w/ 81-run cost | `00000` / `-----` | **Tie** (exec) / **Loss** (cost) |
+| `weitzman` | Cheapest-first (R2 alt 5 seeds) | 25,823.4 | 25,823.2 | +0.2 (-32.1 to +21.5) | `++-+-` | **Tie** |
+| `deror` (unlocked) | Plain priority queue (max valuation sort) | 575.93 | 536.48 | +39.45 (+38.16 to +41.38) | `+++++` | **Win** (unlocked); **Loss** w/ 25% locks |
+| `vickrey` | Honest first-score (0% shirking) | 94.20 | 96.34 | -2.15 (-2.18 to -2.09) | `-----` | **Loss** (honest); **Win** (strategic) |
+| `kamenica` (telemetry) | Fixed 4-bucket partition / raw dump | 19.9032 | 19.9014 | +0.0018 (+0.0015 to +0.0019) | `+++++` | **Win** (+0.009% practical tie vs 4-bin; fails if skeptical) |
+| `kantor` (indep) | Value-per-token density greedy | 91.88 | 91.89 | -0.015 (-0.023 to +0.000) | `-0---` | **Loss** (indep); **Win** (+9.40 overlap) |
+
+### Key Family Notes (`v05_*.json`)
+- **`pigou`:** On seed 0 (`20261129`), `pigou` realized `65,220.1`, drop-overflow FIFO realized `65,182.3` (`+37.9`), and value-sorted greedy realized `66,811.7` (`-1,591.6`). Zero 429 rate-limit errors holds for all three local-capacity-checked contenders.
+- **`walras`:** Exact IP fits `160` tasks (`frontend=104, infra=48, security=8, backend=0`) vs `walras` Fisher `136` (`33+56+27+20`) by dropping fairness across teams. On the 11-crate stack, keeping Section 5 artificial OFF penalties + `95`-task starvation gives `+1,529.8` (`+++++`), whereas giving the simple baseline IP-`160` + clean isolated costs flips the margin on 2/5 seeds (`-190.9` to `+760.9`, signs `-+-+-`, **Tie**).
+- **`brierbook`:** In original Q1 (`det_sig` generated from `y`), Follow-the-Leader locks onto `det_sig` and wins all `18/18` cells (`0.0045` vs `0.0059`). Removing the `y`-derived oracle (`Panel B`) yields `0.0646` mean Brier loss across all 15 cells vs `0.0657` FTL and `0.0927` unweighted mean (**Tie** at central rate `0.12`, signs `++---`).
+- **`chow`:** Unconditional `judge_panel` (`29,914.7`) beats the ladder (`29,724.4`) in `10/18` cells because fooled high-confidence deceptive items (`[0.80, 0.99]`) skip `judge_panel` under the ladder; `chow` still beats `human_audit`-every-time (`28,620.6`) and static confidence cutoffs (`9,311.7` at `0.12`).
+- **`wald`:** Classic reject-only SPRT (`p0=0.15, p1=0.30`) uses `2,827.8` samples at `87.69%` accuracy and `3.54%` boundary FP vs `wald` (`3,013.1` samples, `87.34%` accuracy, `2.56%` FP). `wald` beats 10-look Bonferroni group sequential (`3,137.8` samples, `3.04%` FP) and beats both on Q3 unknown-rate drift (`0.05 -> 0.18` delay `54.9` vs `80.4`/`97.8`).
+- **`harsanyi`:** Both `harsanyi` and exhaustive subset search evaluate all `81` DAG ideals per workload; `prune_once_reuse` profiles workload 0 once and reuses the same optimal subset for `87.67` net welfare (`+0.00` exec diff, `-40.30` amortized penalty when counting 81 evaluations/workload at `0.5/eval`).
+- **`vickrey`:** Honest non-shirking contractors earn buyers `96.34` surplus under first-score routing vs `94.20` with `vickrey` escrow costs (`-2.15`), whereas strategic shirking reverses this cleanly (`94.20` vs `46.34`, `+47.86`).

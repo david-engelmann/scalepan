@@ -25,25 +25,28 @@ Most AI library benchmarks compare against weak strawmen, tune thresholds after 
 
 ## Did It Actually Work?
 
-**5 libraries confirmed strong wins across all seeds, 4 depend on regime/caveats, 1 works purely via ordering, and 1 was downgraded to a tie.**
+**Only conditionally: most advertised wins shrink, tie, or invert once tested against strong simple heuristics without synthetic baseline penalties.**
 
-![scalepan empirical scorecard across all 11 libraries](./assets/money-shot.svg)
+![scalepan empirical scorecard across all 11 libraries](https://raw.githubusercontent.com/david-engelmann/scalepan/main/assets/money-shot.svg)
 
-| Library | Decision Tested | Verdict | Measured Result vs Simple Baseline (`benchmarks/results/*.json`) |
-| :--- | :--- | :--- | :--- |
-| `brierbook` | Combine 5 judges w/ clones | **Confirmed Win** | `0.0053` vs `0.0651` Brier loss (`0.0056` vs `0.1434` under herding, 5/5 seeds) |
-| `wald` | Stop eval runs early | **Confirmed Win** | `4.0%` vs `48.5%` false alarms at 5% target (`0.5%` vs `22.5%` at 1% target) |
-| `vickrey` | Prevent bid inflation | **Confirmed Win** | `0.0000` lying profit under VCG vs `+1.358/job` under 1st-price (3/3 grids) |
-| `harsanyi` | Credit DAG pipeline steps | **Confirmed Win** | Matches ground truth within `2e-15` vs Leave-One-Out MSE `6.62` on convex DAGs |
-| `walras` | Clear shared budgets | **Confirmed Win** | `+1,659.5` median welfare vs best static cutoff (`0` exploits across 5/5 rates) |
-| `chow` | Tiered verification routing | **Win (Caveat)** | `31,088` vs `13,170` net utility (`Q2/S1`); `600`-task recalibration hurt (`Q16`) |
-| `deror` | Shared lock matching | **Mixed** | `576.6` vs `478.4` unlocked (`Q10`); 25% advance locks drop fill rate to `58%` (`Q14`) |
-| `kantor` | Token budget packing | **Conditional Win** | Ties density-greedy when independent (`-0.02`); wins `+15.93` on 8-way overlap (`S3`) |
-| `kamenica` | Signal compression & audit | **Conditional Win** | Persuasion lifts approval `0.70` vs `0.35` if trusted; `0.00` if skeptical (`Q12`) |
-| `pigou` | Congestion admission | **Partial (Ordering)** | `703.2` vs `457.6` welfare from value ordering; dynamic tolls added `0.00`; caps hurt (`Q15/S2`) |
-| `weitzman` | Sequential tool search | **Downgraded (Tie)** | Ties cheapest-first on overlapping rewards (flipped sign on 2/5 alt seeds & `N=1500`) |
+Summary of Round v0.5 ([`SCENARIO.md`](./benchmarks/SCENARIO.md) Section 18 + Amendment 19, 5 SplitMix64 seeds `[20261129..20261204]`):
 
-- **Want the full logs?** Every single per-question table (`Q1`-`Q16`, robustness `R1`-`R6`, anatomy `S1`-`S4`) is in [`docs/results.md`](./docs/results.md).
+| Library | Strongest Simple Baseline | Margin (5-Seed Range) | Verdict | Key Assumption / Reality |
+| :--- | :--- | :--- | :--- | :--- |
+| `deror` | Plain priority queue (max-val) | **+39.45** (`+38.16` to `+41.38`) | **Win** (unlocked) | Unlocked Karma matching (`100%` fill); 25% advance locks drop fill to `59.1%` (**Loss**) |
+| `kamenica` | Fixed 4-bucket telemetry | **+0.0018** (`+0.0015` to `+0.0019`) | **Win** (practical tie) | Ties aligned fixed buckets (`+0.009%`); fails against skeptical receivers (`0.000` approval) |
+| `chow` | Unconditional `judge_panel` | **-277.5** (`-903.0` to `+477.6`) | **Tie** | Panel beat ladder in 10/18 cells; ladder beats `verify_all` (`human_audit`) and static cutoffs |
+| `brierbook` | Follow-the-Leader | **-0.0005** no-oracle / **-0.0015** Q1 | **Tie** (no oracle) / **Loss** (Q1) | FTL won all 18/18 Q1 oracle cells; both tie on noisy no-oracle panels and beat unweighted mean |
+| `walras` | IP-160 + every check (isolated) | **+127.6** (`-190.9` to `+760.9`) | **Tie** (stack) / **Loss** (IP) | IP fits 160 tasks vs Fisher 136 (-24 fair tax); stack flips 2/5 seeds without synthetic penalties |
+| `harsanyi` | Prune once on workload 0 | **+0.00** exec / **-40.30** w/ cost | **Tie** (exec) / **Loss** (81-run cost) | Prune-once scores same `87.67` without repeating 81 subset calls per workload |
+| `weitzman` | Cheapest-first scheduler | **+0.17** (`-32.09` to `+21.47`) | **Tie** | Downgraded on `S4` + R2 alternate 5 seeds (flips sign on 2/5 seeds) |
+| `kantor` | Value-per-token greedy | **-0.015** indep / **+9.40** overlap | **Loss** (indep) / **Win** (overlap) | Needs dependencies or overlap penalties; loses/ties plain greedy on independent chunks |
+| `vickrey` | Honest first-score (0% shirk) | **-2.15** honest / **+47.86** shirk | **Loss** (honest) / **Win** (strategic) | Escrow overhead hurts when vendors are honest; essential when shirking occurs |
+| `wald` | Classic fixed-`p1` SPRT | **+185.3** samp vs SPRT (`-124.7` vs 10-look) | **Loss** (vs SPRT) / **Win** (vs 10-look) | Unknown-`p1` e-process uses ~6.5% more samples than fixed-`p1` SPRT, beats 10-look Bonferroni & Q3 delay |
+| `pigou` | Value-sorted greedy (local cap) | **-1,675.9** (`-1,727.8` to `-1,591.6`) | **Loss** | Ties drop-overflow FIFO (`+39.9`); `0` 429s holds for any local capacity guard |
+
+- **Want every cell?** See [`docs/results.md`](./docs/results.md) (Q1-Q16, R1-R6, S1-S4, and v0.5 Strong Simple Baselines).
+- **Quarantine rule:** `walras`'s legacy `3.87x` welfare headline (`0` vs `32` exploits) remains permanently quarantined.
 
 ## 30-Second Quickstart
 
