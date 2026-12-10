@@ -1,0 +1,396 @@
+{
+ "base_seed": "20261129",
+ "family": "V05-B3 brierbook",
+ "panel_a_cells": [
+  {
+   "acc_weighted": 0.030901970681475918,
+   "base_seed": 20261129,
+   "follow_leader": 0.004081429943230995,
+   "margin_accw_minus_market": 0.026126259366784994,
+   "margin_ftl_minus_market": -0.0006942813714599294,
+   "market": 0.0047757113146909246,
+   "mean": 0.032174786915601467,
+   "rate": 0.04
+  },
+  {
+   "acc_weighted": 0.03706684024622661,
+   "base_seed": 20261201,
+   "follow_leader": 0.004219096097930491,
+   "margin_accw_minus_market": 0.031221715818088625,
+   "margin_ftl_minus_market": -0.0016260283302074957,
+   "market": 0.005845124428137987,
+   "mean": 0.03996753186571994,
+   "rate": 0.04
+  },
+  {
+   "acc_weighted": 0.03401059183706286,
+   "base_seed": 20261202,
+   "follow_leader": 0.00406668245998994,
+   "margin_accw_minus_market": 0.02860809883292867,
+   "margin_ftl_minus_market": -0.0013358105441442555,
+   "market": 0.005402493004134195,
+   "mean": 0.036248366596710914,
+   "rate": 0.04
+  },
+  {
+   "acc_weighted": 0.02980725283078488,
+   "base_seed": 20261203,
+   "follow_leader": 0.004138269157415858,
+   "margin_accw_minus_market": 0.02463672744719898,
+   "margin_ftl_minus_market": -0.0010322562261700441,
+   "market": 0.005170525383585902,
+   "mean": 0.03109419192484956,
+   "rate": 0.04
+  },
+  {
+   "acc_weighted": 0.029449142084531813,
+   "base_seed": 20261204,
+   "follow_leader": 0.004859136642856311,
+   "margin_accw_minus_market": 0.023841287251048855,
+   "margin_ftl_minus_market": -0.0007487181906266488,
+   "market": 0.0056078548334829595,
+   "mean": 0.030733926991811853,
+   "rate": 0.04
+  },
+  {
+   "acc_weighted": 0.031513985286637965,
+   "base_seed": 20261205,
+   "follow_leader": 0.004123093855097055,
+   "margin_accw_minus_market": 0.02627021582251973,
+   "margin_ftl_minus_market": -0.0011206756090211796,
+   "market": 0.005243769464118235,
+   "mean": 0.03311646445463482,
+   "rate": 0.04
+  },
+  {
+   "acc_weighted": 0.058112048679550304,
+   "base_seed": 20261129,
+   "follow_leader": 0.0042599811903313006,
+   "margin_accw_minus_market": 0.052826592609165376,
+   "margin_ftl_minus_market": -0.001025474880053629,
+   "market": 0.00528545607038493,
+   "mean": 0.06506753685364274,
+   "rate": 0.12
+  },
+  {
+   "acc_weighted": 0.06914729296662825,
+   "base_seed": 20261201,
+   "follow_leader": 0.004416124630938785,
+   "margin_accw_minus_market": 0.06311914178263342,
+   "margin_ftl_minus_market": -0.0016120265530560444,
+   "market": 0.00602815118399483,
+   "mean": 0.08500514550739242,
+   "rate": 0.12
+  },
+  {
+   "acc_weighted": 0.06599554872809506,
+   "base_seed": 20261202,
+   "follow_leader": 0.004307804146728186,
+   "margin_accw_minus_market": 0.05948911007914697,
+   "margin_ftl_minus_market": -0.0021986345022198973,
+   "market": 0.0065064386489480834,
+   "mean": 0.08218130267768863,
+   "rate": 0.12
+  },
+  {
+   "acc_weighted": 0.06063110591254397,
+   "base_seed": 20261203,
+   "follow_leader": 0.0043408946937062015,
+   "margin_accw_minus_market": 0.05495111842879988,
+   "margin_ftl_minus_market": -0.0013390927900378885,
+   "market": 0.00567998748374409,
+   "mean": 0.07063268523442343,
+   "rate": 0.12
+  },
+  {
+   "acc_weighted": 0.06093570422864842,
+   "base_seed": 20261204,
+   "follow_leader": 0.005112630691084292,
+   "margin_accw_minus_market": 0.05453558651193097,
+   "margin_ftl_minus_market": -0.0012874870256331635,
+   "market": 0.006400117716717456,
+   "mean": 0.07060185443306204,
+   "rate": 0.12
+  },
+  {
+   "acc_weighted": 0.06051079217424708,
+   "base_seed": 20261205,
+   "follow_leader": 0.004332362763869852,
+   "margin_accw_minus_market": 0.05483384899392714,
+   "margin_ftl_minus_market": -0.001344580416450092,
+   "market": 0.005676943180319944,
+   "mean": 0.07016780606229647,
+   "rate": 0.12
+  },
+  {
+   "acc_weighted": 0.08533716012618676,
+   "base_seed": 20261129,
+   "follow_leader": 0.00446190073125787,
+   "margin_accw_minus_market": 0.07953425600421578,
+   "margin_ftl_minus_market": -0.0013410033907131158,
+   "market": 0.005802904121970986,
+   "mean": 0.1109256759039365,
+   "rate": 0.2
+  },
+  {
+   "acc_weighted": 0.0924782176532856,
+   "base_seed": 20261201,
+   "follow_leader": 0.004666487954411104,
+   "margin_accw_minus_market": 0.08594698529053824,
+   "margin_ftl_minus_market": -0.00186474440833625,
+   "market": 0.006531232362747354,
+   "mean": 0.1325379675387028,
+   "rate": 0.2
+  },
+  {
+   "acc_weighted": 0.0851044774938685,
+   "base_seed": 20261202,
+   "follow_leader": 0.004525644020232631,
+   "margin_accw_minus_market": 0.07837219892739083,
+   "margin_ftl_minus_market": -0.002206634546245036,
+   "market": 0.006732278566477667,
+   "mean": 0.12254058448502231,
+   "rate": 0.2
+  },
+  {
+   "acc_weighted": 0.08110335300771977,
+   "base_seed": 20261203,
+   "follow_leader": 0.004517053630185944,
+   "margin_accw_minus_market": 0.0747677756536035,
+   "margin_ftl_minus_market": -0.0018185237239303261,
+   "market": 0.00633557735411627,
+   "mean": 0.10773063638356334,
+   "rate": 0.2
+  },
+  {
+   "acc_weighted": 0.08647672412062324,
+   "base_seed": 20261204,
+   "follow_leader": 0.005302693823535564,
+   "margin_accw_minus_market": 0.0798264414607693,
+   "margin_ftl_minus_market": -0.0013475888363183803,
+   "market": 0.0066502826598539445,
+   "mean": 0.11395710938441046,
+   "rate": 0.2
+  },
+  {
+   "acc_weighted": 0.08421711645407598,
+   "base_seed": 20261205,
+   "follow_leader": 0.004605042012486598,
+   "margin_accw_minus_market": 0.07772719753987868,
+   "margin_ftl_minus_market": -0.001884876901710705,
+   "market": 0.006489918914197303,
+   "mean": 0.1186677229424395,
+   "rate": 0.2
+  }
+ ],
+ "panel_a_central_verdict": {
+  "margins_by_seed": [
+   -0.001025474880053629,
+   -0.0016120265530560444,
+   -0.0021986345022198973,
+   -0.0013390927900378885,
+   -0.0012874870256331635
+  ],
+  "max_margin": -0.001025474880053629,
+  "mean_margin": -0.0014925431502001245,
+  "min_margin": -0.0021986345022198973,
+  "n_neg": 5,
+  "n_pos": 0,
+  "sign_pattern": "-----",
+  "verdict": "loss"
+ },
+ "panel_a_ftl_wins_out_of_18": 18,
+ "panel_a_mean_ftl_18": 0.00446312935807161,
+ "panel_a_mean_market_18": 0.005898042593979059,
+ "panel_a_strongest_baseline": "follow_the_leader",
+ "panel_b_cells": [
+  {
+   "acc_weighted": 0.05945057879812116,
+   "base_seed": 20261129,
+   "follow_leader": 0.06457086424571801,
+   "margin_accw_minus_market": -0.003196143071324771,
+   "margin_ftl_minus_market": 0.0019241423762720727,
+   "market": 0.06264672186944593,
+   "mean": 0.05963586310862429,
+   "rate": 0.04
+  },
+  {
+   "acc_weighted": 0.0654901577328245,
+   "base_seed": 20261201,
+   "follow_leader": 0.07070904409244302,
+   "margin_accw_minus_market": 0.0019613126969333095,
+   "margin_ftl_minus_market": 0.007180199056551831,
+   "market": 0.0635288450358912,
+   "mean": 0.06560182476134085,
+   "rate": 0.04
+  },
+  {
+   "acc_weighted": 0.06261333372892651,
+   "base_seed": 20261202,
+   "follow_leader": 0.06755060096536517,
+   "margin_accw_minus_market": 0.00011240051318489597,
+   "margin_ftl_minus_market": 0.0050496677496235515,
+   "market": 0.06250093321574161,
+   "mean": 0.06256785721584651,
+   "rate": 0.04
+  },
+  {
+   "acc_weighted": 0.05815356353062193,
+   "base_seed": 20261203,
+   "follow_leader": 0.0624995339846101,
+   "margin_accw_minus_market": -0.0010651638686142995,
+   "margin_ftl_minus_market": 0.0032808065853738716,
+   "market": 0.059218727399236226,
+   "mean": 0.05829253755583918,
+   "rate": 0.04
+  },
+  {
+   "acc_weighted": 0.05844127009471272,
+   "base_seed": 20261204,
+   "follow_leader": 0.06509469313088784,
+   "margin_accw_minus_market": -0.001714340934057007,
+   "margin_ftl_minus_market": 0.00493908210211811,
+   "market": 0.06015561102876973,
+   "mean": 0.0585556197687017,
+   "rate": 0.04
+  },
+  {
+   "acc_weighted": 0.08311022457165462,
+   "base_seed": 20261129,
+   "follow_leader": 0.06717489003300559,
+   "margin_accw_minus_market": 0.016548945666219214,
+   "margin_ftl_minus_market": 0.0006136111275701767,
+   "market": 0.06656127890543541,
+   "mean": 0.08471228971933553,
+   "rate": 0.12
+  },
+  {
+   "acc_weighted": 0.09363518091030262,
+   "base_seed": 20261201,
+   "follow_leader": 0.06742833695929734,
+   "margin_accw_minus_market": 0.026259569071019284,
+   "margin_ftl_minus_market": 5.27251200140022e-05,
+   "market": 0.06737561183928334,
+   "mean": 0.09999364454977194,
+   "rate": 0.12
+  },
+  {
+   "acc_weighted": 0.09060922517495797,
+   "base_seed": 20261202,
+   "follow_leader": 0.06529354514278489,
+   "margin_accw_minus_market": 0.023685878960754775,
+   "margin_ftl_minus_market": -0.001629801071418302,
+   "market": 0.06692334621420319,
+   "mean": 0.09734224039807579,
+   "rate": 0.12
+  },
+  {
+   "acc_weighted": 0.08561566199304499,
+   "base_seed": 20261203,
+   "follow_leader": 0.0640357388073898,
+   "margin_accw_minus_market": 0.021274264734704645,
+   "margin_ftl_minus_market": -0.0003056584509505411,
+   "market": 0.06434139725834034,
+   "mean": 0.08864720062295597,
+   "rate": 0.12
+  },
+  {
+   "acc_weighted": 0.08609685340866804,
+   "base_seed": 20261204,
+   "follow_leader": 0.06323593296644582,
+   "margin_accw_minus_market": 0.021636300119233162,
+   "margin_ftl_minus_market": -0.0012246203229890618,
+   "market": 0.06446055328943488,
+   "mean": 0.08933638644512944,
+   "rate": 0.12
+  },
+  {
+   "acc_weighted": 0.10706218908864644,
+   "base_seed": 20261129,
+   "follow_leader": 0.06768267585961911,
+   "margin_accw_minus_market": 0.04060312482799375,
+   "margin_ftl_minus_market": 0.0012236115989664176,
+   "market": 0.06645906426065269,
+   "mean": 0.1198930493718697,
+   "rate": 0.2
+  },
+  {
+   "acc_weighted": 0.11346598763779284,
+   "base_seed": 20261201,
+   "follow_leader": 0.06634242771554139,
+   "margin_accw_minus_market": 0.04695036765203575,
+   "margin_ftl_minus_market": -0.0001731922702156996,
+   "market": 0.06651561998575709,
+   "mean": 0.13632545675479404,
+   "rate": 0.2
+  },
+  {
+   "acc_weighted": 0.10713432418625163,
+   "base_seed": 20261202,
+   "follow_leader": 0.06431823147808303,
+   "margin_accw_minus_market": 0.0410222696566636,
+   "margin_ftl_minus_market": -0.0017938230515049947,
+   "market": 0.06611205452958803,
+   "mean": 0.1282846306961692,
+   "rate": 0.2
+  },
+  {
+   "acc_weighted": 0.1040362679671589,
+   "base_seed": 20261203,
+   "follow_leader": 0.06485416798606304,
+   "margin_accw_minus_market": 0.03847504956549706,
+   "margin_ftl_minus_market": -0.0007070504155987922,
+   "market": 0.06556121840166183,
+   "mean": 0.11760444279237717,
+   "rate": 0.2
+  },
+  {
+   "acc_weighted": 0.10887745372230583,
+   "base_seed": 20261204,
+   "follow_leader": 0.0647300206310967,
+   "margin_accw_minus_market": 0.0429615576424095,
+   "margin_ftl_minus_market": -0.0011858754487996254,
+   "market": 0.06591589607989633,
+   "mean": 0.12348853306080125,
+   "rate": 0.2
+  }
+ ],
+ "panel_b_mean_acc_weighted": 0.08558615150306605,
+ "panel_b_mean_ftl": 0.06570138026655672,
+ "panel_b_mean_market": 0.06455179195422252,
+ "panel_b_mean_unweighted": 0.0926854384547755,
+ "panel_b_no_oracle_verdict": {
+  "margins_by_seed": [
+   0.0006136111275701767,
+   5.27251200140022e-05,
+   -0.001629801071418302,
+   -0.0003056584509505411,
+   -0.0012246203229890618
+  ],
+  "max_margin": 0.0006136111275701767,
+  "mean_margin": -0.0004987487195547452,
+  "min_margin": -0.001629801071418302,
+  "n_neg": 3,
+  "n_pos": 2,
+  "sign_pattern": "++---",
+  "verdict": "tie"
+ },
+ "scalepan_git_sha": "bc04d3b94f8419e47ad6d48078db895dd15e9633",
+ "scenario": "benchmarks/SCENARIO.md section 18",
+ "verdict_summary": {
+  "margins_by_seed": [
+   0.0006136111275701767,
+   5.27251200140022e-05,
+   -0.001629801071418302,
+   -0.0003056584509505411,
+   -0.0012246203229890618
+  ],
+  "max_margin": 0.0006136111275701767,
+  "mean_margin": -0.0004987487195547452,
+  "min_margin": -0.001629801071418302,
+  "n_neg": 3,
+  "n_pos": 2,
+  "sign_pattern": "++---",
+  "verdict": "tie"
+ }
+}

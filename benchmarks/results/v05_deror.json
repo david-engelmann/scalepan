@@ -1,0 +1,129 @@
+{
+ "base_seed": "20261129",
+ "family": "V05-B8 deror",
+ "mean_deror_locked25": 340.61644996920893,
+ "mean_deror_locked25_fill": 0.5913333333333333,
+ "mean_deror_unlocked": 575.9281500534565,
+ "mean_deror_unlocked_fill": 1.0,
+ "mean_plain_pq": 536.4762227330453,
+ "mean_plain_pq_fill": 1.0,
+ "mean_stream_greedy": 480.20063153599085,
+ "per_seed": [
+  {
+   "base_seed": 20261129,
+   "deror_locked25_fill": 0.5963333333333334,
+   "deror_locked25_welfare": 344.96884349273546,
+   "deror_unlocked_fill": 1.0,
+   "deror_unlocked_welfare": 576.6296705230757,
+   "margin_locked_vs_pq": -193.50331327633427,
+   "margin_unlocked_vs_pq": 38.15751375400597,
+   "plain_pq_fill": 1.0,
+   "plain_pq_welfare": 538.4721567690698,
+   "stream_greedy_fill": 1.0,
+   "stream_greedy_welfare": 478.41574641682587
+  },
+  {
+   "base_seed": 20261201,
+   "deror_locked25_fill": 0.58,
+   "deror_locked25_welfare": 335.8149396310152,
+   "deror_unlocked_fill": 1.0,
+   "deror_unlocked_welfare": 577.6042543213686,
+   "margin_locked_vs_pq": -202.95439489099536,
+   "margin_unlocked_vs_pq": 38.83491979935798,
+   "plain_pq_fill": 1.0,
+   "plain_pq_welfare": 538.7693345220106,
+   "stream_greedy_fill": 1.0,
+   "stream_greedy_welfare": 480.0623141701316
+  },
+  {
+   "base_seed": 20261202,
+   "deror_locked25_fill": 0.591,
+   "deror_locked25_welfare": 339.60055280062954,
+   "deror_unlocked_fill": 1.0,
+   "deror_unlocked_welfare": 575.0267608799198,
+   "margin_locked_vs_pq": -194.04966996081785,
+   "margin_unlocked_vs_pq": 41.376538118472475,
+   "plain_pq_fill": 1.0,
+   "plain_pq_welfare": 533.6502227614474,
+   "stream_greedy_fill": 1.0,
+   "stream_greedy_welfare": 480.2349280801494
+  },
+  {
+   "base_seed": 20261203,
+   "deror_locked25_fill": 0.5966666666666667,
+   "deror_locked25_welfare": 342.9541458364248,
+   "deror_unlocked_fill": 1.0,
+   "deror_unlocked_welfare": 575.2985477431321,
+   "margin_locked_vs_pq": -192.76141484735845,
+   "margin_unlocked_vs_pq": 39.582987059348866,
+   "plain_pq_fill": 1.0,
+   "plain_pq_welfare": 535.7155606837832,
+   "stream_greedy_fill": 1.0,
+   "stream_greedy_welfare": 481.475984812797
+  },
+  {
+   "base_seed": 20261204,
+   "deror_locked25_fill": 0.5926666666666667,
+   "deror_locked25_welfare": 339.7437680852396,
+   "deror_unlocked_fill": 1.0,
+   "deror_unlocked_welfare": 575.0815167997864,
+   "margin_locked_vs_pq": -196.03007084367593,
+   "margin_unlocked_vs_pq": 39.307677870870876,
+   "plain_pq_fill": 1.0,
+   "plain_pq_welfare": 535.7738389289156,
+   "stream_greedy_fill": 1.0,
+   "stream_greedy_welfare": 480.81418420005036
+  }
+ ],
+ "scalepan_git_sha": "bc04d3b94f8419e47ad6d48078db895dd15e9633",
+ "scenario": "benchmarks/SCENARIO.md section 18",
+ "strongest_baseline": "plain_priority_queue",
+ "verdict_locked25_vs_pq": {
+  "margins_by_seed": [
+   -193.50331327633427,
+   -202.95439489099536,
+   -194.04966996081785,
+   -192.76141484735845,
+   -196.03007084367593
+  ],
+  "max_margin": -192.76141484735845,
+  "mean_margin": -195.85977276383636,
+  "min_margin": -202.95439489099536,
+  "n_neg": 5,
+  "n_pos": 0,
+  "sign_pattern": "-----",
+  "verdict": "loss"
+ },
+ "verdict_summary": {
+  "margins_by_seed": [
+   38.15751375400597,
+   38.83491979935798,
+   41.376538118472475,
+   39.582987059348866,
+   39.307677870870876
+  ],
+  "max_margin": 41.376538118472475,
+  "mean_margin": 39.45192732041123,
+  "min_margin": 38.15751375400597,
+  "n_neg": 0,
+  "n_pos": 5,
+  "sign_pattern": "+++++",
+  "verdict": "win"
+ },
+ "verdict_unlocked_vs_pq": {
+  "margins_by_seed": [
+   38.15751375400597,
+   38.83491979935798,
+   41.376538118472475,
+   39.582987059348866,
+   39.307677870870876
+  ],
+  "max_margin": 41.376538118472475,
+  "mean_margin": 39.45192732041123,
+  "min_margin": 38.15751375400597,
+  "n_neg": 0,
+  "n_pos": 5,
+  "sign_pattern": "+++++",
+  "verdict": "win"
+ }
+}

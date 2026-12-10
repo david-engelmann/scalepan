@@ -1,74 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" width="1160" height="600" role="img" aria-label="scalepan empirical scorecard across all 11 libraries">
-  <rect width="1160" height="600" rx="16" fill="#0B1120"/>
-  <text x="28" y="38" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="20" font-weight="700">scalepan Scorecard: Did Each Mechanism Actually Beat Simple Baselines?</text>
-  <text x="28" y="61" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">25 pre-registered tests locked in SCENARIO.md before code ran: wins, boundaries, and downgrades</text>
-  <rect x="827" y="20" width="305" height="32" rx="16" fill="#78350F" fill-opacity="0.55" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="979.5" y="40" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.4">25 LOCKED TESTS · NO CHERRY-PICKING</text>
-
-  <rect x="28" y="84" width="1104" height="488" rx="12" fill="#111827" stroke="#1F2937" stroke-width="1.2"/>
-  <text x="48" y="114" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5">LIBRARY</text>
-  <text x="166" y="114" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5">DECISION TESTED</text>
-  <text x="392" y="114" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5">VERDICT</text>
-  <text x="580" y="114" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5">MEASURED RESULT vs SIMPLE BASELINE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 610" width="1160" height="610" role="img" aria-label="scalepan v0.5 honest scorecard against strong simple baselines">
+  <rect width="1160" height="610" rx="16" fill="#0B1120"/>
+  <text x="28" y="38" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="20" font-weight="700">scalepan v0.5 Scorecard: Mechanisms vs Strong Simple Baselines</text>
+  <text x="28" y="61" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Pre-registered 5-seed audit (SCENARIO.md Sec 18 + Am 19): losses and ties shown with wins</text>
+  <rect x="850" y="20" width="282" height="32" rx="16" fill="#1E293B" stroke="#64748B" stroke-width="1.2"/>
+  <text x="991" y="40" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">5 SEEDS · STRONG BASELINES</text>
+  <rect x="28" y="84" width="1104" height="498" rx="12" fill="#111827" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="48" y="114" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12" font-weight="700">LIBRARY</text>
+  <text x="166" y="114" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12" font-weight="700">DECISION TESTED</text>
+  <text x="380" y="114" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12" font-weight="700">V0.5 VERDICT</text>
+  <text x="556" y="114" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12" font-weight="700">RESULT vs STRONGEST SIMPLE BASELINE</text>
   <line x1="44" y1="126" x2="1116" y2="126" stroke="#334155" stroke-width="1.2"/>
-  <text x="48" y="155" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">brierbook</text>
-  <text x="166" y="155" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Combine 5 judges w/ clones</text>
-  <rect x="392" y="138" width="166" height="25" rx="12" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1"/>
-  <text x="475" y="154" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">CONFIRMED WIN</text>
-  <text x="580" y="155" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">0.0053 vs 0.0651 Brier loss (0.0056 vs 0.1434 herding)</text>
-  <rect x="40" y="171" width="1080" height="37" rx="6" fill="#0F172A"/>
-  <text x="48" y="194" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">wald</text>
-  <text x="166" y="194" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Stop eval runs early</text>
-  <rect x="392" y="177" width="166" height="25" rx="12" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1"/>
-  <text x="475" y="193" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">CONFIRMED WIN</text>
-  <text x="580" y="194" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">4.0% vs 48.5% false alarms at 5% (0.5% vs 22.5% at 1%)</text>
-  <text x="48" y="233" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">vickrey</text>
-  <text x="166" y="233" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Prevent bid inflation</text>
-  <rect x="392" y="216" width="166" height="25" rx="12" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1"/>
-  <text x="475" y="232" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">CONFIRMED WIN</text>
-  <text x="580" y="233" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">0.0000 lying gain under VCG vs +1.358/job under 1st-price</text>
-  <rect x="40" y="249" width="1080" height="37" rx="6" fill="#0F172A"/>
-  <text x="48" y="272" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">harsanyi</text>
-  <text x="166" y="272" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Credit multi-agent steps</text>
-  <rect x="392" y="255" width="166" height="25" rx="12" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1"/>
-  <text x="475" y="271" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">CONFIRMED WIN</text>
-  <text x="580" y="272" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Exact within 2e-15 vs Leave-One-Out MSE 6.62 on convex DAGs</text>
-  <text x="48" y="311" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">walras</text>
-  <text x="166" y="311" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Clear shared budgets</text>
-  <rect x="392" y="294" width="166" height="25" rx="12" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1"/>
-  <text x="475" y="310" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">CONFIRMED WIN</text>
-  <text x="580" y="311" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">+1,659.5 median welfare vs best static cutoff (0 exploits in 5/5 cells)</text>
-  <rect x="40" y="327" width="1080" height="37" rx="6" fill="#0F172A"/>
-  <text x="48" y="350" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">chow</text>
-  <text x="166" y="350" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Tiered check routing</text>
-  <rect x="392" y="333" width="166" height="25" rx="12" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1"/>
-  <text x="475" y="349" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">WIN (CAVEAT)</text>
-  <text x="580" y="350" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">31,088 vs 13,170 net utility; 600-task UCB recalibration hurt (Q16)</text>
-  <text x="48" y="389" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">deror</text>
-  <text x="166" y="389" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Shared lock matching</text>
-  <rect x="392" y="372" width="166" height="25" rx="12" fill="#0C4A6E" fill-opacity="0.55" stroke="#38BDF8" stroke-width="1"/>
-  <text x="475" y="388" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">MIXED (LOCKS HURT)</text>
-  <text x="580" y="389" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">576.6 vs 478.4 unlocked; 25% advance locks drop fill rate to 58%</text>
-  <rect x="40" y="405" width="1080" height="37" rx="6" fill="#0F172A"/>
-  <text x="48" y="428" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">kantor</text>
-  <text x="166" y="428" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Token budget packing</text>
-  <rect x="392" y="411" width="166" height="25" rx="12" fill="#0C4A6E" fill-opacity="0.55" stroke="#38BDF8" stroke-width="1"/>
-  <text x="475" y="427" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">CONDITIONAL WIN</text>
-  <text x="580" y="428" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Ties greedy w/ no duplicates (-0.02); wins +15.93 on 8-way overlap</text>
-  <text x="48" y="467" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">kamenica</text>
-  <text x="166" y="467" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Signal compression</text>
-  <rect x="392" y="450" width="166" height="25" rx="12" fill="#0C4A6E" fill-opacity="0.55" stroke="#38BDF8" stroke-width="1"/>
-  <text x="475" y="466" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">CONDITIONAL WIN</text>
-  <text x="580" y="467" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Persuasion lifts approval 0.70 vs 0.35 if trusted; 0.00 if skeptical</text>
-  <rect x="40" y="483" width="1080" height="37" rx="6" fill="#0F172A"/>
-  <text x="48" y="506" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">pigou</text>
-  <text x="166" y="506" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Congestion admission</text>
-  <rect x="392" y="489" width="166" height="25" rx="12" fill="#78350F" fill-opacity="0.55" stroke="#F59E0B" stroke-width="1"/>
-  <text x="475" y="505" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">PARTIAL (ORDERING)</text>
-  <text x="580" y="506" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">703.2 vs 457.6 from value ordering; dynamic tolls added 0.00; caps hurt</text>
-  <text x="48" y="545" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">weitzman</text>
-  <text x="166" y="545" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Sequential tool search</text>
-  <rect x="392" y="528" width="166" height="25" rx="12" fill="#7F1D1D" fill-opacity="0.55" stroke="#EF4444" stroke-width="1"/>
-  <text x="475" y="544" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">DOWNGRADED (TIE)</text>
-  <text x="580" y="545" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Ties cheapest-first on overlapping rewards (flipped on 2/5 alt seeds)</text>
+  <text x="48" y="155" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">deror</text>
+  <text x="166" y="155" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Unlocked lock matching</text>
+  <rect x="380" y="138" width="152" height="24" rx="12" fill="#064E3B" fill-opacity="0.65" stroke="#10B981" stroke-width="1"/>
+  <text x="456" y="154" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">WIN (+39.5)</text>
+  <text x="556" y="155" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">575.9 vs 536.5 PQ (+++++, 100% fill; 25% locks loss 59% fill)</text>
+  <rect x="40" y="171" width="1080" height="35" rx="6" fill="#0F172A"/>
+  <text x="48" y="193" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">kamenica</text>
+  <text x="166" y="193" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Telemetry compression</text>
+  <rect x="380" y="176" width="152" height="24" rx="12" fill="#064E3B" fill-opacity="0.65" stroke="#10B981" stroke-width="1"/>
+  <text x="456" y="192" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">WIN* (+0.002)</text>
+  <text x="556" y="193" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">19.903 vs 19.901 fixed 4-bin; persuasion fails if skeptical</text>
+  <text x="48" y="231" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">chow</text>
+  <text x="166" y="231" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Tiered verification</text>
+  <rect x="380" y="214" width="152" height="24" rx="12" fill="#78350F" fill-opacity="0.65" stroke="#F59E0B" stroke-width="1"/>
+  <text x="456" y="230" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">TIE (-278)</text>
+  <text x="556" y="231" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">29,724 vs 29,915 judge-all (-+-+-); panel won 10/18 cells</text>
+  <rect x="40" y="247" width="1080" height="35" rx="6" fill="#0F172A"/>
+  <text x="48" y="269" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">brierbook</text>
+  <text x="166" y="269" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Judge aggregation</text>
+  <rect x="380" y="252" width="152" height="24" rx="12" fill="#78350F" fill-opacity="0.65" stroke="#F59E0B" stroke-width="1"/>
+  <text x="456" y="268" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">TIE / LOSS</text>
+  <text x="556" y="269" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">Loses 18/18 Q1 to FTL; ties FTL on no-oracle panel (0.066)</text>
+  <text x="48" y="307" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">walras</text>
+  <text x="166" y="307" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Budget &amp; stack clear</text>
+  <rect x="380" y="290" width="152" height="24" rx="12" fill="#78350F" fill-opacity="0.65" stroke="#F59E0B" stroke-width="1"/>
+  <text x="456" y="306" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">TIE / LOSS</text>
+  <text x="556" y="307" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">IP fits 160 vs 136 tasks; clean stack flips 2/5 seeds (-+-+-)</text>
+  <rect x="40" y="323" width="1080" height="35" rx="6" fill="#0F172A"/>
+  <text x="48" y="345" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">harsanyi</text>
+  <text x="166" y="345" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">DAG step pruning</text>
+  <rect x="380" y="328" width="152" height="24" rx="12" fill="#78350F" fill-opacity="0.65" stroke="#F59E0B" stroke-width="1"/>
+  <text x="456" y="344" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">TIE / LOSS</text>
+  <text x="556" y="345" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">87.67 == prune-once; loses -40.30 if 81 evals counted</text>
+  <text x="48" y="383" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">weitzman</text>
+  <text x="166" y="383" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Sequential search</text>
+  <rect x="380" y="366" width="152" height="24" rx="12" fill="#78350F" fill-opacity="0.65" stroke="#F59E0B" stroke-width="1"/>
+  <text x="456" y="382" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">TIE (+0.17)</text>
+  <text x="556" y="383" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">Ties cheapest-first on R2 alt 5 seeds (flips 2/5, ++-+-)</text>
+  <rect x="40" y="399" width="1080" height="35" rx="6" fill="#0F172A"/>
+  <text x="48" y="421" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">kantor</text>
+  <text x="166" y="421" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Context token packing</text>
+  <rect x="380" y="404" width="152" height="24" rx="12" fill="#7F1D1D" fill-opacity="0.65" stroke="#EF4444" stroke-width="1"/>
+  <text x="456" y="420" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">LOSS / WIN</text>
+  <text x="556" y="421" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">Loses -0.015 on indep chunks; wins +9.40 w/ overlap (+++++)</text>
+  <text x="48" y="459" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">vickrey</text>
+  <text x="166" y="459" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Procurement auction</text>
+  <rect x="380" y="442" width="152" height="24" rx="12" fill="#7F1D1D" fill-opacity="0.65" stroke="#EF4444" stroke-width="1"/>
+  <text x="456" y="458" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">LOSS / WIN</text>
+  <text x="556" y="459" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">Loses -2.15 on honest agents; wins +47.86 against shirking</text>
+  <rect x="40" y="475" width="1080" height="35" rx="6" fill="#0F172A"/>
+  <text x="48" y="497" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">wald</text>
+  <text x="166" y="497" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Sequential stopping</text>
+  <rect x="380" y="480" width="152" height="24" rx="12" fill="#7F1D1D" fill-opacity="0.65" stroke="#EF4444" stroke-width="1"/>
+  <text x="456" y="496" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">LOSS / WIN</text>
+  <text x="556" y="497" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">3,013 vs 2,828 SPRT samp; beats 10-look (3,138) &amp; Q3 delay</text>
+  <text x="48" y="535" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">pigou</text>
+  <text x="166" y="535" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">Congestion admission</text>
+  <rect x="380" y="518" width="152" height="24" rx="12" fill="#7F1D1D" fill-opacity="0.65" stroke="#EF4444" stroke-width="1"/>
+  <text x="456" y="534" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">LOSS (-1,676)</text>
+  <text x="556" y="535" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">64,170 vs 65,846 val-greedy (-----); 0 429s = local cap</text>
 </svg>
