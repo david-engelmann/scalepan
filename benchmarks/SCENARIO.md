@@ -1224,3 +1224,14 @@ replicated across 5 fixed SplitMix64 seeds:
   seeds `[20261129, 20261201, 20261202, 20261203, 20261204]`, metrics, and
   the deterministic win/tie/loss rule prior to writing or executing
   `benchmarks/bench_v05_baselines.py`. All v0.1-v0.4 scenarios are unchanged.
+- Amendment 19 (2026-12-10, pre-registered refinement to Section 18.2 V05-B2
+  and Section 18.7 V05-B7 before committing v0.5 results):
+  In V05-B2 (walras Arm B), running OFF baselines at equal-quarter split (95
+  tasks) conflates allocator starvation with full-stack benefit. Therefore
+  Arm B additionally evaluates the clean isolated baseline under the exact
+  V05-B2 Arm A IP allocator (160 tasks) running an unconditional check on
+  every task (`human_audit` and `judge_panel`) with Section 5 synthetic
+  penalties removed (and reports both 95-task equal-split and 160-task IP
+  isolated comparisons). In V05-B7 (weitzman), report both SEEDS_5 and the
+  already-registered R2 alternate 5-seed set `[20261201..20261205]` so the S4
+  downgrade (`tie`) is preserved cleanly without spurious contradiction.
