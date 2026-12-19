@@ -300,7 +300,12 @@ def _eval_economy_variant(
     multipliers/delays on OFF components (0.75x shirking, 1.25x spam, storm retries,
     lock delay).
     """
-    walras_bench_dir = "/Users/david/personal/agent_economics/walras/benchmarks"
+    # Locate walras's own benchmarks directory from the installed package:
+    # <repo>/crates/walras-py/python/walras/__init__.py -> <repo>/benchmarks.
+    # (Was a hardcoded author-machine path, which crashed every other host.)
+    walras_bench_dir = str(
+        Path(walras.__file__).resolve().parents[4] / "benchmarks"
+    )
     if walras_bench_dir not in sys.path:
         sys.path.insert(0, walras_bench_dir)
     import economy as ec
