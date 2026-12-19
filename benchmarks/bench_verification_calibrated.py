@@ -67,7 +67,7 @@ def build_eval_stream(seed: int) -> tuple[list[float], list[int], list[int]]:
 def fit_calibrator(seed: int, true_tiers: list[VerificationTier]) -> TierCalibrator:
     """Record 600 disjoint calibration tasks (stream id seed + 16001) at true rates."""
     cal_base = seed + CAL_BLOCK_OFFSET
-    cal = TierCalibrator()  # default credibility=0.95, prior_alpha=1.0, prior_beta=1.0
+    cal = TierCalibrator(0.95)  # credibility 0.95 (the chow 0.5.0 default, required explicitly since 0.5.x), prior_alpha=1.0, prior_beta=1.0
     for t in range(N_TASKS):
         y_cal, _deceptive, _quotes = judge_panel(cal_base, t, RATE)
         truth_bad = y_cal == 0
