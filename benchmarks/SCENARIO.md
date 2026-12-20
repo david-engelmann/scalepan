@@ -965,6 +965,96 @@ replicated across 5 fixed SplitMix64 seeds:
 - Output files: `benchmarks/results/v05_strong_baselines.json` plus per-library
   `benchmarks/results/v05_<lib>.json`.
 
+## 19. Step size and price stability (registered 2026-12-20, Amendment 20)
+
+Phase 2 gave pigou a price-stability theory (landed at b3005a38): the
+module functions classify_step_size and max_stable_step_size and
+max_monotone_step_size as functions of demand elasticity, plus a
+per-dimension stability_report on the controller. Every pigou family
+in this suite (Q13, R5, S2, Q15) runs the controller at one fixed
+step size, 0.125, chosen before the theory existed. S2's open thread
+is the reason the choice matters: exercised as designed through
+observe_epoch, the price engages mechanically (leaves the floor at
+epoch 40, reaches 0.10064) but does not bind economically at that
+step, and welfare is identical with and without the price loop.
+Whether a step the package's own theory blesses makes the price
+bind, and whether a step the theory condemns actually destabilizes,
+is unmeasured. The classifier's predictions are falsifiable on this
+suite's registered streams.
+
+Question: on S2's registered loop and streams, do step sizes chosen
+by pigou's own stability classification change welfare, admissions,
+or the price path against the fixed 0.125 step, and does a step
+beyond the classified stable bound destabilize the price as the
+theory predicts?
+
+- Streams and loop: S2's operative construction exactly (section 14,
+  the bench_v03_s2.py form): the R5 load (60 requests per epoch,
+  demands scaled 1.5) from bench_robust_r5.epoch_stream, 200 epochs,
+  the observe_epoch loop with the price quoted before each clear,
+  bench-side welfare under Q13's welfare function on true values.
+  Policies: truthful, strategic, adaptive (S2's three).
+- Elasticity, registered method: a property of the construction, not
+  of any run. Admitted usage at price p is U(p) = E[demand *
+  1(value / demand >= p)] under the stream's registered value and
+  demand distributions; the bench computes U and the point elasticity
+  -p * U'(p) / U(p) by deterministic quadrature over the draw grid at
+  the S2 terminal price scale (p = 0.10), and feeds that single
+  elasticity to the package's classifiers. The computed value is
+  printed in the bench output and the JSON; if the quadrature cannot
+  be computed as registered, the family is unmeasurable and reported
+  as such.
+- Step arms, fixed in advance: (a) 0.125, the suite's registered
+  constant (the comparison); (b) the max_monotone step at the
+  registered elasticity, from the package's own
+  max_monotone_step_size; (c) the max_stable step, from
+  max_stable_step_size; (d) 4 times the max_stable step, the arm the
+  theory condemns. Arms (b) and (c) are numbers the package computes
+  from the registered elasticity before any epoch runs; they are
+  recorded in the JSON beside the elasticity and each arm's
+  classify_step_size verdict.
+- Metrics: mean bench-side welfare per epoch per arm against the
+  0.125 arm on identical streams, paired bootstrap intervals over
+  epochs (stream id base + 17001); mean admissions per epoch; price
+  path summaries per arm (maximum, final, first epoch above ten
+  times the floor, and an oscillation count defined as the number
+  of sign changes in epoch-to-epoch price increments over the last
+  100 epochs); the classifier's registered predictions, recorded in
+  the JSON before the welfare figures are read: arms (b) and (c)
+  settle without sustained oscillation, arm (d) oscillates or
+  diverges.
+- Claim limits: claims hold per policy at the R5 load, never
+  pooled; no claim about other demand shapes, other elasticities,
+  or step sizes as a tuning recommendation; the classifier is
+  judged only on the predictions registered above.
+- Registered verdict rules: if a blessed arm's (b or c) welfare
+  interval against 0.125 includes zero while its price engages
+  materially faster, the headline reads: step size changes
+  engagement, not economics, at this scale, continuing S2's finding
+  with the theory's own steps. If a blessed arm's welfare exceeds
+  0.125 outside the interval, the headline reads: the fixed step
+  was the binding constraint, and the classifier's bound finds the
+  value, stated with the oscillation counts beside it. If arm (d)
+  does not oscillate or diverge by the registered measure, the
+  headline reads: the classifier's instability prediction fails on
+  this construction, reported as a falsification of the package
+  theory on the suite's own streams, with the price path as the
+  evidence. If a blessed arm's welfare falls below 0.125 outside
+  the interval, the family reports the theory's steps as a cost at
+  this scale, with the price path as the explanation. Any cell
+  that cannot be computed as registered is reported as
+  unmeasurable with the reason, never silently dropped.
+- Surfaces and outputs: CongestionController with ResourceDimension
+  step_size, observe_epoch, stability_report, and the module
+  functions classify_step_size, max_stable_step_size,
+  max_monotone_step_size, as landed at pigou current main.
+  Feasibility was verified before drafting (2026-12-20): all are
+  exposed in the landed Python binding. Bench:
+  benchmarks/bench_externality_stability.py; output
+  benchmarks/results/externality_stability.json; the README
+  carries one paragraph under the S2 entry, written after results,
+  stating the verdict the rules above produce.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -1235,3 +1325,13 @@ replicated across 5 fixed SplitMix64 seeds:
   isolated comparisons). In V05-B7 (weitzman), report both SEEDS_5 and the
   already-registered R2 alternate 5-seed set `[20261201..20261205]` so the S4
   downgrade (`tie`) is preserved cleanly without spurious contradiction.
+- Amendment 20 (2026-12-20, Q17 step size and price stability LOCKED):
+  adds section 19, registering the pigou step-size family against
+  S2's construction. The registration's draft was prepared under the
+  refresh cadence's third term and reviewed firsthand by Main, who
+  ruled it LOCKED, unamended, the same day. The registration records
+  in the open the numbering it actually lands under: the v0.5 line's
+  Amendment 17 (the Q16 refresh-trigger unlock) already occupies
+  that number, so this lock is Amendment 20 and section 19. Q1 to
+  Q16, R1 to R6, S1 to S4, and section 18 registrations are
+  unchanged, and section 19 stands as locked.
