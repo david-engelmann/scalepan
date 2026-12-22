@@ -1,0 +1,119 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "alpha": 0.01,
+   "shift": {
+    "0.13": {
+     "eprocess": {
+      "detection_share": 0.935,
+      "mean_delay": 136.8288770053476
+     },
+     "shiryaev_roberts": {
+      "detection_share": 0.97,
+      "mean_delay": 58.58247422680412
+     },
+     "ztest": {
+      "detection_share": 0.955,
+      "mean_delay": 60.261780104712045
+     }
+    },
+    "0.18": {
+     "eprocess": {
+      "detection_share": 1.0,
+      "mean_delay": 73.12
+     },
+     "shiryaev_roberts": {
+      "detection_share": 0.97,
+      "mean_delay": 33.391752577319586
+     },
+     "ztest": {
+      "detection_share": 0.955,
+      "mean_delay": 35.0
+     }
+    }
+   },
+   "type_i": {
+    "eprocess": 0.005,
+    "ztest": 0.225
+   }
+  },
+  {
+   "alpha": 0.05,
+   "shift": {
+    "0.13": {
+     "eprocess": {
+      "detection_share": 0.96,
+      "mean_delay": 114.22395833333333
+     },
+     "shiryaev_roberts": {
+      "detection_share": 0.97,
+      "mean_delay": 58.58247422680412
+     },
+     "ztest": {
+      "detection_share": 0.87,
+      "mean_delay": 45.172413793103445
+     }
+    },
+    "0.18": {
+     "eprocess": {
+      "detection_share": 0.98,
+      "mean_delay": 56.97959183673469
+     },
+     "shiryaev_roberts": {
+      "detection_share": 0.97,
+      "mean_delay": 33.391752577319586
+     },
+     "ztest": {
+      "detection_share": 0.87,
+      "mean_delay": 27.35632183908046
+     }
+    }
+   },
+   "type_i": {
+    "eprocess": 0.04,
+    "ztest": 0.485
+   }
+  },
+  {
+   "alpha": 0.1,
+   "shift": {
+    "0.13": {
+     "eprocess": {
+      "detection_share": 0.955,
+      "mean_delay": 94.69633507853403
+     },
+     "shiryaev_roberts": {
+      "detection_share": 0.97,
+      "mean_delay": 58.58247422680412
+     },
+     "ztest": {
+      "detection_share": 0.87,
+      "mean_delay": 45.172413793103445
+     }
+    },
+    "0.18": {
+     "eprocess": {
+      "detection_share": 0.97,
+      "mean_delay": 49.634020618556704
+     },
+     "shiryaev_roberts": {
+      "detection_share": 0.97,
+      "mean_delay": 33.391752577319586
+     },
+     "ztest": {
+      "detection_share": 0.87,
+      "mean_delay": 27.35632183908046
+     }
+    }
+   },
+   "type_i": {
+    "eprocess": 0.05,
+    "ztest": 0.485
+   }
+  }
+ ],
+ "question": "R4 monitoring frontier",
+ "scalepan_git_sha": "0589018c80258165bedc864bfca29b3cfb0cbd68",
+ "scenario": "benchmarks/SCENARIO.md section 13 (R4), Amendment 11"
+}

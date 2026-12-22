@@ -33,6 +33,8 @@ jobs:
         run: cargo test --workspace
       - name: Run Rust quickstart example
         run: cargo run -p scalepan --example quickstart
+      - name: Verify empirical report site and README number traceability
+        run: python3 scripts/build_site.py --check
       - name: Install Python build, typecheck & test tools
         run: |
           python -m venv .venv

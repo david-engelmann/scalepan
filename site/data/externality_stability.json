@@ -1,0 +1,80 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "policy": "truthful",
+   "step_0.125": {
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "oscillations_last_100": 0,
+    "price_final": 0.10064046514532402,
+    "price_max": 0.10064046514532402,
+    "price_min": 1e-06
+   }
+  },
+  {
+   "policy": "strategic",
+   "step_0.125": {
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "oscillations_last_100": 0,
+    "price_final": 0.10064046514532402,
+    "price_max": 0.10064046514532402,
+    "price_min": 1e-06
+   }
+  },
+  {
+   "policy": "adaptive",
+   "step_0.125": {
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "oscillations_last_100": 0,
+    "price_final": 0.10064046514532402,
+    "price_max": 0.10064046514532402,
+    "price_min": 1e-06
+   }
+  }
+ ],
+ "classifier": {
+  "classify_step_size_at_fixed": {
+   "error": "invalid elasticity value: 0 (must be finite and > 0)"
+  },
+  "max_monotone_step_size": {
+   "error": "invalid elasticity value: 0 (must be finite and > 0)"
+  },
+  "max_stable_step_size": {
+   "error": "invalid elasticity value: 0 (must be finite and > 0)"
+  }
+ },
+ "elasticity": {
+  "admitted_usage": 9.0,
+  "admitted_usage_derivative": 0.0,
+  "elasticity": 0.0,
+  "evaluation_price": 0.1,
+  "method": "quadrature over the registered distributions",
+  "min_density_over_streams": 0.34668023353927657
+ },
+ "question": "Q17 step size and price stability",
+ "registered_predictions": {
+  "condemned_4x_max_stable": "oscillates or diverges",
+  "max_monotone_and_max_stable": "settle without sustained oscillation",
+  "status": "untestable_on_this_construction"
+ },
+ "scalepan_git_sha": "b3486e624e0b9c4937e51245e8e853320e430d64",
+ "scenario": "benchmarks/SCENARIO.md section 19 (Amendment 20)",
+ "theory_arms": {
+  "condemned_4x_max_stable": {
+   "reason": "elasticity computed as registered is 0.0 at the evaluation price 0.10: admitted usage does not respond to price at the operating point (minimum value density over the streams is 0.3467, so the fee gate binds only above that density, and S2's price path stays below 0.101). The package classifiers validate elasticity > 0 and refuse the input, so no blessed or condemned step exists to run. Reported as unmeasurable under section 19, not rescued by moving the evaluation point or substituting an epsilon.",
+   "status": "unmeasurable"
+  },
+  "max_monotone": {
+   "reason": "elasticity computed as registered is 0.0 at the evaluation price 0.10: admitted usage does not respond to price at the operating point (minimum value density over the streams is 0.3467, so the fee gate binds only above that density, and S2's price path stays below 0.101). The package classifiers validate elasticity > 0 and refuse the input, so no blessed or condemned step exists to run. Reported as unmeasurable under section 19, not rescued by moving the evaluation point or substituting an epsilon.",
+   "status": "unmeasurable"
+  },
+  "max_stable": {
+   "reason": "elasticity computed as registered is 0.0 at the evaluation price 0.10: admitted usage does not respond to price at the operating point (minimum value density over the streams is 0.3467, so the fee gate binds only above that density, and S2's price path stays below 0.101). The package classifiers validate elasticity > 0 and refuse the input, so no blessed or condemned step exists to run. Reported as unmeasurable under section 19, not rescued by moving the evaluation point or substituting an epsilon.",
+   "status": "unmeasurable"
+  }
+ },
+ "verdict": "unmeasurable as registered in the theory arms: the classifier's domain (elasticity > 0) does not cover this construction's operating point, where elasticity is identically zero. The 0.125 arm reproduces S2's observed loop as the construction check."
+}

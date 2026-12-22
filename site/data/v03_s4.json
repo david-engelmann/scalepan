@@ -1,0 +1,34 @@
+{
+ "all_positive": false,
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "base_seed": 20261129,
+   "cheapest_first_net": 129141.16908479756,
+   "margin": 44.23995363528957,
+   "pandora_net": 129185.40903843284
+  },
+  {
+   "base_seed": 20261201,
+   "cheapest_first_net": 129438.96071384588,
+   "margin": 14.808788399997866,
+   "pandora_net": 129453.76950224588
+  },
+  {
+   "base_seed": 20261203,
+   "cheapest_first_net": 129389.15374192671,
+   "margin": -3.9681113768165233,
+   "pandora_net": 129385.1856305499
+  },
+  {
+   "base_seed": 20261205,
+   "cheapest_first_net": 129231.82962719772,
+   "margin": 23.245191908761626,
+   "pandora_net": 129255.07481910648
+  }
+ ],
+ "episodes": 1500,
+ "question": "S4 search margin at power",
+ "scalepan_git_sha": "fb555ceca62edd7cd104420c44d17a2500eb1b42",
+ "scenario": "benchmarks/SCENARIO.md section 14 (S4)"
+}

@@ -1,0 +1,42 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "cost_lo": 20.0,
+   "cost_span": 40.0,
+   "first_price_best_factor": 1.25,
+   "first_price_empirical_regret": 0.704649677323881,
+   "vcg_best_factor": 1.0,
+   "vcg_empirical_regret": 0.0
+  },
+  {
+   "cost_lo": 20.0,
+   "cost_span": 80.0,
+   "first_price_best_factor": 1.5,
+   "first_price_empirical_regret": 1.3580122722092078,
+   "vcg_best_factor": 1.0,
+   "vcg_empirical_regret": 0.0
+  },
+  {
+   "cost_lo": 5.0,
+   "cost_span": 95.0,
+   "first_price_best_factor": 2.0,
+   "first_price_empirical_regret": 1.3678057926597582,
+   "vcg_best_factor": 1.0,
+   "vcg_empirical_regret": 0.0
+  }
+ ],
+ "grid": [
+  0.9,
+  0.95,
+  1.0,
+  1.05,
+  1.1,
+  1.25,
+  1.5,
+  2.0
+ ],
+ "question": "R6 deviation regret across cost spreads",
+ "scalepan_git_sha": "0589018c80258165bedc864bfca29b3cfb0cbd68",
+ "scenario": "benchmarks/SCENARIO.md section 13 (R6)"
+}

@@ -1,0 +1,115 @@
+{
+ "base_seed": "20261129",
+ "family": "V05-B10 kamenica",
+ "mean_fixed_4bucket": 19.901413812750736,
+ "mean_kamenica": 19.903182973579625,
+ "mean_raw_full": 15.442844642244513,
+ "per_seed": [
+  {
+   "base_seed": 20261129,
+   "fixed_3bin_net": 8.88315979084654,
+   "fixed_4bucket_net": 19.901330252890745,
+   "kamenica_net": 19.903228430225663,
+   "margin_vs_raw_full": 4.4631290678401125,
+   "margin_vs_strongest_fixed": 0.0018981773349189268,
+   "raw_full_net": 15.440099362385551
+  },
+  {
+   "base_seed": 20261201,
+   "fixed_3bin_net": 9.012435765811059,
+   "fixed_4bucket_net": 19.912135307539128,
+   "kamenica_net": 19.91403408284504,
+   "margin_vs_raw_full": 4.459517662833102,
+   "margin_vs_strongest_fixed": 0.0018987753059107604,
+   "raw_full_net": 15.454516420011936
+  },
+  {
+   "base_seed": 20261202,
+   "fixed_3bin_net": 8.963061986132407,
+   "fixed_4bucket_net": 19.873980631836694,
+   "kamenica_net": 19.87591273436035,
+   "margin_vs_raw_full": 4.449510897481499,
+   "margin_vs_strongest_fixed": 0.0019321025236571643,
+   "raw_full_net": 15.426401836878853
+  },
+  {
+   "base_seed": 20261203,
+   "fixed_3bin_net": 9.066388783508401,
+   "fixed_4bucket_net": 19.89964359430582,
+   "kamenica_net": 19.901248362705832,
+   "margin_vs_raw_full": 4.47275702477654,
+   "margin_vs_strongest_fixed": 0.00160476840001067,
+   "raw_full_net": 15.428491337929293
+  },
+  {
+   "base_seed": 20261204,
+   "fixed_3bin_net": 9.232950365107742,
+   "fixed_4bucket_net": 19.919979277181294,
+   "kamenica_net": 19.921491257761225,
+   "margin_vs_raw_full": 4.456777003744305,
+   "margin_vs_strongest_fixed": 0.0015119805799308494,
+   "raw_full_net": 15.46471425401692
+  }
+ ],
+ "persuasion_framing": [
+  {
+   "honest_sender": 0.2,
+   "prior": 0.2,
+   "skeptical_sender": 0.0,
+   "trusting_sender": 0.4
+  },
+  {
+   "honest_sender": 0.35,
+   "prior": 0.35,
+   "skeptical_sender": 0.0,
+   "trusting_sender": 0.7
+  },
+  {
+   "honest_sender": 0.45,
+   "prior": 0.45,
+   "skeptical_sender": 0.0,
+   "trusting_sender": 0.9
+  },
+  {
+   "honest_sender": 0.65,
+   "prior": 0.65,
+   "skeptical_sender": 1.0,
+   "trusting_sender": 1.0
+  }
+ ],
+ "scalepan_git_sha": "bc04d3b94f8419e47ad6d48078db895dd15e9633",
+ "scenario": "benchmarks/SCENARIO.md section 18",
+ "strongest_baseline_telemetry": "fixed_4bucket_telemetry (fixed partition) / raw_full_state",
+ "verdict_summary": {
+  "margins_by_seed": [
+   0.0018981773349189268,
+   0.0018987753059107604,
+   0.0019321025236571643,
+   0.00160476840001067,
+   0.0015119805799308494
+  ],
+  "max_margin": 0.0019321025236571643,
+  "mean_margin": 0.0017691608288856742,
+  "min_margin": 0.0015119805799308494,
+  "n_neg": 0,
+  "n_pos": 5,
+  "sign_pattern": "+++++",
+  "verdict": "win"
+ },
+ "verdict_telemetry_vs_fixed": {
+  "margins_by_seed": [
+   0.0018981773349189268,
+   0.0018987753059107604,
+   0.0019321025236571643,
+   0.00160476840001067,
+   0.0015119805799308494
+  ],
+  "max_margin": 0.0019321025236571643,
+  "mean_margin": 0.0017691608288856742,
+  "min_margin": 0.0015119805799308494,
+  "n_neg": 0,
+  "n_pos": 5,
+  "sign_pattern": "+++++",
+  "verdict": "win"
+ }
+}

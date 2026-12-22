@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Static empirical report site (`scripts/build_site.py`, `site/`, `.github/workflows/pages.yml`) generated directly from all sealed `benchmarks/results/*.json` artifacts, with `--check` mode validating byte identity and README number traceability in CI.
+- Suite hygiene: added `deny.toml`, linked `cambist v1.0.0` + live WASM playground, cited Q17 `externality_stability.json`, and decoupled `macos` from blocking GitHub Release creation in `release.yml`.
 - Launch-readiness packaging & polish: `crates/scalepan/LICENSE` for clean `.crate` archives, Python package `__version__`, live CI badge in `README.md`, automated GitHub Release artifact upload in `release.yml`, Rust `# Quickstart` doc-test coverage.
 
 - Validated `log_loss` (`eps` finite in `(0, 0.5)`), `expected_calibration_error` (binary `{0, 1}` outcomes), and `exact_shapley` (`n <= 20` guard before bitshift); switched `median`/`iqr` sorting to `f64::total_cmp`; added `crates/scalepan/tests/phase1_oracles.rs` and Python validation tests.

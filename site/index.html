@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>scalepan | Agent Economics Empirical Report</title>
+  <meta name="description" content="What actually holds up when you apply mechanism design to multi-agent AI, and what didn't. Pre-registered benchmarks across 11 Rust/Python libraries.">
+  <meta property="og:title" content="scalepan | Agent Economics Empirical Report">
+  <meta property="og:description" content="Pre-registered benchmarks comparing 11 agent-economics libraries against strong simple baselines. Every win, tie, loss, and downgrade published from sealed JSON.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://david-engelmann.github.io/scalepan/">
+  <link rel="canonical" href="https://david-engelmann.github.io/scalepan/">
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --surface-alt: #f3f3ef;
+      --border: #d9dad3;
+      --text: #17191c;
+      --muted: #525866;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --win: #0f766e;
+      --win-bg: #e6f4f1;
+      --tie: #a16207;
+      --tie-bg: #fef9c3;
+      --loss: #b91c1c;
+      --loss-bg: #fee2e2;
+      --link: #0b57d0;
+    }
+    html[data-theme="dark"] {
+      --bg: #0e1116;
+      --surface: #161b22;
+      --surface-alt: #1d242e;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #9aa5b1;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --win: #34d399;
+      --win-bg: rgba(16, 185, 129, 0.16);
+      --tie: #fbbf24;
+      --tie-bg: rgba(245, 158, 11, 0.16);
+      --loss: #f87171;
+      --loss-bg: rgba(248, 113, 73, 0.16);
+      --link: #79b8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+      max-width: 820px;
+    }
+    .lede {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0;
+    }
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    nav.links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 18px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .cta-pill {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    html[data-theme="dark"] .cta-pill { color: #06211d; }
+    .cta-pill:hover { text-decoration: none; opacity: 0.92; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 28px 0 32px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi-num {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      margin: 40px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin: 14px 0;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .finding h3 {
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+    .finding p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .badge-win { color: var(--win); background: var(--win-bg); }
+    .badge-tie { color: var(--tie); background: var(--tie-bg); }
+    .badge-loss { color: var(--loss); background: var(--loss-bg); }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .note-cell { color: var(--muted); font-size: 12px; min-width: 240px; }
+    .matrix-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-head {
+      fill: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .svg-label {
+      fill: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+    }
+    .svg-num {
+      fill: var(--muted);
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .svg-rule { stroke: var(--border); stroke-width: 1; }
+    .svg-stripe { fill: var(--surface-alt); }
+    .svg-verdict {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .svg-v-win { fill: var(--win); }
+    .svg-v-tie { fill: var(--tie); }
+    .svg-v-loss { fill: var(--loss); }
+    pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin: 10px 0 0;
+    }
+    .callout {
+      border-left: 3px solid var(--loss);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+  <script>
+    try {
+      var pref = localStorage.getItem("scalepan-theme");
+      if (pref === "light" || pref === "dark") document.documentElement.dataset.theme = pref;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <p class="eyebrow mono" style="margin: 0">scalepan | Pre-Registered Agent Economics Benchmark</p>
+        <button type="button" class="theme-btn mono" id="theme-toggle">Toggle theme</button>
+      </div>
+      <div>
+        <h1>What actually holds up when you apply mechanism design to multi-agent AI, and what didn't.</h1>
+        <p class="lede">
+          Every library in the Agent Economics suite was locked in <a href="https://github.com/david-engelmann/scalepan/blob/main/benchmarks/SCENARIO.md">SCENARIO.md</a> before harness code was written and tested against strong simple heuristics on identical <code>SplitMix64</code> streams. Every number on this page is generated straight from sealed JSON artifacts under <a href="https://github.com/david-engelmann/scalepan/tree/main/benchmarks/results">benchmarks/results/</a>.
+        </p>
+        <nav class="links" aria-label="Primary links" style="align-items: center">
+          <a class="cta-pill" href="https://david-engelmann.github.io/cambist/">Interactive WASM Playground (cambist)</a>
+          <a href="#scorecard">Round v0.5 Scorecard</a>
+          <a href="#held-up">What Held Up</a>
+          <a href="#downgraded">What Failed or Was Downgraded</a>
+          <a href="#artifacts">Sealed JSON Artifacts</a>
+          <a href="#suite">11 Libraries + cambist</a>
+          <a href="https://github.com/david-engelmann/scalepan">scalepan on GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Round v0.5 headline counts">
+      <div class="kpi">
+        <div class="kpi-num mono">11</div>
+        <div class="kpi-label">Pure Rust crates benchmarked on shared seeds</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num mono" style="color: var(--win)">2</div>
+        <div class="kpi-label">Primary summary wins (incl. conditional)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num mono" style="color: var(--tie)">5</div>
+        <div class="kpi-label">Ties after removing weak baselines / penalties</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num mono" style="color: var(--loss)">4</div>
+        <div class="kpi-label">Losses vs strongest simple baseline</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num mono">Q17</div>
+        <div class="kpi-label">Theory arms unmeasurable (elasticity = 0.0)</div>
+      </div>
+    </section>
+
+    <div class="callout">
+      <strong>Permanent Quarantine &amp; Registration Rule:</strong> <code>walras</code>'s legacy <code>3.87x</code> welfare headline (<code>0</code> vs <code>32</code> exploits) is permanently quarantined and must not be cited. Under Round v0.5's pass rule (5 seeds <code>[20261129..20261204]</code>), any margin flipping sign on 2 of 5 seeds is labeled a <strong>tie</strong>.
+    </div>
+
+    <section id="scorecard">
+      <h2>Round v0.5 Sign Matrix (5 Shared Seeds)</h2>
+      <p style="color: var(--muted); font-size: 14px; margin-top: 0;">
+        Each box represents one registered <code>SplitMix64</code> seed (<code>+</code> favors the library, <code>-</code> favors the strongest simple baseline, <code>0</code> is exact parity). Rendered inline from <a href="data/v05_strong_baselines.json">v05_strong_baselines.json</a>. <code>*</code> <code>kamenica</code> is a technical 5/5 win (+0.009%) that is practically a tie against aligned fixed buckets.
+      </p>
+      <div class="panel">
+        <svg viewBox="0 0 860 632" role="img" aria-label="Round v0.5 5-seed sign pattern matrix across all 11 libraries" class="matrix-svg">
+<text x="16" y="22" class="svg-head">Library / Comparison</text>
+<text x="330" y="22" class="svg-head">5 Shared Seeds</text>
+<text x="480" y="22" class="svg-head">Mean Margin (5-Seed Range)</text>
+<text x="748" y="22" class="svg-head">Verdict</text>
+<line x1="12" y1="28" x2="848" y2="28" class="svg-rule" />
+<text x="16" y="51" class="svg-label">deror (unlocked vs PQ)</text><g transform="translate(330, 36)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text></g><text x="480" y="51" class="svg-num">+39.45 (+38.16 to +41.38)</text><text x="748" y="51" class="svg-verdict svg-v-win">WIN</text>
+<rect x="12" y="66" width="836" height="32" rx="4" class="svg-stripe" />
+<text x="16" y="85" class="svg-label">deror (25% locked vs PQ)</text><g transform="translate(330, 70)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text></g><text x="480" y="85" class="svg-num">-195.86 (-202.95 to -192.76)</text><text x="748" y="85" class="svg-verdict svg-v-loss">LOSS</text>
+<text x="16" y="119" class="svg-label">kantor (overlap vs greedy)</text><g transform="translate(330, 104)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text></g><text x="480" y="119" class="svg-num">+9.40 (+8.97 to +9.59)</text><text x="748" y="119" class="svg-verdict svg-v-win">WIN</text>
+<rect x="12" y="134" width="836" height="32" rx="4" class="svg-stripe" />
+<text x="16" y="153" class="svg-label">kantor (indep vs greedy)</text><g transform="translate(330, 138)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#64748b" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text></g><text x="480" y="153" class="svg-num">-0.015 (-0.023 to 0.000)</text><text x="748" y="153" class="svg-verdict svg-v-loss">LOSS</text>
+<text x="16" y="187" class="svg-label">vickrey (strategic vs unv.)</text><g transform="translate(330, 172)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text></g><text x="480" y="187" class="svg-num">+47.86 (+47.83 to +47.89)</text><text x="748" y="187" class="svg-verdict svg-v-win">WIN</text>
+<rect x="12" y="202" width="836" height="32" rx="4" class="svg-stripe" />
+<text x="16" y="221" class="svg-label">vickrey (honest vs 1st-score)</text><g transform="translate(330, 206)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text></g><text x="480" y="221" class="svg-num">-2.15 (-2.18 to -2.09)</text><text x="748" y="221" class="svg-verdict svg-v-loss">LOSS</text>
+<text x="16" y="255" class="svg-label">wald (vs 10-look Bonf, samp)</text><g transform="translate(330, 240)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text></g><text x="480" y="255" class="svg-num">-124.7 samp</text><text x="748" y="255" class="svg-verdict svg-v-win">WIN</text>
+<rect x="12" y="270" width="836" height="32" rx="4" class="svg-stripe" />
+<text x="16" y="289" class="svg-label">wald (vs fixed-p1 SPRT, samp)</text><g transform="translate(330, 274)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text></g><text x="480" y="289" class="svg-num">+185.3 samp</text><text x="748" y="289" class="svg-verdict svg-v-loss">LOSS</text>
+<text x="16" y="323" class="svg-label">kamenica (vs 4-bucket)</text><g transform="translate(330, 308)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text></g><text x="480" y="323" class="svg-num">+0.0018 (+0.009%)</text><text x="748" y="323" class="svg-verdict svg-v-tie">WIN*</text>
+<rect x="12" y="338" width="836" height="32" rx="4" class="svg-stripe" />
+<text x="16" y="357" class="svg-label">chow (vs judge_panel)</text><g transform="translate(330, 342)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text></g><text x="480" y="357" class="svg-num">-277.5 (-903.0 to +477.6)</text><text x="748" y="357" class="svg-verdict svg-v-tie">TIE</text>
+<text x="16" y="391" class="svg-label">brierbook (no-oracle vs FTL)</text><g transform="translate(330, 376)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text></g><text x="480" y="391" class="svg-num">-0.0005 (-0.0016 to +0.0006)</text><text x="748" y="391" class="svg-verdict svg-v-tie">TIE</text>
+<rect x="12" y="406" width="836" height="32" rx="4" class="svg-stripe" />
+<text x="16" y="425" class="svg-label">brierbook (Q1 oracle vs FTL)</text><g transform="translate(330, 410)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text></g><text x="480" y="425" class="svg-num">-0.0015 (FTL 18/18)</text><text x="748" y="425" class="svg-verdict svg-v-loss">LOSS</text>
+<text x="16" y="459" class="svg-label">walras (stack vs IP-160 iso)</text><g transform="translate(330, 444)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text></g><text x="480" y="459" class="svg-num">+127.6 (-190.9 to +760.9)</text><text x="748" y="459" class="svg-verdict svg-v-tie">TIE</text>
+<rect x="12" y="474" width="836" height="32" rx="4" class="svg-stripe" />
+<text x="16" y="493" class="svg-label">walras (tasks vs IP-160)</text><g transform="translate(330, 478)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text></g><text x="480" y="493" class="svg-num">-24 tasks (136 vs 160)</text><text x="748" y="493" class="svg-verdict svg-v-loss">LOSS</text>
+<text x="16" y="527" class="svg-label">weitzman (R2 alt 5 seeds)</text><g transform="translate(330, 512)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#0f766e" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text></g><text x="480" y="527" class="svg-num">+0.17 (-32.1 to +21.5)</text><text x="748" y="527" class="svg-verdict svg-v-tie">TIE</text>
+<rect x="12" y="542" width="836" height="32" rx="4" class="svg-stripe" />
+<text x="16" y="561" class="svg-label">harsanyi (exec vs prune-once)</text><g transform="translate(330, 546)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#64748b" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#64748b" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#64748b" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#64748b" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#64748b" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text></g><text x="480" y="561" class="svg-num">+0.00 exec / -40.30 w/ cost</text><text x="748" y="561" class="svg-verdict svg-v-loss">TIE/LOSS</text>
+<text x="16" y="595" class="svg-label">pigou (vs value-sorted)</text><g transform="translate(330, 580)"><rect x="0" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="10" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="24" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="34" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="48" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="58" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="72" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="82" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text><rect x="96" y="0" width="20" height="20" rx="4" fill="#b91c1c" /><text x="106" y="14" text-anchor="middle" fill="#ffffff" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-</text></g><text x="480" y="595" class="svg-num">-1675.9 (-1727.8 to -1591.6)</text><text x="748" y="595" class="svg-verdict svg-v-loss">LOSS</text>
+</svg>
+      </div>
+
+      <h2>Full Round v0.5 Table vs Strongest Simple Baselines</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Library</th>
+              <th>Strongest Simple Baseline</th>
+              <th>Mechanism vs Baseline</th>
+              <th>Mean Margin (Spread)</th>
+              <th>Verdict</th>
+              <th>Key Assumption / Reality</th>
+              <th>JSON</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="https://github.com/david-engelmann/deror"><strong>deror</strong></a></td><td>Plain priority queue</td><td class="mono">575.93 vs 536.48</td><td class="mono">+39.45 (+38.16 to +41.38)</td><td><span class="badge badge-win">WIN (unlocked)</span></td><td class="note-cell">25% locks drop fill to 59.1% (340.62, LOSS).</td><td class="mono"><a href="data/v05_deror.json">v05_deror.json</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/kamenica"><strong>kamenica</strong></a></td><td>Fixed 4-bucket telemetry</td><td class="mono">19.9032 vs 19.9014</td><td class="mono">+0.0018</td><td><span class="badge badge-tie">WIN (practical tie)</span></td><td class="note-cell">Beats raw dump (15.4428); fails skeptical receiver (0.000 approval).</td><td class="mono"><a href="data/v05_kamenica.json">v05_kamenica.json</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/chow"><strong>chow</strong></a></td><td>Unconditional judge_panel</td><td class="mono">29,724.4 vs 29,914.7</td><td class="mono">-277.5 (-903.0 to +477.6)</td><td><span class="badge badge-tie">TIE</span></td><td class="note-cell">Panel beat ladder in 10/18 cells; ladder beats human_audit (28,620.6).</td><td class="mono"><a href="data/v05_chow.json">v05_chow.json</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/brierbook"><strong>brierbook</strong></a></td><td>Follow-the-Leader (FTL)</td><td class="mono">0.0646 vs 0.0657 (no oracle)</td><td class="mono">-0.0005</td><td><span class="badge badge-loss">TIE / LOSS Q1</span></td><td class="note-cell">FTL won 18/18 Q1 oracle cells (0.0045 vs 0.0059); beats unweighted mean (0.0927).</td><td class="mono"><a href="data/v05_brierbook.json">v05_brierbook.json</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/walras"><strong>walras</strong></a></td><td>IP-160 + isolated stack</td><td class="mono">136 vs 160 tasks</td><td class="mono">+127.6 stack</td><td><span class="badge badge-loss">TIE / LOSS IP</span></td><td class="note-cell">Legacy 3.87x headline permanently quarantined; -24 task fairness tax vs exact IP.</td><td class="mono"><a href="data/v05_walras.json">v05_walras.json</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/harsanyi"><strong>harsanyi</strong></a></td><td>Prune-once on workload 0</td><td class="mono">87.67 vs 87.67 (exec)</td><td class="mono">+0.00 / -40.30</td><td><span class="badge badge-loss">TIE / LOSS cost</span></td><td class="note-cell">Repeats 81 subset runs per workload; unpruned full DAG = 70.85.</td><td class="mono"><a href="data/v05_harsanyi.json">v05_harsanyi.json</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/weitzman"><strong>weitzman</strong></a></td><td>Cheapest-first scheduler</td><td class="mono">25,823.4 vs 25,823.2</td><td class="mono">+0.17</td><td><span class="badge badge-tie">TIE (downgraded)</span></td><td class="note-cell">Flips sign on 2/5 alternate seeds (R2 + S4); indistinguishable at this scale.</td><td class="mono"><a href="data/v05_weitzman.json">v05_weitzman.json</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/kantor"><strong>kantor</strong></a></td><td>Value-per-token greedy</td><td class="mono">91.88 indep / 77.82 overlap</td><td class="mono">-0.015 / +9.40</td><td><span class="badge badge-win">LOSS indep / WIN overlap</span></td><td class="note-cell">Separation boundary is strictly redundancy pricing and dependency closure.</td><td class="mono"><a href="data/v05_kantor.json">v05_kantor.json</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/vickrey"><strong>vickrey</strong></a></td><td>Honest / strategic 1st-score</td><td class="mono">94.20 vs 96.34 / 46.34</td><td class="mono">-2.15 / +47.86</td><td><span class="badge badge-win">LOSS honest / WIN strat</span></td><td class="note-cell">Empirical VCG regret = 0.0000 across all R6 cost spreads.</td><td class="mono"><a href="data/v05_vickrey.json">v05_vickrey.json</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/wald"><strong>wald</strong></a></td><td>Fixed-p1 SPRT / 10-look Bonf</td><td class="mono">3013.1 vs 2827.8 / 3137.8</td><td class="mono">+185.3 vs SPRT</td><td><span class="badge badge-win">LOSS SPRT / WIN 10-look</span></td><td class="note-cell">Boundary FP 2.56%; Q3 shift delay 54.9 vs 97.7 SPRT.</td><td class="mono"><a href="data/v05_wald.json">v05_wald.json</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/pigou"><strong>pigou</strong></a></td><td>Value-sorted greedy (local cap)</td><td class="mono">64,170.3 vs 65,846.2</td><td class="mono">-1675.9</td><td><span class="badge badge-loss">LOSS</span></td><td class="note-cell">Ties drop-overflow FIFO (64,130.4); Q17 elasticity=0.0 unmeasurable.</td><td class="mono"><a href="data/v05_pigou.json">v05_pigou.json</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="held-up">
+      <h2>What Held Up (With Exact Boundaries)</h2>
+      <div class="two-col">
+        <div class="panel finding">
+          <h3><code>wald</code> | Anytime-Valid Drift &amp; Eval Stopping <span class="badge badge-win">WIN vs 10-look</span></h3>
+          <p>
+            Beats 10-look Bonferroni group sequential testing on sample count (3013.1 vs 3137.8, <code>+++++</code>) and cuts Q3 unknown-rate drift delay (54.9 vs 97.7 SPRT, 80.4 10-look). At alpha = 0.05 (R4, <code>robust_r4.json</code>), the e-process realized 0.040 Type-I error while uncorrected peeking hit 0.485. Trade-off: when the exact alternative <code>p1</code> is known upfront, classic fixed-<code>p1</code> SPRT uses 2827.8 samples (-185.3).
+          </p>
+        </div>
+        <div class="panel finding">
+          <h3><code>kantor</code> | Redundancy-Priced Context Packing <span class="badge badge-win">WIN overlap</span></h3>
+          <p>
+            Cleanly beats value-per-token density greedy when chunks share overlap penalties (77.82 vs 68.43, <code>+9.40</code>, <code>+++++</code>). On independent chunks without dependencies, plain greedy matches or edges it out (<code>-0.015</code>, <code>-0---</code>).
+          </p>
+        </div>
+        <div class="panel finding">
+          <h3><code>deror</code> | Unlocked Karma Matching <span class="badge badge-win">WIN unlocked</span></h3>
+          <p>
+            Beats plain priority queue sorting on unlocked shared resources (575.93 vs 536.48, <code>+39.45</code>, 100% fill). Advance locks invert the result sharply: at 25% locks, fill falls to 59.1% (340.62, <code>-----</code>).
+          </p>
+        </div>
+        <div class="panel finding">
+          <h3><code>vickrey</code> | Strategic Subagent Procurement <span class="badge badge-win">WIN strategic</span></h3>
+          <p>
+            Empirical unilateral misreport regret stays exactly <code>0.0000</code> across all R6 cost spreads (<a href="data/robust_r6.json">robust_r6.json</a>). Beats unverified first-score when contractors shirk (94.20 vs 46.34, <code>+47.86</code>), but escrow overhead is a net tax when contractors are honest (96.34, <code>-2.15</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="downgraded">
+      <h2>What Failed, Tied, or Was Downgraded</h2>
+      <div class="two-col">
+        <div class="panel finding">
+          <h3><code>pigou</code> | Selection Rule Only &amp; Q17 Unmeasurable <span class="badge badge-loss">LOSS / Q17</span></h3>
+          <p>
+            Loses to value-sorted greedy (64,170.3 vs 65,846.2, <code>-1675.9</code>) and essentially ties drop-overflow FIFO (64,130.4); zero 429s holds for any local capacity guard. In Q17 (<a href="data/externality_stability.json">externality_stability.json</a>), elasticity at S2's operating point is identically <code>0.0</code> (minimum value density 0.3467 exceeds price peak 0.10064). The classifiers refuse <code>0.0</code>, leaving the theory arms unmeasurable as registered while 0.125 reproduces S2's loop (624.04/epoch).
+          </p>
+        </div>
+        <div class="panel finding">
+          <h3><code>weitzman</code> | Q4 Pandora Search Downgraded <span class="badge badge-tie">TIE</span></h3>
+          <p>
+            The original v0.1 lead (+32.5 over cheapest-first) did not survive alternate seeds (R2: <code>++-+-</code>, <code>-32.1 to +21.5</code>, mean <code>+0.17</code>). Even at 1,500 episodes (S4, <a href="data/v03_s4.json">v03_s4.json</a>), the margin remains seed-sensitive. Downgraded permanently unless a new pre-registered run proves otherwise.
+          </p>
+        </div>
+        <div class="panel finding">
+          <h3><code>brierbook</code> | FTL Oracle Loss &amp; No-Oracle Tie <span class="badge badge-loss">LOSS / TIE</span></h3>
+          <p>
+            In Q1, a judge correlated directly with true labels let Follow-the-Leader win 18/18 cells (0.0045 vs 0.0059). Removing that oracle (Panel B) restores parity against FTL (0.0646 vs 0.0657) while strongly beating unweighted averaging (0.0927).
+          </p>
+        </div>
+        <div class="panel finding">
+          <h3><code>chow</code> | Panel Tie &amp; Q16 Calibration Cost <span class="badge badge-tie">TIE / Q16</span></h3>
+          <p>
+            Unconditional <code>judge_panel</code> beat the 3-tier ladder in 10/18 cells (mean -277.5, <code>-+-+-</code>), though the ladder still beats <code>human_audit</code> (28,620.6) and static cutoffs. In Q16 (<a href="data/verification_calibrated.json">verification_calibrated.json</a>), <code>TierCalibrator</code> on 600 noisy tasks was mixed in mild misspecification (<code>-+---</code>) and net negative in severe (<code>-----</code>).
+          </p>
+        </div>
+        <div class="panel finding">
+          <h3><code>walras</code> | Fairness Tax vs Exact IP <span class="badge badge-loss">TIE / LOSS IP</span></h3>
+          <p>
+            Exact integer programming packs 160 tasks vs Fisher equilibrium's 136 (-24 task fairness tax by starving one team). Removing Section 5 synthetic baseline penalties turns the full-stack headline from +1,529.8 into a seed-flipping tie (<code>+127.6</code>, <code>-+-+-</code>).
+          </p>
+        </div>
+        <div class="panel finding">
+          <h3><code>harsanyi</code> &amp; <code>kamenica</code> | Cost &amp; Skeptic Limits <span class="badge badge-tie">TIE / LOSS</span></h3>
+          <p>
+            <code>harsanyi</code> reproduces exhaustive search exactly (87.67 exec welfare) but loses -40.30 per workload when repeating 81 subset runs instead of pruning once. <code>kamenica</code> beats raw telemetry dumps (19.90 vs 15.44) but practically ties aligned fixed buckets and yields 0.000 approval against skeptical receivers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reproduce">
+      <h2>Reproduce Offline in 60 Seconds</h2>
+      <p style="color: var(--muted); font-size: 14px; margin-top: 0;">
+        Every table and chart above is built with zero network calls from sealed JSON files committed in <code>scalepan/benchmarks/results/</code>.
+      </p>
+      <pre class="mono">git clone https://github.com/david-engelmann/scalepan
+cd scalepan
+cargo run -q -p scalepan --example quickstart
+python3 scripts/build_site.py --check   # verifies byte-identical HTML and README numbers</pre>
+      <p style="font-size: 14px; margin-top: 14px;">
+        Want to use all 11 libraries together in one package or test parameters interactively? Install <a href="https://github.com/david-engelmann/cambist"><strong>cambist v1.0.0</strong></a> (<code>cargo add cambist</code> / <code>pip install cambist</code>) or open the <a href="https://david-engelmann.github.io/cambist/"><strong>live 13-tab WASM Playground</strong></a>.
+      </p>
+    </section>
+
+    <section id="suite">
+      <h2>The Agent Economics Suite</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Library</th>
+              <th>Role</th>
+              <th>Rust Docs</th>
+              <th>Package</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="https://github.com/david-engelmann/chow"><strong>chow</strong></a></td><td>Adaptive 3-tier verification ladder and spot audits</td><td class="mono"><a href="https://docs.rs/chow">docs.rs</a></td><td class="mono"><a href="https://crates.io/crates/chow">crates.io</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/wald"><strong>wald</strong></a></td><td>Anytime-valid sequential e-processes for evals and drift</td><td class="mono"><a href="https://docs.rs/wald">docs.rs</a></td><td class="mono"><a href="https://crates.io/crates/wald">crates.io</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/brierbook"><strong>brierbook</strong></a></td><td>LMSR/Brier judge scoring and correlation discounting</td><td class="mono"><a href="https://docs.rs/brierbook">docs.rs</a></td><td class="mono"><a href="https://crates.io/crates/brierbook">crates.io</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/kantor"><strong>kantor</strong></a></td><td>Shadow-priced context packing with overlap penalties</td><td class="mono"><a href="https://docs.rs/kantor">docs.rs</a></td><td class="mono"><a href="https://crates.io/crates/kantor">crates.io</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/deror"><strong>deror</strong></a></td><td>Karma credit matching and deadlock cycle netting</td><td class="mono"><a href="https://docs.rs/deror">docs.rs</a></td><td class="mono"><a href="https://crates.io/crates/deror">crates.io</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/pigou"><strong>pigou</strong></a></td><td>Dynamic shadow-priced congestion admission</td><td class="mono"><a href="https://docs.rs/pigou">docs.rs</a></td><td class="mono"><a href="https://crates.io/crates/pigou">crates.io</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/weitzman"><strong>weitzman</strong></a></td><td>Pandora&#x27;s Box reservation-price scheduling</td><td class="mono"><a href="https://docs.rs/weitzman">docs.rs</a></td><td class="mono"><a href="https://crates.io/crates/weitzman">crates.io</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/harsanyi"><strong>harsanyi</strong></a></td><td>DAG Shapley credit attribution and pruning</td><td class="mono"><a href="https://docs.rs/harsanyi">docs.rs</a></td><td class="mono"><a href="https://crates.io/crates/harsanyi">crates.io</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/vickrey"><strong>vickrey</strong></a></td><td>Multi-attribute VCG auctions and slashable escrow</td><td class="mono"><a href="https://docs.rs/vickrey">docs.rs</a></td><td class="mono"><a href="https://crates.io/crates/vickrey">crates.io</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/kamenica"><strong>kamenica</strong></a></td><td>Rational inattention compression and persuasion audits</td><td class="mono"><a href="https://docs.rs/kamenica">docs.rs</a></td><td class="mono"><a href="https://crates.io/crates/kamenica">crates.io</a></td></tr>
+<tr><td><a href="https://github.com/david-engelmann/walras"><strong>walras</strong></a></td><td>Fisher market equilibrium allocation</td><td class="mono"><a href="https://docs.rs/walras">docs.rs</a></td><td class="mono"><a href="https://crates.io/crates/walras">crates.io</a></td></tr>
+            <tr>
+              <td><a href="https://github.com/david-engelmann/cambist"><strong>cambist</strong></a></td>
+              <td>Unified v1.0.0 umbrella crate, Python ABI3 wheel, 6-stage <code>ClearingFloor</code>, and live WASM playground</td>
+              <td class="mono"><a href="https://docs.rs/cambist">docs.rs</a></td>
+              <td class="mono"><a href="https://crates.io/crates/cambist">crates.io</a> / <a href="https://pypi.org/project/cambist/">PyPI</a></td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/david-engelmann/scalepan"><strong>scalepan</strong></a></td>
+              <td>Pre-registered CRN benchmark suite and this empirical report site</td>
+              <td class="mono"><a href="https://github.com/david-engelmann/scalepan/blob/main/docs/results.md">docs/results.md</a></td>
+              <td class="mono"><a href="https://github.com/david-engelmann/scalepan/blob/main/benchmarks/SCENARIO.md">SCENARIO.md</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="artifacts">
+      <h2>Sealed JSON Artifacts (Q1-Q17, R1-R6, S1-S4, v0.5)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Artifact</th>
+              <th>Round</th>
+              <th>Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono"><a href="data/v05_strong_baselines.json">v05_strong_baselines.json</a></td><td class="mono">Round v0.5</td><td>Unified 11-library strong simple baseline audit (5 seeds)</td></tr>
+<tr><td class="mono"><a href="data/v05_pigou.json">v05_pigou.json</a></td><td class="mono">V05-B1</td><td>pigou vs drop-overflow FIFO and value-sorted greedy</td></tr>
+<tr><td class="mono"><a href="data/v05_walras.json">v05_walras.json</a></td><td class="mono">V05-B2</td><td>walras vs exact IP-160 and isolated stack costs</td></tr>
+<tr><td class="mono"><a href="data/v05_brierbook.json">v05_brierbook.json</a></td><td class="mono">V05-B3</td><td>brierbook vs Follow-the-Leader (Q1 oracle &amp; no-oracle panel)</td></tr>
+<tr><td class="mono"><a href="data/v05_chow.json">v05_chow.json</a></td><td class="mono">V05-B4</td><td>chow ladder vs unconditional judge_panel and human_audit</td></tr>
+<tr><td class="mono"><a href="data/v05_wald.json">v05_wald.json</a></td><td class="mono">V05-B5</td><td>wald e-process vs fixed-p1 SPRT and 10-look Bonferroni</td></tr>
+<tr><td class="mono"><a href="data/v05_harsanyi.json">v05_harsanyi.json</a></td><td class="mono">V05-B6</td><td>harsanyi DAG Shapley vs prune-once reuse and 81-run cost</td></tr>
+<tr><td class="mono"><a href="data/v05_weitzman.json">v05_weitzman.json</a></td><td class="mono">V05-B7</td><td>weitzman Pandora vs cheapest-first (R2 alt 5 seeds)</td></tr>
+<tr><td class="mono"><a href="data/v05_deror.json">v05_deror.json</a></td><td class="mono">V05-B8</td><td>deror unlocked &amp; 25% locked vs plain priority queue</td></tr>
+<tr><td class="mono"><a href="data/v05_vickrey.json">v05_vickrey.json</a></td><td class="mono">V05-B9</td><td>vickrey vs honest 0%-shirk and strategic 100%-shirk baselines</td></tr>
+<tr><td class="mono"><a href="data/v05_kamenica.json">v05_kamenica.json</a></td><td class="mono">V05-B10</td><td>kamenica vs aligned 4-bucket telemetry and skeptical receiver</td></tr>
+<tr><td class="mono"><a href="data/v05_kantor.json">v05_kantor.json</a></td><td class="mono">V05-B11</td><td>kantor vs value-per-token greedy (indep &amp; overlap)</td></tr>
+<tr><td class="mono"><a href="data/externality_stability.json">externality_stability.json</a></td><td class="mono">Q17</td><td>pigou step-size stability (elasticity=0.0 unmeasurable as registered)</td></tr>
+<tr><td class="mono"><a href="data/verification_calibrated.json">verification_calibrated.json</a></td><td class="mono">Q16</td><td>chow TierCalibrator mild (-+---) and severe (-----) misspecification</td></tr>
+<tr><td class="mono"><a href="data/externality_caps.json">externality_caps.json</a></td><td class="mono">Q15</td><td>pigou per-tenant budget caps</td></tr>
+<tr><td class="mono"><a href="data/allocation_locks.json">allocation_locks.json</a></td><td class="mono">Q14</td><td>deror advance lock fill-rate decay</td></tr>
+<tr><td class="mono"><a href="data/externality.json">externality.json</a></td><td class="mono">Q13</td><td>pigou externality pricing and Naor threshold</td></tr>
+<tr><td class="mono"><a href="data/selection_kamenica.json">selection_kamenica.json</a></td><td class="mono">Q12</td><td>kamenica rational inattention and binary persuasion</td></tr>
+<tr><td class="mono"><a href="data/selection_kantor.json">selection_kantor.json</a></td><td class="mono">Q11</td><td>kantor context packing under token budget</td></tr>
+<tr><td class="mono"><a href="data/allocation.json">allocation.json</a></td><td class="mono">Q10</td><td>deror karma clearing baseline</td></tr>
+<tr><td class="mono"><a href="data/deviation.json">deviation.json</a></td><td class="mono">Q9</td><td>vickrey deviation profit as empirical regret</td></tr>
+<tr><td class="mono"><a href="data/attribution.json">attribution.json</a></td><td class="mono">Q8</td><td>harsanyi DAG Shapley cross-check against scalepan</td></tr>
+<tr><td class="mono"><a href="data/decision_axis.json">decision_axis.json</a></td><td class="mono">Q6/Q7</td><td>Verification inflation and monitoring bursts</td></tr>
+<tr><td class="mono"><a href="data/strategic.json">strategic.json</a></td><td class="mono">Q5</td><td>brierbook judge herding and deceptive share</td></tr>
+<tr><td class="mono"><a href="data/search.json">search.json</a></td><td class="mono">Q4</td><td>weitzman initial Pandora search run</td></tr>
+<tr><td class="mono"><a href="data/monitoring.json">monitoring.json</a></td><td class="mono">Q3</td><td>wald shift detection delay and null level</td></tr>
+<tr><td class="mono"><a href="data/verification.json">verification.json</a></td><td class="mono">Q2</td><td>chow verification ladder initial run</td></tr>
+<tr><td class="mono"><a href="data/aggregation.json">aggregation.json</a></td><td class="mono">Q1</td><td>brierbook aggregation initial run</td></tr>
+<tr><td class="mono"><a href="data/v03_s4.json">v03_s4.json</a></td><td class="mono">S4</td><td>weitzman 1,500-episode search margin at power</td></tr>
+<tr><td class="mono"><a href="data/v03_s3.json">v03_s3.json</a></td><td class="mono">S3</td><td>kantor overlap separation boundary</td></tr>
+<tr><td class="mono"><a href="data/v03_s2.json">v03_s2.json</a></td><td class="mono">S2</td><td>pigou closed-loop observe_epoch check</td></tr>
+<tr><td class="mono"><a href="data/v03_s1.json">v03_s1.json</a></td><td class="mono">S1</td><td>chow ladder gap decomposition by deceptive rate</td></tr>
+<tr><td class="mono"><a href="data/robust_r6.json">robust_r6.json</a></td><td class="mono">R6</td><td>vickrey regret across cost spreads</td></tr>
+<tr><td class="mono"><a href="data/robust_r5.json">robust_r5.json</a></td><td class="mono">R5</td><td>pigou under 1.5x load</td></tr>
+<tr><td class="mono"><a href="data/robust_r4.json">robust_r4.json</a></td><td class="mono">R4</td><td>wald Type-I error frontier vs peeking z-test</td></tr>
+<tr><td class="mono"><a href="data/robust_r3.json">robust_r3.json</a></td><td class="mono">R3</td><td>Aggregation and ladder 5-seed replication</td></tr>
+<tr><td class="mono"><a href="data/robust_r2.json">robust_r2.json</a></td><td class="mono">R2</td><td>weitzman seed-flip sensitivity downgrade</td></tr>
+<tr><td class="mono"><a href="data/robust_r1.json">robust_r1.json</a></td><td class="mono">R1</td><td>kantor independent vs overlap separation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>scalepan empirical report | Built directly from sealed JSON (no hand-typed deltas).</span>
+      <span>MIT License | <a href="https://github.com/david-engelmann/scalepan">GitHub</a> | <a href="https://david-engelmann.github.io/cambist/">WASM Playground</a></span>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.theme;
+        var next = cur === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem("scalepan-theme", next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

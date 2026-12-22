@@ -1,0 +1,62 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "fixed_fee": {
+    "mean_admissions_per_epoch": 11.885,
+    "mean_welfare_per_epoch": 341.6927894451687
+   },
+   "free": {
+    "mean_admissions_per_epoch": 11.495,
+    "mean_welfare_per_epoch": 309.12159772183554
+   },
+   "pigou": {
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "price_final": 0.0003172388140586272,
+    "price_max": 0.0003172388140586272,
+    "price_min": 1e-06
+   },
+   "policy": "truthful"
+  },
+  {
+   "fixed_fee": {
+    "mean_admissions_per_epoch": 11.66,
+    "mean_welfare_per_epoch": 321.0385533803019
+   },
+   "free": {
+    "mean_admissions_per_epoch": 11.495,
+    "mean_welfare_per_epoch": 309.12159772183554
+   },
+   "pigou": {
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "price_final": 0.0003172388140586272,
+    "price_max": 0.0003172388140586272,
+    "price_min": 1e-06
+   },
+   "policy": "strategic"
+  },
+  {
+   "fixed_fee": {
+    "mean_admissions_per_epoch": 11.665,
+    "mean_welfare_per_epoch": 321.9014161048105
+   },
+   "free": {
+    "mean_admissions_per_epoch": 11.495,
+    "mean_welfare_per_epoch": 309.12159772183554
+   },
+   "pigou": {
+    "mean_admissions_per_epoch": 17.165,
+    "mean_welfare_per_epoch": 624.0404284510756,
+    "price_final": 0.0003172388140586272,
+    "price_max": 0.0003172388140586272,
+    "price_min": 1e-06
+   },
+   "policy": "adaptive"
+  }
+ ],
+ "question": "R5 pigou under load",
+ "scalepan_git_sha": "0589018c80258165bedc864bfca29b3cfb0cbd68",
+ "scenario": "benchmarks/SCENARIO.md section 13 (R5)"
+}

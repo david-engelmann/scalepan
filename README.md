@@ -7,11 +7,13 @@
 **Pre-registered benchmark suite comparing agent-economics libraries against strong simple baselines on shared random streams**
 
 [![CI](https://github.com/david-engelmann/scalepan/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/scalepan/actions/workflows/ci.yml)
+[![Empirical Report](https://img.shields.io/badge/report-empirical%20site-0F766E?style=flat-square)](https://david-engelmann.github.io/scalepan/)
+[![Playground](https://img.shields.io/badge/wasm-playground-10B981?style=flat-square&logo=webassembly&logoColor=white)](https://david-engelmann.github.io/cambist/)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B%20(abi3)-3776AB?style=flat-square&logo=python&logoColor=white)](./crates/scalepan-py/pyproject.toml)
 [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-10B981?style=flat-square&logo=rust)](./crates/scalepan/src/lib.rs)
 [![License: MIT](https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square)](./LICENSE)
 
-[**The Problem**](#the-problem) · [**Did It Work?**](#did-it-actually-work) · [**Quickstart**](#30-second-quickstart) · [**Docs**](#install--docs)
+[**Empirical Report Site**](https://david-engelmann.github.io/scalepan/) · [**WASM Playground**](https://david-engelmann.github.io/cambist/) · [**Did It Work?**](#did-it-actually-work) · [**Quickstart**](#30-second-quickstart) · [**Suite**](#the-agent-economics-suite)
 
 </div>
 
@@ -45,8 +47,10 @@ Summary of Round v0.5 ([`SCENARIO.md`](./benchmarks/SCENARIO.md) Section 18 + Am
 | `wald` | Classic fixed-`p1` SPRT | **+185.3** samp vs SPRT (`-124.7` vs 10-look) | **Loss** (vs SPRT) / **Win** (vs 10-look) | Unknown-`p1` e-process uses ~6.5% more samples than fixed-`p1` SPRT, beats 10-look Bonferroni & Q3 delay |
 | `pigou` | Value-sorted greedy (local cap) | **-1,675.9** (`-1,727.8` to `-1,591.6`) | **Loss** | Ties drop-overflow FIFO (`+39.9`); `0` 429s holds for any local capacity guard |
 
-- **Want every cell?** See [`docs/results.md`](./docs/results.md) (Q1-Q16, R1-R6, S1-S4, and v0.5 Strong Simple Baselines).
+- **Want every cell?** See the live [**Empirical Report Site**](https://david-engelmann.github.io/scalepan/) or [`docs/results.md`](./docs/results.md) (Q1-Q17, R1-R6, S1-S4, and v0.5 Strong Simple Baselines).
+- **Q17 stability check (`externality_stability.json`):** Elasticity at `pigou`'s S2 operating point is identically `0.0` (minimum value density `0.3467` > price peak `0.10064`), so the theory step-size arms are unmeasurable as registered while step `0.125` reproduces `624.04`/epoch.
 - **Quarantine rule:** `walras`'s legacy `3.87x` welfare headline (`0` vs `32` exploits) remains permanently quarantined.
+- **Traceability check:** Run `python3 scripts/build_site.py --check` to verify `site/index.html` is byte-identical to a fresh build from sealed JSONs and that headline numbers in this README match `benchmarks/results/`.
 
 ## 30-Second Quickstart
 
@@ -123,7 +127,8 @@ Run any of the 25 pre-registered benchmark harnesses (`python benchmarks/bench_*
 | [`vickrey`](https://github.com/david-engelmann/vickrey) | Pick the best agent bid and verify delivery using truthful VCG auctions and refundable deposits |
 | [`kamenica`](https://github.com/david-engelmann/kamenica) | Compress agent telemetry and audit misleading summaries using rational inattention and Bayesian persuasion |
 | [`walras`](https://github.com/david-engelmann/walras) | Allocate shared GPU, token, and review budgets across agent teams using Fisher market equilibrium |
-| **`scalepan`** *(this repo)* | Pre-registered benchmark suite comparing agent-economics libraries against strong simple baselines on shared random streams |
+| [`cambist`](https://github.com/david-engelmann/cambist) | Unified v1.0.0 umbrella crate (`cargo add cambist`, `pip install cambist`), `ClearingFloor` pipeline, and [live WASM playground](https://david-engelmann.github.io/cambist/) |
+| **`scalepan`** *(this repo)* | Pre-registered benchmark suite and [static empirical report site](https://david-engelmann.github.io/scalepan/) comparing agent-economics libraries against strong simple baselines on shared random streams |
 
 ## License
 

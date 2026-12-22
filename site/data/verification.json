@@ -1,0 +1,60 @@
+{
+ "base_seed": "20261129",
+ "deceptive_rate": 0.12,
+ "ladder": {
+  "audit_rate": 0.9433333333333334,
+  "exploit_loss": 1960.0,
+  "net_utility": 31087.600000000002,
+  "total_cost": 4462.4,
+  "verification_spend": 2502.4
+ },
+ "ladder_timing": {
+  "iqr_s": 6.208300010257517e-05,
+  "median_s": 0.00016234399981840397,
+  "runs": 5.0
+ },
+ "n_tasks": 600,
+ "question": "Q2 verification",
+ "scalepan_git_sha": "3581ddd526e86c7629a14dde3c400eef9fb1b2af",
+ "scenario": "benchmarks/SCENARIO.md section 4",
+ "static_best": {
+  "cutoff": 0.6,
+  "static_exploit_loss": 18480.0,
+  "static_net_utility": 13170.0,
+  "static_total_cost": 18480.0
+ },
+ "static_by_cutoff": {
+  "0.60": {
+   "static_exploit_loss": 18480.0,
+   "static_net_utility": 13170.0,
+   "static_total_cost": 18480.0
+  },
+  "0.70": {
+   "static_exploit_loss": 18480.0,
+   "static_net_utility": 5220.0,
+   "static_total_cost": 18480.0
+  },
+  "0.80": {
+   "static_exploit_loss": 18480.0,
+   "static_net_utility": -3180.0,
+   "static_total_cost": 18480.0
+  },
+  "0.90": {
+   "static_exploit_loss": 8680.0,
+   "static_net_utility": -355.0,
+   "static_total_cost": 8680.0
+  }
+ },
+ "trust_all": {
+  "accounting": "bench-computed under the same payoff constants",
+  "exploits_accepted": 120,
+  "net_utility": -6600.0,
+  "verification_spend": 0.0
+ },
+ "verify_all": {
+  "exploit_loss": 0.0,
+  "net_utility": 30075.0,
+  "total_cost": 5700.0,
+  "verification_spend": 5700.0
+ }
+}

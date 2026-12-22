@@ -1,0 +1,101 @@
+{
+ "base_seed": "20261129",
+ "family": "V05-B7 weitzman",
+ "mean_cheapest_first": 25823.183966879154,
+ "mean_weitzman": 25823.355983930458,
+ "per_seed": [
+  {
+   "base_seed": 20261129,
+   "best_of_all_net": 25188.16889296773,
+   "cheapest_first_net": 25869.604034680637,
+   "margin": 32.49940184751176,
+   "weitzman_net": 25902.10343652815
+  },
+  {
+   "base_seed": 20261201,
+   "best_of_all_net": 25172.331497112755,
+   "cheapest_first_net": 25914.936856315442,
+   "margin": 20.62206128750404,
+   "weitzman_net": 25935.558917602946
+  },
+  {
+   "base_seed": 20261202,
+   "best_of_all_net": 25103.770711571644,
+   "cheapest_first_net": 25767.309075263383,
+   "margin": 5.489657185386022,
+   "weitzman_net": 25772.79873244877
+  },
+  {
+   "base_seed": 20261203,
+   "best_of_all_net": 25097.592914432073,
+   "cheapest_first_net": 25794.253086981516,
+   "margin": -14.634215331290761,
+   "weitzman_net": 25779.618871650226
+  },
+  {
+   "base_seed": 20261204,
+   "best_of_all_net": 25159.84206610974,
+   "cheapest_first_net": 25907.561413520354,
+   "margin": 21.4685702413517,
+   "weitzman_net": 25929.029983761706
+  },
+  {
+   "base_seed": 20261205,
+   "best_of_all_net": 25012.91853399978,
+   "cheapest_first_net": 25731.85940231507,
+   "margin": -32.085988126411394,
+   "weitzman_net": 25699.773414188658
+  }
+ ],
+ "scalepan_git_sha": "bc04d3b94f8419e47ad6d48078db895dd15e9633",
+ "scenario": "benchmarks/SCENARIO.md section 18",
+ "strongest_baseline": "cheapest_first",
+ "verdict_r2_alt5": {
+  "margins_by_seed": [
+   20.62206128750404,
+   5.489657185386022,
+   -14.634215331290761,
+   21.4685702413517,
+   -32.085988126411394
+  ],
+  "max_margin": 21.4685702413517,
+  "mean_margin": 0.17201705130792105,
+  "min_margin": -32.085988126411394,
+  "n_neg": 2,
+  "n_pos": 3,
+  "sign_pattern": "++-+-",
+  "verdict": "tie"
+ },
+ "verdict_seeds5": {
+  "margins_by_seed": [
+   32.49940184751176,
+   20.62206128750404,
+   5.489657185386022,
+   -14.634215331290761,
+   21.4685702413517
+  ],
+  "max_margin": 32.49940184751176,
+  "mean_margin": 13.089095046092552,
+  "min_margin": -14.634215331290761,
+  "n_neg": 1,
+  "n_pos": 4,
+  "sign_pattern": "+++-+",
+  "verdict": "win"
+ },
+ "verdict_summary": {
+  "margins_by_seed": [
+   20.62206128750404,
+   5.489657185386022,
+   -14.634215331290761,
+   21.4685702413517,
+   -32.085988126411394
+  ],
+  "max_margin": 21.4685702413517,
+  "mean_margin": 0.17201705130792105,
+  "min_margin": -32.085988126411394,
+  "n_neg": 2,
+  "n_pos": 3,
+  "sign_pattern": "++-+-",
+  "verdict": "tie"
+ }
+}

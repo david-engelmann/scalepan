@@ -1,0 +1,64 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "base_seed": 20261129,
+   "cheapest_first_net": 25869.604034680637,
+   "cost_scale": 1.0,
+   "margin": 32.49940184751176,
+   "pandora_net": 25902.10343652815
+  },
+  {
+   "base_seed": 20261201,
+   "cheapest_first_net": 25914.936856315442,
+   "cost_scale": 1.0,
+   "margin": 20.62206128750404,
+   "pandora_net": 25935.558917602946
+  },
+  {
+   "base_seed": 20261202,
+   "cheapest_first_net": 25767.309075263383,
+   "cost_scale": 1.0,
+   "margin": 5.489657185386022,
+   "pandora_net": 25772.79873244877
+  },
+  {
+   "base_seed": 20261203,
+   "cheapest_first_net": 25794.253086981516,
+   "cost_scale": 1.0,
+   "margin": -14.634215331290761,
+   "pandora_net": 25779.618871650226
+  },
+  {
+   "base_seed": 20261204,
+   "cheapest_first_net": 25907.561413520354,
+   "cost_scale": 1.0,
+   "margin": 21.4685702413517,
+   "pandora_net": 25929.029983761706
+  },
+  {
+   "base_seed": 20261205,
+   "cheapest_first_net": 25731.85940231507,
+   "cost_scale": 1.0,
+   "margin": -32.085988126411394,
+   "pandora_net": 25699.773414188658
+  },
+  {
+   "base_seed": 20261129,
+   "cheapest_first_net": 26479.004034680635,
+   "cost_scale": 0.5,
+   "margin": 96.53720436163712,
+   "pandora_net": 26575.54123904227
+  },
+  {
+   "base_seed": 20261129,
+   "cheapest_first_net": 24650.804034680634,
+   "cost_scale": 2.0,
+   "margin": 137.59916071988846,
+   "pandora_net": 24788.403195400522
+  }
+ ],
+ "question": "R2 search margin sensitivity",
+ "scalepan_git_sha": "0589018c80258165bedc864bfca29b3cfb0cbd68",
+ "scenario": "benchmarks/SCENARIO.md section 13 (R2)"
+}

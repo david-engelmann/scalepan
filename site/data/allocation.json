@@ -1,0 +1,32 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "deror_fill_rate": 1.0,
+   "deror_mean_welfare": 576.6296705230757,
+   "greedy_fill_rate": 1.0,
+   "greedy_mean_welfare": 478.41574641682536,
+   "no_trade_welfare": 0.0,
+   "policy": "truthful"
+  },
+  {
+   "deror_fill_rate": 1.0,
+   "deror_mean_welfare": 569.5019595273527,
+   "greedy_fill_rate": 1.0,
+   "greedy_mean_welfare": 478.41574641682536,
+   "no_trade_welfare": 0.0,
+   "policy": "strategic"
+  },
+  {
+   "deror_fill_rate": 1.0,
+   "deror_mean_welfare": 570.1595067698416,
+   "greedy_fill_rate": 1.0,
+   "greedy_mean_welfare": 478.41574641682536,
+   "no_trade_welfare": 0.0,
+   "policy": "adaptive"
+  }
+ ],
+ "question": "Q10 allocation clearing",
+ "scalepan_git_sha": "cb185c495bd9c51796cca0422e4fa66765d84cec",
+ "scenario": "benchmarks/SCENARIO.md section 10 (Q10), Amendment 6 form"
+}
