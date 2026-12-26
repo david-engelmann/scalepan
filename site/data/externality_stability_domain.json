@@ -1,0 +1,101 @@
+{
+ "arms": {
+  "condemned_4x_max_stable": {
+   "classification": "unstable",
+   "construction_error": "invalid step_size for 'compute': 31.581611307119903 (must be finite and in (0, 2])",
+   "reason": "ResourceDimension validates step_size to (0, 2] and refuses the step its own classifier returns at this elasticity. The arm cannot be constructed as registered; reported as unmeasurable under section 20, not rescued by capping the step at 2.",
+   "status": "unmeasurable",
+   "step_size": 31.581611307119903
+  },
+  "max_monotone": {
+   "classification": "monotone",
+   "construction_error": "invalid step_size for 'compute': 3.947701413389988 (must be finite and in (0, 2])",
+   "reason": "ResourceDimension validates step_size to (0, 2] and refuses the step its own classifier returns at this elasticity. The arm cannot be constructed as registered; reported as unmeasurable under section 20, not rescued by capping the step at 2.",
+   "status": "unmeasurable",
+   "step_size": 3.947701413389988
+  },
+  "max_stable": {
+   "classification": "marginal_period_two",
+   "construction_error": "invalid step_size for 'compute': 7.895402826779976 (must be finite and in (0, 2])",
+   "reason": "ResourceDimension validates step_size to (0, 2] and refuses the step its own classifier returns at this elasticity. The arm cannot be constructed as registered; reported as unmeasurable under section 20, not rescued by capping the step at 2.",
+   "status": "unmeasurable",
+   "step_size": 7.895402826779976
+  },
+  "step_0.125": {
+   "classification": "monotone",
+   "status": "runnable",
+   "step_size": 0.125
+  }
+ },
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "arms": {
+    "step_0.125": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 40,
+     "mean_admissions_per_epoch": 17.165,
+     "mean_below_fee_rejections_per_epoch": 0.22,
+     "mean_welfare_per_epoch": 56.207471043725064,
+     "oscillates": false,
+     "oscillations_last_100": 0,
+     "price_final": 0.10064046514532402,
+     "price_max": 0.10064046514532402,
+     "price_min": 1e-06
+    }
+   },
+   "policy": "truthful"
+  },
+  {
+   "arms": {
+    "step_0.125": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 40,
+     "mean_admissions_per_epoch": 17.165,
+     "mean_below_fee_rejections_per_epoch": 0.045,
+     "mean_welfare_per_epoch": 56.207471043725064,
+     "oscillates": false,
+     "oscillations_last_100": 0,
+     "price_final": 0.10064046514532402,
+     "price_max": 0.10064046514532402,
+     "price_min": 1e-06
+    }
+   },
+   "policy": "strategic"
+  },
+  {
+   "arms": {
+    "step_0.125": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 40,
+     "mean_admissions_per_epoch": 17.165,
+     "mean_below_fee_rejections_per_epoch": 0.01,
+     "mean_welfare_per_epoch": 56.207471043725064,
+     "oscillates": false,
+     "oscillations_last_100": 0,
+     "price_final": 0.10064046514532402,
+     "price_max": 0.10064046514532402,
+     "price_min": 1e-06
+    }
+   },
+   "policy": "adaptive"
+  }
+ ],
+ "elasticity": {
+  "admitted_usage": 7.919753084938272,
+  "admitted_usage_derivative": -20.061682117284008,
+  "elasticity": 0.2533119644277442,
+  "evaluation_price": 0.1,
+  "method": "quadrature over the registered distributions"
+ },
+ "question": "Q18 price stability inside the classifier's domain",
+ "registered_predictions": {
+  "condemned_4x_max_stable": "oscillates or diverges",
+  "max_monotone_and_max_stable": "settle without sustained oscillation",
+  "oscillation_reading": "oscillates = at least 10 sign changes in price increments over the last 100 epochs; diverges = price reaches the dimension maximum price bound",
+  "status": "untestable_on_this_construction"
+ },
+ "scalepan_git_sha": "ebf0a6b18651f7817d1564df2c09d98e15b22a8c",
+ "scenario": "benchmarks/SCENARIO.md section 20 (Amendment 21)",
+ "verdict": "unmeasurable as registered in the theory arms, for a sharper reason than Q17: the elasticity reproduces positive (0.2533) and the classifier produces and classifies its steps, but ResourceDimension's step cap of 2 refuses every theory arm at this elasticity, so the controller cannot be constructed with the steps its own classifier blesses. The classifier's constructible domain is elasticity >= 1, not the elasticity > 0 its validation states. The 0.125 arm runs as the construction check and binds on this construction, which separates the family from Q17."
+}
