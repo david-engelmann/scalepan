@@ -1158,6 +1158,132 @@ the price as the classifier predicts?
   paragraph, written after results, stating the verdict the
   rules above produce.
 
+## 21. Price stability in the classifier's home regime (registered 2026-12-26, Amendment 22)
+
+The stability thread has now mapped the classifier's domain from
+outside, twice. Q17 (section 19): on S2's construction the
+elasticity is identically zero and the classifiers refuse the
+input. Q18 (section 20): on a construction with positive
+elasticity (0.2533) the classifier produces its steps, but every
+blessed step exceeds ResourceDimension's step cap of 2, so the
+controller cannot be constructed with them; the classifier's
+constructible domain is elasticity at least 1. Neither arc
+measured the classifier where it can actually run. This family
+enters that regime deliberately: a construction whose elasticity
+at the operating point is well above 1, where all four registered
+steps are constructible and the classifier's predictions are
+finally testable. If the predictions fail here, the theory fails
+in its home regime; if they hold, the suite has its first
+measured verdict on the classifier, and the welfare cost or
+benefit of its steps against the suite's fixed 0.125 is measured
+beside it. Q17's and Q18's verdicts stand untouched; this is a
+third construction, registered as its own.
+
+Question: on a construction with elasticity well above 1 at the
+operating point, do pigou's classified step sizes (max_monotone,
+max_stable) beat, match, or lose to the fixed 0.125 step on
+welfare, and does the price path behave as the classifier
+predicts for each step: monotone settling at max_monotone, the
+marginal boundary at max_stable, instability at 4 times
+max_stable?
+
+- Loop and load: S2's operative construction exactly (the
+  bench_v03_s2.py form): 60 requests per epoch through the
+  observe_epoch loop, price quoted before each clear, 200
+  epochs, bench-side welfare under Q13's welfare function on
+  true values, policies truthful, strategic, adaptive.
+- The construction changes, disclosed here and nowhere hidden:
+  both stream distributions are redrawn so the gate sits in the
+  middle of the demand mass at the operating price. Values are
+  drawn 0.9 + 0.2 * u at Q13's stream offsets (epoch base
+  + e * 7919, draw offset k = 5000 + i * 10), so values lie in
+  [0.9, 1.1]; demands are drawn 9.0 + 2.0 * u at
+  k = 5001 + i * 10, so demands lie in [9, 11]. Value densities
+  span [0.082, 0.122], tightly bracketing the evaluation price.
+  Every claim in this family is internal to this construction;
+  no claim is made about S2's or Q18's constructions, whose
+  verdicts stand as landed.
+- Elasticity, registered method: Q17's method verbatim with the
+  new distributions. U(p) = E[demand * 1(value / demand >= p)]
+  by deterministic quadrature over the demand grid, point
+  elasticity -p * U'(p) / U(p) at the same registered evaluation
+  price p = 0.10. Computed before drafting and recorded here so
+  the lock is taken with the numbers in view: U(0.10) = 4.8333,
+  U'(0.10) = -501.6414, elasticity 10.3788. If the bench's
+  quadrature does not reproduce an elasticity above 1, the
+  family is unmeasurable and reported as such, as Q17 was.
+- Step arms, fixed in advance, all constructible at this
+  elasticity: (a) 0.125, the suite's registered constant (the
+  comparison), classified damped_oscillation here (gain 1.297);
+  (b) max_monotone, 0.0964, classified monotone; (c) max_stable,
+  0.1927, classified marginal_period_two, the package's own
+  boundary class at gain exactly 2; (d) 4 times max_stable,
+  0.7708, classified unstable, the condemned arm. The bench
+  recomputes the bounds from the package's own functions at its
+  quadrature elasticity and records them beside each arm's
+  classify_step_size verdict; the pre-computed figures above
+  are the expected values, and a material disagreement between
+  them is reported, not silently absorbed. An arm the package
+  refuses to construct is reported as unmeasurable with the
+  refusal, per arm, as Q18's arms were.
+- Metrics: mean bench-side welfare per epoch per arm against
+  the 0.125 arm on identical streams, paired bootstrap intervals
+  over epochs (stream id base + 19001); mean admissions per
+  epoch; mean BelowBaseFee rejections per epoch; price path
+  summaries per arm (maximum, final, first epoch above ten
+  times the floor, oscillation count as defined in section 19:
+  sign changes in price increments over the last 100 epochs,
+  with the oscillation reading Q18 applied: at least 10 sign
+  changes is sustained). The classifier's predictions are
+  recorded in the JSON before the welfare figures are read:
+  arm (b) settles without sustained oscillation; arm (c) sits
+  at the marginal boundary, where sustained period-2
+  oscillation matches its classification rather than
+  falsifying it; arm (d) oscillates or diverges.
+- Claim limits: claims hold per policy on this construction,
+  never pooled; no claim about S2's or Q18's constructions,
+  other distributions, or step sizes as a tuning
+  recommendation; the classifier is judged only on the
+  predictions registered above.
+- Registered verdict rules: if arm (b) settles, arm (d)
+  oscillates or diverges, and arm (c) behaves either way
+  consistent with its marginal class, the headline reads: the
+  classifier's stability predictions hold in its home regime on
+  this construction, with the welfare comparison stated beside
+  it under the rules below. If arm (d) does not oscillate or
+  diverge, the headline reads: the classifier's instability
+  prediction fails in its home regime, a falsification reported
+  with the price path as evidence. If arm (b) oscillates by the
+  registered measure, the headline reads: the classifier's
+  monotone prediction fails for its own blessed step in its
+  home regime, likewise a falsification, reported with the
+  price path. Welfare, stated in every outcome: if a blessed
+  arm's interval against 0.125 includes zero, step size changes
+  the price path, not the economics, at this scale; if it
+  exceeds 0.125 outside the interval, the fixed step was
+  leaving value on this construction and the classifier's
+  bound finds it; if it falls below outside the interval, the
+  theory's steps are a cost here, with the rejection counts as
+  the explanation. Note arm (a)'s own classification in this
+  regime is damped oscillation, so a welfare difference in
+  either direction is interpretable against the classifier's
+  account of the fixed step as well. Any cell that cannot be
+  computed as registered is reported as unmeasurable with the
+  reason, never silently dropped.
+- Surfaces and outputs: the same pigou surfaces as sections 19
+  and 20 (CongestionController, ResourceDimension step_size,
+  observe_epoch, classify_step_size, max_stable_step_size,
+  max_monotone_step_size), as landed at pigou current main.
+  Feasibility verified before drafting by the pre-computation
+  above, run against the landed binding on 2026-12-26,
+  including construction of all four arms' dimensions. Bench:
+  benchmarks/bench_externality_stability_regime.py; output
+  benchmarks/results/externality_stability_regime.json with
+  its site/data mirror, which the site traceability check
+  requires; the results paragraph stands in docs/results.md
+  after the Q18 paragraph, written after results, stating the
+  verdict the rules above produce.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -1450,3 +1576,16 @@ the price as the classifier predicts?
   unamended, the same day. Q1 to Q17, R1 to R6, S1 to S4, and
   sections 18 and 19 registrations are unchanged, and section 20
   stands as locked.
+- Amendment 22 (2026-12-26, Q19 price stability in the
+  classifier's home regime LOCKED): adds section 21, registering
+  the pigou stability family on a construction with elasticity
+  well above 1 at the operating point (values 0.9 + 0.2 * u,
+  demands 9.0 + 2.0 * u at Q13's stream offsets), where all four
+  registered steps are constructible and the classifier's
+  predictions are testable in the regime its theory describes.
+  The draft was prepared under the refresh cadence's third term
+  with the elasticity and arm bounds pre-computed against the
+  landed binding, and reviewed firsthand by Main, who ruled it
+  LOCKED, unamended, the same day. Q1 to Q18, R1 to R6, S1 to
+  S4, and sections 18 to 20 registrations are unchanged, and
+  section 21 stands as locked.
