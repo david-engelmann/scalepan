@@ -1,0 +1,257 @@
+{
+ "arms": {
+  "condemned_4x_max_stable": {
+   "classification": "unstable",
+   "status": "runnable",
+   "step_size": 0.7708029156821218
+  },
+  "max_monotone": {
+   "classification": "monotone",
+   "status": "runnable",
+   "step_size": 0.09635036446026522
+  },
+  "max_stable": {
+   "classification": "marginal_period_two",
+   "status": "runnable",
+   "step_size": 0.19270072892053045
+  },
+  "step_0.125": {
+   "classification": "damped_oscillation",
+   "status": "runnable",
+   "step_size": 0.125
+  }
+ },
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "arms": {
+    "condemned_4x_max_stable": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 9,
+     "mean_admissions_per_epoch": 8.85,
+     "mean_below_fee_rejections_per_epoch": 10.505,
+     "mean_welfare_per_epoch": 6.035066036900671,
+     "oscillates": true,
+     "oscillations_last_100": 32,
+     "price_final": 0.08708106263041221,
+     "price_max": 0.141204424112603,
+     "price_min": 1e-06,
+     "welfare_diff_vs_0.125": {
+      "ci95_hi": -0.4282467177490994,
+      "ci95_lo": -0.9792035237003696,
+      "mean_diff": -0.6935086230185132,
+      "resamples": 2000.0
+     }
+    },
+    "max_monotone": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 69,
+     "mean_admissions_per_epoch": 10.0,
+     "mean_below_fee_rejections_per_epoch": 0.0,
+     "mean_welfare_per_epoch": 6.728574659919184,
+     "oscillates": false,
+     "oscillations_last_100": 0,
+     "price_final": 0.0007596558395284909,
+     "price_max": 0.0007596558395284909,
+     "price_min": 1e-06,
+     "welfare_diff_vs_0.125": {
+      "ci95_hi": 0.0,
+      "ci95_lo": 0.0,
+      "mean_diff": 0.0,
+      "resamples": 2000.0
+     }
+    },
+    "max_stable": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 34,
+     "mean_admissions_per_epoch": 9.805,
+     "mean_below_fee_rejections_per_epoch": 4.825,
+     "mean_welfare_per_epoch": 6.659472452872449,
+     "oscillates": true,
+     "oscillations_last_100": 12,
+     "price_final": 0.11074477229583918,
+     "price_max": 0.11763126413814316,
+     "price_min": 1e-06,
+     "welfare_diff_vs_0.125": {
+      "ci95_hi": 0.003962605510519159,
+      "ci95_lo": -0.15729935645254783,
+      "mean_diff": -0.06910220704673552,
+      "resamples": 2000.0
+     }
+    },
+    "step_0.125": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 53,
+     "mean_admissions_per_epoch": 10.0,
+     "mean_below_fee_rejections_per_epoch": 0.0,
+     "mean_welfare_per_epoch": 6.728574659919184,
+     "oscillates": false,
+     "oscillations_last_100": 0,
+     "price_final": 0.0054596394731101444,
+     "price_max": 0.0054596394731101444,
+     "price_min": 1e-06
+    }
+   },
+   "policy": "truthful"
+  },
+  {
+   "arms": {
+    "condemned_4x_max_stable": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 9,
+     "mean_admissions_per_epoch": 8.85,
+     "mean_below_fee_rejections_per_epoch": 11.22,
+     "mean_welfare_per_epoch": 6.021822034389076,
+     "oscillates": true,
+     "oscillations_last_100": 36,
+     "price_final": 0.09614280183281632,
+     "price_max": 0.21005050358855912,
+     "price_min": 1e-06,
+     "welfare_diff_vs_0.125": {
+      "ci95_hi": -0.43608656170026966,
+      "ci95_lo": -0.9947852806066595,
+      "mean_diff": -0.7067526255301085,
+      "resamples": 2000.0
+     }
+    },
+    "max_monotone": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 69,
+     "mean_admissions_per_epoch": 10.0,
+     "mean_below_fee_rejections_per_epoch": 0.0,
+     "mean_welfare_per_epoch": 6.728574659919184,
+     "oscillates": false,
+     "oscillations_last_100": 0,
+     "price_final": 0.0007596558395284909,
+     "price_max": 0.0007596558395284909,
+     "price_min": 1e-06,
+     "welfare_diff_vs_0.125": {
+      "ci95_hi": 0.0,
+      "ci95_lo": 0.0,
+      "mean_diff": 0.0,
+      "resamples": 2000.0
+     }
+    },
+    "max_stable": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 34,
+     "mean_admissions_per_epoch": 9.85,
+     "mean_below_fee_rejections_per_epoch": 3.855,
+     "mean_welfare_per_epoch": 6.710257406207338,
+     "oscillates": false,
+     "oscillations_last_100": 8,
+     "price_final": 0.16591885219351793,
+     "price_max": 0.17815238376697523,
+     "price_min": 1e-06,
+     "welfare_diff_vs_0.125": {
+      "ci95_hi": 0.05063185629934823,
+      "ci95_lo": -0.10499545118462947,
+      "mean_diff": -0.018317253711845866,
+      "resamples": 2000.0
+     }
+    },
+    "step_0.125": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 53,
+     "mean_admissions_per_epoch": 10.0,
+     "mean_below_fee_rejections_per_epoch": 0.0,
+     "mean_welfare_per_epoch": 6.728574659919184,
+     "oscillates": false,
+     "oscillations_last_100": 0,
+     "price_final": 0.0054596394731101444,
+     "price_max": 0.0054596394731101444,
+     "price_min": 1e-06
+    }
+   },
+   "policy": "strategic"
+  },
+  {
+   "arms": {
+    "condemned_4x_max_stable": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 9,
+     "mean_admissions_per_epoch": 8.855,
+     "mean_below_fee_rejections_per_epoch": 10.92,
+     "mean_welfare_per_epoch": 6.034686993308976,
+     "oscillates": true,
+     "oscillations_last_100": 31,
+     "price_final": 0.09899225247688559,
+     "price_max": 0.27129909399599095,
+     "price_min": 1e-06,
+     "welfare_diff_vs_0.125": {
+      "ci95_hi": -0.40952467520938973,
+      "ci95_lo": -0.9964232239298028,
+      "mean_diff": -0.6938876666102075,
+      "resamples": 2000.0
+     }
+    },
+    "max_monotone": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 69,
+     "mean_admissions_per_epoch": 10.0,
+     "mean_below_fee_rejections_per_epoch": 0.0,
+     "mean_welfare_per_epoch": 6.728574659919184,
+     "oscillates": false,
+     "oscillations_last_100": 0,
+     "price_final": 0.0007596558395284909,
+     "price_max": 0.0007596558395284909,
+     "price_min": 1e-06,
+     "welfare_diff_vs_0.125": {
+      "ci95_hi": 0.0,
+      "ci95_lo": 0.0,
+      "mean_diff": 0.0,
+      "resamples": 2000.0
+     }
+    },
+    "max_stable": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 34,
+     "mean_admissions_per_epoch": 9.89,
+     "mean_below_fee_rejections_per_epoch": 3.395,
+     "mean_welfare_per_epoch": 6.741001188563602,
+     "oscillates": false,
+     "oscillations_last_100": 9,
+     "price_final": 0.20776730295917195,
+     "price_max": 0.22376852726120852,
+     "price_min": 1e-06,
+     "welfare_diff_vs_0.125": {
+      "ci95_hi": 0.06624645059133207,
+      "ci95_lo": -0.039718441484466405,
+      "mean_diff": 0.012426528644417774,
+      "resamples": 2000.0
+     }
+    },
+    "step_0.125": {
+     "diverges": false,
+     "first_epoch_price_above_10x_floor": 53,
+     "mean_admissions_per_epoch": 10.0,
+     "mean_below_fee_rejections_per_epoch": 0.0,
+     "mean_welfare_per_epoch": 6.728574659919184,
+     "oscillates": false,
+     "oscillations_last_100": 0,
+     "price_final": 0.0054596394731101444,
+     "price_max": 0.0054596394731101444,
+     "price_min": 1e-06
+    }
+   },
+   "policy": "adaptive"
+  }
+ ],
+ "elasticity": {
+  "admitted_usage": 4.833333332499984,
+  "admitted_usage_derivative": -501.6414166749981,
+  "elasticity": 10.378787932996339,
+  "evaluation_price": 0.1,
+  "method": "quadrature over the registered distributions"
+ },
+ "question": "Q19 price stability in the classifier's home regime",
+ "registered_predictions": {
+  "condemned_4x_max_stable": "oscillates or diverges",
+  "max_monotone": "settles without sustained oscillation",
+  "max_stable": "marginal boundary: sustained period-2 oscillation matches its classification rather than falsifying it",
+  "oscillation_reading": "oscillates = at least 10 sign changes in price increments over the last 100 epochs; diverges = price reaches the dimension maximum price bound"
+ },
+ "scalepan_git_sha": "c971f056c39995c32ca1d232c7e6b547fe97322f",
+ "scenario": "benchmarks/SCENARIO.md section 21 (Amendment 22)",
+ "stability_verdict": "the classifier's stability predictions hold in its home regime on this construction"
+}
