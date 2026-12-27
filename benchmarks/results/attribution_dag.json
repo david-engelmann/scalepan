@@ -1,0 +1,338 @@
+{
+ "base_seed": "20261129",
+ "fallback": {
+  "forced_cap": 100,
+  "settings": {
+   "defaults": {
+    "ci95_coverage": "18/20",
+    "mean_standard_error": 0.02619712535907277,
+    "mse_vs_oracle": 0.0014352259842711386,
+    "oracle_evaluations": 40000,
+    "samples_per_stratum": 40,
+    "strata": 25
+   },
+   "larger": {
+    "ci95_coverage": "20/20",
+    "mean_standard_error": 0.008174994717318727,
+    "mse_vs_oracle": 4.6093637648347366e-05,
+    "oracle_evaluations": 400000,
+    "samples_per_stratum": 200,
+    "strata": 50
+   }
+  },
+  "shape": "parallel4x5"
+ },
+ "headline": "precedence attribution is exact where the package claims exactness, at ideal counts up to the largest admitted shape",
+ "question": "Q20 attribution on precedence DAGs",
+ "scalepan_git_sha": "c705e7a2051d9556977a48e824fe4d5581b403a8",
+ "scenario": "benchmarks/SCENARIO.md section 22 (Amendments 23 and 24)",
+ "shapes": [
+  {
+   "count_ideals_up_to": 11,
+   "enumerated_ideals": 11,
+   "exact_default_cap": {
+    "cap": null,
+    "label": "default",
+    "max_abs_diff_vs_oracle": 4.440892098500626e-16,
+    "pruned_ids": [],
+    "runtime_s": 0.02842015199985326,
+    "status": "ran"
+   },
+   "nodes": 10,
+   "oracle_form1": {
+    "efficiency_error": 0.0,
+    "reconstruction_max_error": 0.0
+   },
+   "oracle_form2_max_abs_diff": 2.220446049250313e-16,
+   "oracle_values": {
+    "n0": 2.3879913310680685,
+    "n1": 2.0109203660932837,
+    "n2": 1.533268696211623,
+    "n3": 1.1152113434404727,
+    "n4": 1.0011636100819394,
+    "n5": 0.7425572881819953,
+    "n6": 0.6186587263925643,
+    "n7": 0.4004762723693855,
+    "n8": 0.3180082646583505,
+    "n9": 0.14419895139411593
+   },
+   "registered_ideals": 11,
+   "shape": "chain10"
+  },
+  {
+   "count_ideals_up_to": 20,
+   "enumerated_ideals": 20,
+   "exact_default_cap": {
+    "cap": null,
+    "label": "default",
+    "max_abs_diff_vs_oracle": 8.881784197001252e-16,
+    "pruned_ids": [],
+    "runtime_s": 0.0003267690003667667,
+    "status": "ran"
+   },
+   "nodes": 9,
+   "oracle_form1": {
+    "efficiency_error": 3.552713678800501e-15,
+    "reconstruction_max_error": 0.0
+   },
+   "oracle_form2_max_abs_diff": 1.1102230246251565e-15,
+   "oracle_values": {
+    "n0": 2.7032745004214123,
+    "n1": 1.6825127784840006,
+    "n2": 0.7466640522217513,
+    "n3": 1.4304945127938165,
+    "n4": 0.7390999117218725,
+    "n5": 0.30131829762026896,
+    "n6": 0.7701701674901618,
+    "n7": 0.28312180193311753,
+    "n8": 0.17380931326423463
+   },
+   "registered_ideals": 20,
+   "shape": "grid3x3"
+  },
+  {
+   "count_ideals_up_to": 1296,
+   "enumerated_ideals": 1296,
+   "exact_default_cap": {
+    "cap": null,
+    "label": "default",
+    "max_abs_diff_vs_oracle": 6.217248937900877e-15,
+    "pruned_ids": [],
+    "runtime_s": 0.07446170299999721,
+    "status": "ran"
+   },
+   "nodes": 20,
+   "oracle_form1": {
+    "efficiency_error": 1.4210854715202004e-14,
+    "reconstruction_max_error": 0.0
+   },
+   "oracle_form2_max_abs_diff": 2.6201263381153694e-14,
+   "oracle_values": {
+    "n0": 1.930430574141203,
+    "n1": 1.4549351053170465,
+    "n10": 2.377806147509825,
+    "n11": 1.0475910596861184,
+    "n12": 0.6973040044930119,
+    "n13": 0.41918257586559643,
+    "n14": 0.2575030116950354,
+    "n15": 1.3092655236427078,
+    "n16": 0.8685779562953785,
+    "n17": 0.5581069080759148,
+    "n18": 0.4691074552112861,
+    "n19": 0.18327410221830548,
+    "n2": 0.8917435525905821,
+    "n3": 0.41616000680365467,
+    "n4": 0.28802368198895456,
+    "n5": 2.353380955962494,
+    "n6": 1.6726792034047637,
+    "n7": 0.9171636576356856,
+    "n8": 0.6947667334370099,
+    "n9": 0.2955539431110537
+   },
+   "registered_ideals": 1296,
+   "shape": "parallel4x5"
+  },
+  {
+   "count_ideals_up_to": 16807,
+   "enumerated_ideals": 16807,
+   "exact_default_cap": {
+    "cap": null,
+    "label": "default",
+    "max_abs_diff_vs_oracle": 1.1812772982011666e-13,
+    "pruned_ids": [],
+    "runtime_s": 8.243296588999783,
+    "status": "ran"
+   },
+   "nodes": 30,
+   "oracle_form1": {
+    "efficiency_error": 1.801225835151854e-12,
+    "reconstruction_max_error": 0.0
+   },
+   "oracle_form2_max_abs_diff": null,
+   "oracle_form2_note": "subideal pair count 33038369407 above the registered tractability limit; form 1 stands with its reconstruction identities on this shape",
+   "oracle_values": {
+    "n0": 2.149899516887035,
+    "n1": 1.6519044440643016,
+    "n10": 0.45357949049779495,
+    "n11": 0.13141156570517462,
+    "n12": 1.8350811136386649,
+    "n13": 1.0679631560630383,
+    "n14": 0.7509323649541516,
+    "n15": 0.32145988215706006,
+    "n16": 0.1877991196656473,
+    "n17": 0.04862279007488469,
+    "n18": 2.387810653707661,
+    "n19": 1.3478901206174012,
+    "n2": 1.0653901614057706,
+    "n20": 0.9033925270387526,
+    "n21": 0.7455000607470269,
+    "n22": 0.41470222798110107,
+    "n23": 0.2442415431879129,
+    "n24": 2.908284300748243,
+    "n25": 1.6268033134107205,
+    "n26": 0.8345696156609776,
+    "n27": 0.6058013095197505,
+    "n28": 0.21487181611101894,
+    "n29": 0.11347459340750837,
+    "n3": 0.5720203742062457,
+    "n4": 0.43927936828280556,
+    "n5": 0.14124759514678842,
+    "n6": 3.1589128099044474,
+    "n7": 1.70430248862591,
+    "n8": 1.3696313547942083,
+    "n9": 0.8297910303825355
+   },
+   "registered_ideals": 16807,
+   "shape": "parallel5x6"
+  },
+  {
+   "count_ideals_up_to": 117649,
+   "enumerated_ideals": 117649,
+   "exact_default_cap": {
+    "cap": null,
+    "error": "order-ideal count exceeds the engine's max_ideals cap of 50000; raise the cap or use the Owen Monte Carlo fallback",
+    "label": "default",
+    "runtime_s": 0.3107593610002368,
+    "status": "refused"
+   },
+   "exact_raised_cap": {
+    "cap": 200000,
+    "label": "raised",
+    "max_abs_diff_vs_oracle": 2.37476704967321e-13,
+    "pruned_ids": [],
+    "runtime_s": 332.4365183939999,
+    "status": "ran"
+   },
+   "nodes": 36,
+   "oracle_form1": {
+    "efficiency_error": 9.166001291305292e-13,
+    "reconstruction_max_error": 0.0
+   },
+   "oracle_form2_max_abs_diff": null,
+   "oracle_form2_note": "subideal pair count 4195872914689 above the registered tractability limit; form 1 stands with its reconstruction identities on this shape",
+   "oracle_values": {
+    "n0": 2.184768720627821,
+    "n1": 1.6777552143405448,
+    "n10": 0.460118706436161,
+    "n11": 0.1332781997106173,
+    "n12": 1.8645038869381207,
+    "n13": 1.0845301691041938,
+    "n14": 0.7624617208880352,
+    "n15": 0.3263348866140614,
+    "n16": 0.19064293047675693,
+    "n17": 0.04935799415347659,
+    "n18": 2.4258036614534277,
+    "n19": 1.3687622573537284,
+    "n2": 1.0816248243865019,
+    "n20": 0.9173200543173777,
+    "n21": 0.7569183391201356,
+    "n22": 0.4209291325869308,
+    "n23": 0.2478655191212788,
+    "n24": 2.9535835801762356,
+    "n25": 1.6511255965905165,
+    "n26": 0.8469597310416728,
+    "n27": 0.614754677149197,
+    "n28": 0.2180190275512339,
+    "n29": 0.115138023810925,
+    "n3": 0.5805925294487836,
+    "n30": 1.9755314669210877,
+    "n31": 1.4676613122146391,
+    "n32": 1.0520206452864496,
+    "n33": 0.5331699099495965,
+    "n34": 0.3170162997462253,
+    "n35": 0.20148393724931268,
+    "n4": 0.4458223013040494,
+    "n5": 0.1433125147968986,
+    "n6": 3.208377492552787,
+    "n7": 1.7302437239062853,
+    "n8": 1.3902994587720463,
+    "n9": 0.8419916367346671
+   },
+   "registered_ideals": 117649,
+   "shape": "parallel6x6"
+  },
+  {
+   "count_ideals_up_to": 32768,
+   "enumerated_ideals": 32768,
+   "exact_default_cap": {
+    "cap": null,
+    "label": "default",
+    "max_abs_diff_vs_oracle": 2.0650148258027912e-14,
+    "pruned_ids": [],
+    "runtime_s": 18.843110324999998,
+    "status": "ran"
+   },
+   "nodes": 15,
+   "oracle_form1": {
+    "efficiency_error": 3.197442310920451e-14,
+    "reconstruction_max_error": 1.9539925233402755e-14
+   },
+   "oracle_form2_max_abs_diff": 1.0635936575909e-13,
+   "oracle_values": {
+    "n0": 0.5256848265020239,
+    "n1": 1.1362662447732672,
+    "n10": 1.4447974588533372,
+    "n11": 0.6958249826484015,
+    "n12": 0.8036091477662038,
+    "n13": 0.6095875379124805,
+    "n14": 1.1999127876459121,
+    "n2": 1.37991855491139,
+    "n3": 0.48141146630349724,
+    "n4": 1.3411793215721743,
+    "n5": 0.750703996358009,
+    "n6": 1.5205026781022297,
+    "n7": 0.642479856661757,
+    "n8": 1.5123985377240416,
+    "n9": 1.3714447665966454
+   },
+   "registered_ideals": 32768,
+   "shape": "antichain15"
+  },
+  {
+   "count_ideals_up_to": 65536,
+   "enumerated_ideals": 65536,
+   "exact_default_cap": {
+    "cap": null,
+    "error": "order-ideal count exceeds the engine's max_ideals cap of 50000; raise the cap or use the Owen Monte Carlo fallback",
+    "label": "default",
+    "runtime_s": 0.07738294099999621,
+    "status": "refused"
+   },
+   "exact_raised_cap": {
+    "cap": 200000,
+    "label": "raised",
+    "max_abs_diff_vs_oracle": 1.554312234475219e-14,
+    "pruned_ids": [],
+    "runtime_s": 88.16719018999993,
+    "status": "ran"
+   },
+   "nodes": 16,
+   "oracle_form1": {
+    "efficiency_error": 5.684341886080802e-14,
+    "reconstruction_max_error": 2.4868995751603507e-14
+   },
+   "oracle_form2_max_abs_diff": 1.9584334154387761e-13,
+   "oracle_values": {
+    "n0": 0.5275021870758105,
+    "n1": 1.139985897164082,
+    "n10": 1.4494441866524024,
+    "n11": 0.6981841731246978,
+    "n12": 0.8063062223953048,
+    "n13": 0.6116735234578196,
+    "n14": 1.2038251731670886,
+    "n15": 0.4862231918006784,
+    "n2": 1.3843717741708867,
+    "n3": 0.48308581284912583,
+    "n4": 1.3455166501292863,
+    "n5": 0.7532356878056226,
+    "n6": 1.525374324306683,
+    "n7": 0.6446703714773963,
+    "n8": 1.5172461506887918,
+    "n9": 1.375872658561844
+   },
+   "registered_ideals": 65536,
+   "shape": "antichain16"
+  }
+ ],
+ "tolerance": 1e-09
+}
