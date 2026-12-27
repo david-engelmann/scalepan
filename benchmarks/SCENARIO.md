@@ -1284,6 +1284,123 @@ max_stable?
   after the Q18 paragraph, written after results, stating the
   verdict the rules above produce.
 
+## 22. Attribution on precedence DAGs (registered 2026-12-26, Amendment 23)
+
+Q8 verified harsanyi's attribution on flat games: six players, no
+dependencies, every coalition feasible, the engine agreeing with
+scalepan's own exact Shapley to 1.78e-15. But the package is not
+a flat-game engine. It is a counterfactual DAG Shapley engine
+(Myerson, Gilles-Owen-van den Brink lineage): agents sit on a
+pipeline DAG, attribution runs over the DAG's order ideals, an
+exact lattice path refuses when the ideal count exceeds a cap
+(DEFAULT_MAX_IDEALS 50,000, the binding resource being ideal
+count rather than node count), and an Owen Monte Carlo fallback
+covers the refused region. None of that machinery has ever been
+driven by a scalepan family: not the precedence restriction, not
+the ideal enumeration, not the cap and its refusal, not the
+fallback's accuracy where the exact path refuses. This is the
+Q14 pattern again, a landed mechanism surface carrying
+correctness claims that no family tests.
+
+Question: on pipeline DAGs of registered shapes, does the
+engine's exact ideal-lattice attribution agree with an
+independent bench-side restricted-Shapley computation, does the
+ideal cap refuse exactly where the count says it should, and how
+accurate is the Owen fallback on a precedence-structured game
+whose exact values are known?
+
+- Games: precedence DAGs on stream-drawn node weights
+  a_i = 0.2 + draw(base, 0, 10 + i) at the suite base seed, node
+  costs zero (the family tests attribution arithmetic, not the
+  pruner). The coalition value form is Q8's convex form under
+  downward closure: v(S) = (sum of a_i over closure(S))^1.1,
+  where closure(S) adds every ancestor of every member. A
+  coalition's value therefore depends only on its effective
+  (closed) form, which is the precedence game's definition.
+- Registered shapes (ideal counts are exact combinatorics,
+  recorded in advance): chain of 10 (11 ideals); 3 by 3 layered
+  grid, the product of two 3-chains (20 ideals); 4 parallel
+  chains of 5 (1,296 ideals, 20 nodes); 5 parallel chains of 6
+  (16,807 ideals, 30 nodes); 6 parallel chains of 6 (117,649
+  ideals, 36 nodes); antichain of 16 (65,536 ideals).
+- Oracle, independent of the package: restricted Shapley values
+  computed bench-side two ways that cross-check each other.
+  (1) Linear-extension enumeration on the small shapes (chain,
+  grid, 4-chain): each node's marginal contribution under the
+  closure value form, averaged over all topological orderings.
+  (2) A dynamic program over the ideal lattice (extension
+  counts by maximal-element recursion, Shapley weights from the
+  counts), used on every shape and required to agree with (1)
+  where both run. The engine is judged against the oracle; the
+  oracle's two forms are judged against each other first, and a
+  disagreement between them is reported as a bench defect, not
+  a package finding.
+- Exact-path cells: the engine's attribute_and_prune Shapley
+  values against the oracle on every shape the cap admits,
+  agreement measured as maximum absolute difference (Q8's form).
+  Observations are supplied for the bench-enumerated ideal set;
+  if the engine demands observations beyond that set, the cell
+  reports the refusal verbatim as its outcome. The 6-chain
+  shape runs at the default cap (refusal expected, recorded)
+  and at with_max_ideals(200,000) (exact agreement at scale is
+  the cell's question). The report's pruned_ids are recorded
+  beside every cell; if pruning alters the reported values on
+  these games, the divergence is reported with the pruned set
+  as the stated explanation, a finding either way.
+- Cap cells: the antichain of 16 (65,536 ideals) at the default
+  cap refuses, and the antichain of 15 (32,768) runs; the
+  refusal error is recorded verbatim, and count_ideals_up_to is
+  checked against the registered combinatoric counts on every
+  shape.
+- Fallback cell: the 4-chain shape (exact values known from the
+  oracle) with with_max_ideals(100) forcing the fallback;
+  estimate_shapley_owen at the binding's defaults (strata 25,
+  samples per stratum 40) and at a larger registered setting
+  (strata 50, samples per stratum 200), each reported as MSE
+  against the oracle exact values in Q8's MC form, with the
+  report's own standard errors and interval coverage beside it
+  (the fraction of players whose oracle value falls inside the
+  report's 95 percent interval).
+- Claim limits: claims hold for the registered shapes and the
+  closure value form, never pooled into a general correctness
+  claim about the engine; runtime is reported beside agreement,
+  never alone; the pruner and the report's coalition choice are
+  recorded, not judged, except where they alter the compared
+  values as registered above.
+- Registered verdict rules: if the exact path agrees with the
+  oracle within 1e-9 maximum absolute difference on every
+  admitted shape, the headline reads: precedence attribution is
+  exact where the package claims exactness, at ideal counts up
+  to the largest admitted shape. If any admitted shape
+  disagrees beyond that tolerance, the headline reads: the
+  exact path diverges from the independent computation on that
+  shape, reported with the smallest failing shape, the
+  per-player differences, and the pruned set, as a correctness
+  finding against the package. If the cap refuses anywhere
+  other than the registered crossings (above 50,000 ideals at
+  the default cap, above the set cap under with_max_ideals),
+  or fails to refuse at a crossing, the headline carries the
+  cap discrepancy as a finding with the counts as evidence.
+  The fallback is reported as measured: its MSE at both
+  settings against the sampling scale Q8 established, and its
+  interval coverage stated as a count. No accuracy claim is
+  made for the fallback beyond what those figures state. Any
+  cell that cannot be computed as registered is reported as
+  unmeasurable with the reason, never silently dropped.
+- Surfaces and outputs: AttributionEngine and with_max_ideals,
+  count_ideals_up_to, feasible_coalitions, attribute_and_prune,
+  estimate_shapley_owen, AgentNode, CoalitionObservation, as
+  landed at harsanyi current main. Feasibility of the surface
+  was verified from the landed binding's declarations before
+  drafting (2026-12-26); the first bench run either confirms
+  the observation-input form or the affected cells report the
+  refusal under the rule above. Bench:
+  benchmarks/bench_attribution_dag.py; output
+  benchmarks/results/attribution_dag.json with its site/data
+  mirror; the results paragraph stands in docs/results.md in
+  the attribution section, written after results, stating the
+  verdict the rules above produce.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -1589,3 +1706,14 @@ max_stable?
   LOCKED, unamended, the same day. Q1 to Q18, R1 to R6, S1 to
   S4, and sections 18 to 20 registrations are unchanged, and
   section 21 stands as locked.
+- Amendment 23 (2026-12-26, Q20 attribution on precedence DAGs
+  LOCKED): adds section 22, registering the harsanyi DAG family
+  (precedence attribution over order ideals, the 50,000-ideal
+  cap and its refusal, and the Owen fallback's accuracy) against
+  an independent two-form bench-side oracle. The draft was
+  prepared under the refresh cadence's third term, its
+  registered combinatorics verified by Main in the open, and
+  reviewed firsthand by Main, who ruled it LOCKED, unamended,
+  the same day. Q1 to Q19, R1 to R6, S1 to S4, and sections 18
+  to 21 registrations are unchanged, and section 22 stands as
+  locked.
