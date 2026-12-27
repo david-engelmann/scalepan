@@ -1304,10 +1304,11 @@ correctness claims that no family tests.
 
 Question: on pipeline DAGs of registered shapes, does the
 engine's exact ideal-lattice attribution agree with an
-independent bench-side restricted-Shapley computation, does the
-ideal cap refuse exactly where the count says it should, and how
-accurate is the Owen fallback on a precedence-structured game
-whose exact values are known?
+independent bench-side computation of the dividend Shapley
+value the package documents, does the ideal cap refuse exactly
+where the count says it should, and how accurate is the Owen
+fallback on a precedence-structured game whose exact values are
+known?
 
 - Games: precedence DAGs on stream-drawn node weights
   a_i = 0.2 + draw(base, 0, 10 + i) at the suite base seed, node
@@ -1323,18 +1324,22 @@ whose exact values are known?
   chains of 5 (1,296 ideals, 20 nodes); 5 parallel chains of 6
   (16,807 ideals, 30 nodes); 6 parallel chains of 6 (117,649
   ideals, 36 nodes); antichain of 16 (65,536 ideals).
-- Oracle, independent of the package: restricted Shapley values
-  computed bench-side two ways that cross-check each other.
-  (1) Linear-extension enumeration on the small shapes (chain,
-  grid, 4-chain): each node's marginal contribution under the
-  closure value form, averaged over all topological orderings.
-  (2) A dynamic program over the ideal lattice (extension
-  counts by maximal-element recursion, Shapley weights from the
-  counts), used on every shape and required to agree with (1)
-  where both run. The engine is judged against the oracle; the
-  oracle's two forms are judged against each other first, and a
-  disagreement between them is reported as a bench defect, not
-  a package finding.
+- Oracle, independent of the package: the dividend Shapley
+  value the package documents (Harsanyi dividends by Möbius
+  inversion over the ideal lattice, each dividend split equally
+  among the ideal's members), computed bench-side two ways that
+  cross-check each other. (1) A direct sweep: ideals enumerated
+  bench-side from the dependency lists, dividends by the
+  recursion d(C) = v(C) - sum of d(C') over proper subideals,
+  values by the equal split. (2) A memoized recursion over
+  coalition masks computing the same dividends by a different
+  traversal, with the reconstruction identities checked on
+  every shape (the dividends rebuild every ideal's observed
+  value, and the values sum to v(full)). The engine is judged
+  against the oracle; the oracle's two forms are judged against
+  each other first, and a disagreement between them is reported
+  as a bench defect, not a package finding. Amendment 24
+  records why the oracle takes this form.
 - Exact-path cells: the engine's attribute_and_prune Shapley
   values against the oracle on every shape the cap admits,
   agreement measured as maximum absolute difference (Q8's form).
@@ -1717,3 +1722,27 @@ whose exact values are known?
   the same day. Q1 to Q19, R1 to R6, S1 to S4, and sections 18
   to 21 registrations are unchanged, and section 22 stands as
   locked.
+- Amendment 24 (2026-12-26, Q20 oracle concept corrected before
+  the bench was built): section 22 as locked named the oracle
+  as a linear-extension (Faigle-Kern) restricted Shapley
+  computation. The bench's first prototype, run before any
+  results existed, diverged from the engine on a chain of four,
+  and reading the package's solver before reporting a finding
+  showed the package documents and implements a different
+  concept: Harsanyi dividends by Möbius inversion over the
+  ideal lattice, each dividend split equally among the ideal's
+  members, with its Owen estimator documented as converging to
+  exactly that dividend value. The two concepts coincide on
+  flat games, which is why Q8 agreed, and diverge on any real
+  precedence structure. An independent bench-side implementation
+  of the documented formula reproduced the engine's prototype
+  values bit for bit. This amendment corrects the oracle to the
+  package's documented concept, independently implemented in
+  two cross-checking forms, with the reason recorded here in
+  the open: the draft named the lineage but picked the wrong
+  member of it, and the prototype caught it before results, as
+  the registration system is designed to do. Every other part
+  of section 22 stands unchanged, including the shapes, the cap
+  cells, the tolerance, and the verdict rules, which now judge
+  the engine against the concept it claims. Main approved the
+  correction and the stop that preceded it the same day.
