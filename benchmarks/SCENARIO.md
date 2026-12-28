@@ -1406,6 +1406,127 @@ known?
   the attribution section, written after results, stating the
   verdict the rules above produce.
 
+## 23. The pruner under costs (registered 2026-12-28, Amendment 25)
+
+Q20 verified harsanyi's attribution arithmetic on precedence
+DAGs and deliberately did not judge the other half of
+attribute_and_prune: the pruner itself. Q20's games carried zero
+costs, so the optimal coalition was the full pipeline on every
+shape and the pruned set was empty throughout; the registration
+said so in the open (the pruner and the report's coalition
+choice are recorded, not judged). But pruning is the package's
+stated purpose alongside attribution (attribute credit and prune
+deadweight steps), and its rule is exact and falsifiable: the
+optimal coalition is the ancestor-closed sub-pipeline maximizing
+v(C) minus the sum of member costs, tie-breaking toward lower
+cost, the pruned set is its complement, and the marginal
+deadweight list is the nodes whose Shapley value minus cost
+falls below the package's tie epsilon. None of that has ever
+been exercised with costs that make pruning engage. This family
+closes the harsanyi arc the way Q19 closed the pigou arc: the
+surface the earlier family recorded but did not judge, now
+judged.
+
+Question: on precedence DAGs of registered shapes with
+registered cost regimes, does the engine's reported optimal
+coalition, pruned set, optimal net welfare, and marginal
+deadweight list match an independent bench-side computation of
+the package's documented pruning rule?
+
+- Games: four of Q20's registered shapes with Q20's weights and
+  closure value form unchanged (chain of 10, 11 ideals; 3 by 3
+  grid, 20 ideals; 4 parallel chains of 5, 1,296 ideals;
+  antichain of 10, 1,024 ideals). Node costs are the family's
+  variable; everything else carries over so the two families'
+  records compose.
+- Cost regimes, fixed in advance:
+  (1) Uniform low: c_i = 0.10 * a_i. Registered expectation: the
+  optimum is the full pipeline on every shape (the convex value
+  form's marginals exceed these costs everywhere), so any
+  pruning the engine reports here is a divergence.
+  (2) Targeted: one registered node's cost is set to three
+  times v(full), all other costs zero. On the chain and the
+  grid the target is a mid-pipeline node, so the optimum must
+  weigh the target's whole downstream against dropping it; on
+  the parallel chains the target is one chain's head, so the
+  optimum drops exactly that chain if the rule is followed; on
+  the antichain the target is a single node. The oracle decides
+  each cell; the expectation registered is only that the
+  target's exclusion is forced, since no ideal containing it
+  can be net-positive at that cost unless its downstream
+  contributes more than three times the full game's value,
+  which the value form excludes.
+  (3) Mixed: c_i = a_i * (0.2 + 1.3 * draw(base, 0, 9000 + i)),
+  stream-drawn costs spanning cheap to expensive relative to
+  each node's weight. No expectation is registered beyond
+  agreement; the oracle decides.
+- Oracle, independent of the package: bench-side enumeration
+  of each shape's ideals (the Q20 enumeration, re-derived
+  here), the objective net(C) = v(C) - sum of costs over C
+  computed for every ideal, the argmax taken with the package's
+  documented tie-break (a later ideal replaces the incumbent
+  only on a net greater by more than the tie epsilon 1e-12, or
+  a net within the epsilon at strictly lower cost). The
+  registered cost regimes are generic (stream-drawn or
+  weight-proportional), so exact net-and-cost double ties do
+  not arise; if one does, the cell is reported as tied with
+  both coalitions named, not silently resolved. The deadweight
+  oracle is Q20's verified dividend Shapley values minus costs,
+  thresholded at the package's own rule (strictly below
+  -1e-12). The core-excess oracle recomputes the report's
+  documented diagnostic: the maximum over proper nonempty
+  ideals of (v(C) - v(empty)) minus the sum of member Shapley
+  values.
+- Cells: for every shape and regime, the engine's
+  optimal_coalition as a set against the oracle's (exact set
+  equality), pruned_ids against the complement,
+  optimal_net_welfare against the oracle's net (tolerance
+  1e-9), full_net_welfare against v(full) minus total cost,
+  marginal_deadweight_ids against the oracle's list, and
+  max_core_excess against the oracle's diagnostic (tolerance
+  1e-9).
+- Threshold cell: on the chain, one additional pair of runs
+  sets the last node's cost to exactly its oracle Shapley value
+  (registered expectation: not deadweight, since the rule is
+  strict and the engine's own value agrees with the oracle to
+  float noise well inside the tie epsilon) and to 1.01 times
+  that value (registered expectation: deadweight). This cell
+  tests the threshold itself, at the boundary the package's own
+  constants define.
+- Claim limits: claims hold for the registered shapes, value
+  form, and cost regimes; the tie-break is judged as documented
+  in the package's source comment; runtime is recorded beside
+  the verdicts, never alone.
+- Registered verdict rules: if every cell agrees, the headline
+  reads: the pruner follows its documented rule on the
+  registered games, including where pruning engages and at the
+  deadweight threshold. If any cell disagrees, the headline
+  reads: the pruner diverges from its documented rule, reported
+  with the smallest failing cell (shape, regime, the engine's
+  coalition against the oracle's, and the two nets) as a
+  correctness finding against the package. If the uniform-low
+  regime prunes anything, that is reported as a divergence
+  under the first rule with the cell named, since the registered
+  expectation for that regime is the full pipeline. If the
+  threshold cell's boundary behaviour differs from the
+  registered expectations, it is reported as its own finding
+  naming the two costs and the two lists. Any cell that cannot
+  be computed as registered is reported as unmeasurable with
+  the reason, never silently dropped.
+- Surfaces and outputs: attribute_and_prune and the
+  AttributionReport fields optimal_coalition, pruned_ids,
+  optimal_net_welfare, full_net_welfare,
+  marginal_deadweight_ids, max_core_excess, as landed at
+  harsanyi current main. The pruning rule, the tie-break, and
+  the deadweight threshold were read from the package's source
+  before drafting (2026-12-28), and the oracle implements the
+  rule as documented there, not as inferred from outputs.
+  Bench: benchmarks/bench_attribution_prune.py; output
+  benchmarks/results/attribution_prune.json with its site/data
+  mirror; the results paragraph stands in docs/results.md after
+  the Q20 paragraph, written after results, stating the verdict
+  the rules above produce.
+
 ## Amendments
 
 - Amendment 1 (2026-11-29, after the lock commit but before any
@@ -1746,3 +1867,14 @@ known?
   cells, the tolerance, and the verdict rules, which now judge
   the engine against the concept it claims. Main approved the
   correction and the stop that preceded it the same day.
+- Amendment 25 (2026-12-28, Q21 the pruner under costs LOCKED):
+  adds section 23, registering the harsanyi pruner family
+  (optimal coalition, pruned set, deadweight list, and core
+  excess under three cost regimes and a deadweight threshold
+  cell) against an independent bench-side argmax oracle under
+  the package's documented tie-break. The draft was prepared
+  under the refresh cadence's third term with the pruning rule
+  read from the package's source before drafting, and reviewed
+  by Main, who ruled it LOCKED, unamended, the same day. Q1 to
+  Q20, R1 to R6, S1 to S4, and sections 18 to 22 registrations
+  are unchanged, and section 23 stands as locked.
