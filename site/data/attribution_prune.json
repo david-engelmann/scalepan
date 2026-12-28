@@ -1,0 +1,582 @@
+{
+ "base_seed": "20261129",
+ "cells": [
+  {
+   "checks": {
+    "core_excess_abs_diff": 0.0,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 0.0,
+    "optimal_net_abs_diff": 0.0,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [],
+   "engine_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_deadweight": [],
+   "oracle_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "uniform_low",
+   "runtime_s": 0.0002565060003689723,
+   "shape": "chain10"
+  },
+  {
+   "checks": {
+    "core_excess_abs_diff": 0.0,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 0.0,
+    "optimal_net_abs_diff": 0.0,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [
+    "n4"
+   ],
+   "engine_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "oracle_deadweight": [
+    "n4"
+   ],
+   "oracle_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "targeted",
+   "runtime_s": 0.06670009800018306,
+   "shape": "chain10"
+  },
+  {
+   "checks": {
+    "core_excess_abs_diff": 0.0,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 8.881784197001252e-16,
+    "optimal_net_abs_diff": 8.881784197001252e-16,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [
+    "n4",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "engine_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_deadweight": [
+    "n4",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "mixed",
+   "runtime_s": 0.0002264999998260464,
+   "shape": "chain10"
+  },
+  {
+   "checks": {
+    "core_excess_abs_diff": 3.552713678800501e-15,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 0.0,
+    "optimal_net_abs_diff": 0.0,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [],
+   "engine_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "oracle_deadweight": [],
+   "oracle_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "uniform_low",
+   "runtime_s": 0.00043259999984002206,
+   "shape": "grid3x3"
+  },
+  {
+   "checks": {
+    "core_excess_abs_diff": 3.552713678800501e-15,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 0.0,
+    "optimal_net_abs_diff": 0.0,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [
+    "n4"
+   ],
+   "engine_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n6"
+   ],
+   "oracle_deadweight": [
+    "n4"
+   ],
+   "oracle_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n6"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "targeted",
+   "runtime_s": 0.0003279830002611561,
+   "shape": "grid3x3"
+  },
+  {
+   "checks": {
+    "core_excess_abs_diff": 3.552713678800501e-15,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 8.881784197001252e-16,
+    "optimal_net_abs_diff": 8.881784197001252e-16,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [
+    "n2",
+    "n4",
+    "n7",
+    "n8"
+   ],
+   "engine_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "oracle_deadweight": [
+    "n2",
+    "n4",
+    "n7",
+    "n8"
+   ],
+   "oracle_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "mixed",
+   "runtime_s": 0.00027434199955678196,
+   "shape": "grid3x3"
+  },
+  {
+   "checks": {
+    "core_excess_abs_diff": 1.0658141036401503e-14,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 0.0,
+    "optimal_net_abs_diff": 0.0,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [],
+   "engine_optimal": [
+    "n0",
+    "n1",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_deadweight": [],
+   "oracle_optimal": [
+    "n0",
+    "n1",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "uniform_low",
+   "runtime_s": 0.5257927110001219,
+   "shape": "parallel4x5"
+  },
+  {
+   "checks": {
+    "core_excess_abs_diff": 1.0658141036401503e-14,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 0.0,
+    "optimal_net_abs_diff": 0.0,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [
+    "n10"
+   ],
+   "engine_optimal": [
+    "n0",
+    "n1",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_deadweight": [
+    "n10"
+   ],
+   "oracle_optimal": [
+    "n0",
+    "n1",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "targeted",
+   "runtime_s": 0.48139934300024834,
+   "shape": "parallel4x5"
+  },
+  {
+   "checks": {
+    "core_excess_abs_diff": 1.0658141036401503e-14,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 3.552713678800501e-15,
+    "optimal_net_abs_diff": 3.552713678800501e-15,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [
+    "n4",
+    "n8",
+    "n14"
+   ],
+   "engine_optimal": [
+    "n0",
+    "n1",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_deadweight": [
+    "n4",
+    "n8",
+    "n14"
+   ],
+   "oracle_optimal": [
+    "n0",
+    "n1",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "mixed",
+   "runtime_s": 0.6667635940002583,
+   "shape": "parallel4x5"
+  },
+  {
+   "checks": {
+    "core_excess_abs_diff": 1.7763568394002505e-15,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 0.0,
+    "optimal_net_abs_diff": 0.0,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [],
+   "engine_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_deadweight": [],
+   "oracle_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "uniform_low",
+   "runtime_s": 0.311023915000078,
+   "shape": "antichain10"
+  },
+  {
+   "checks": {
+    "core_excess_abs_diff": 1.7763568394002505e-15,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 0.0,
+    "optimal_net_abs_diff": 0.0,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [
+    "n3"
+   ],
+   "engine_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_deadweight": [
+    "n3"
+   ],
+   "oracle_optimal": [
+    "n0",
+    "n1",
+    "n2",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "targeted",
+   "runtime_s": 0.11216779100004715,
+   "shape": "antichain10"
+  },
+  {
+   "checks": {
+    "core_excess_abs_diff": 1.7763568394002505e-15,
+    "deadweight_equal": true,
+    "full_net_abs_diff": 8.881784197001252e-16,
+    "optimal_net_abs_diff": 0.0,
+    "optimal_set_equal": true,
+    "pruned_set_equal": true
+   },
+   "engine_deadweight": [
+    "n0",
+    "n1",
+    "n4",
+    "n7"
+   ],
+   "engine_optimal": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n8",
+    "n9"
+   ],
+   "oracle_deadweight": [
+    "n0",
+    "n1",
+    "n4",
+    "n7"
+   ],
+   "oracle_optimal": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n8",
+    "n9"
+   ],
+   "oracle_tied_alternatives": [],
+   "regime": "mixed",
+   "runtime_s": 0.18583154300040405,
+   "shape": "antichain10"
+  }
+ ],
+ "headline": "the pruner follows its documented rule on the registered games, including where pruning engages and at the deadweight threshold",
+ "question": "Q21 the pruner under costs",
+ "scalepan_git_sha": "3d5cdd23714f85de1a514de7f86312835de341ef",
+ "scenario": "benchmarks/SCENARIO.md section 23 (Amendment 25)",
+ "threshold_cell": {
+  "node": "n9",
+  "oracle_shapley": 0.14419895139411593,
+  "runs": {
+   "above_value": {
+    "cost": 0.1456409409080571,
+    "engine_deadweight": [
+     "n9"
+    ],
+    "node_in_deadweight": true
+   },
+   "at_value": {
+    "cost": 0.14419895139411593,
+    "engine_deadweight": [],
+    "node_in_deadweight": false
+   }
+  }
+ },
+ "tolerance": 1e-09
+}
